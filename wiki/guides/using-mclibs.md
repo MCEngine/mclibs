@@ -1,0 +1,63 @@
+# Use MCLibs in a plugin
+
+MCLibs is a normal server plugin. Your plugin compiles against it, and the server provides
+it at run time.
+
+## 1. Add the dependency
+
+With the [MCEngine Gradle plugin](https://github.com/MCEngine/gradle-plugin), name the
+repository in the root `build.gradle`:
+
+```groovy
+mcengineBuild {
+    pluginName = 'ExamplePlugin'
+    packageRepositories = ['MCEngine/plugin-libs']
+}
+```
+
+Then add the modules you need. `bukkit` brings `common` and `api` with it, and `common`
+brings `api`:
+
+```groovy
+dependencies {
+    compileOnly 'io.github.mcengine:plugin-libs-bukkit:{version}'
+}
+```
+
+GitHub Packages asks for a login even for public packages. Set `GITHUB_ACTOR` and
+`GITHUB_TOKEN`; the token needs `read:packages`.
+
+Never shade MCLibs. Two copies of its classes do not recognise each other, so tools and
+services would not reach the other plugins.
+
+## 2. Declare it in plugin.yml
+
+```yaml
+depend: [MCLibs]
+```
+
+## 3. Use it
+
+Create the scheduler once, in `onEnable`, and keep it:
+
+```java
+PlatformScheduler scheduler = PlatformSchedulers.create(this);
+scheduler.runForEntity(player, () -> player.openInventory(menu));
+```
+
+Hand your AI tools to MCAgents. Without MCAgents this logs one line and does nothing:
+
+```java
+AgentServices.register(this, List.of(new ExampleTool()));
+```
+
+Ask an agent something:
+
+```java
+AgentServices.find(this).ifPresent(agents -> agents
+        .send(AgentRequest.of(ToolCaller.SERVER, agents.model(Modality.TEXT), "Say hello"))
+        .thenAccept(reply -> getLogger().info(reply.content())));
+```
+
+Look the agent service up each time you use it. It is missing while MCAgents is not
+installed, switched off or reloading.

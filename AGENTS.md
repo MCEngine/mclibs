@@ -1,0 +1,72 @@
+---
+name: Agent Entry File
+description: Entry point for AI agents working in the plugin-libs repository, with its map, boundaries and links to the detailed agent docs.
+tags:
+  - agents/entry
+updated: 2026-12-22
+---
+
+# Agent Entry File
+
+> [!info] Audience
+> This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
+
+`plugin-libs` builds MCLibs, a server plugin that holds the code MCEngine family plugins share. It runs on SpigotMC, PaperMC and Folia from one jar, and it is published as libraries that other plugins compile against. It has no command, no configuration and no storage of its own.
+
+## Tech Stack
+
+- Java 25 toolchain, Gradle 9.5.0 wrapper, `io.github.mcengine.build-logic` 0.3.0 from the Gradle Plugin Portal (`build.gradle`).
+- Spigot API for `bukkit`, Folia API for `platforms/engine`, Gson from the server.
+- JUnit 6 in every library module; Mockito in `bukkit`.
+
+## Repository Map
+
+| Path | Purpose |
+|------|---------|
+| `api/` | Pure Java contracts: account key, AI provider contract. Published. |
+| `common/` | Pure Java helpers: shared `accounts` table, central server client, text. Published. |
+| `bukkit/` | Scheduler, AI service lookup, heads, messages. Published. |
+| `platforms/engine/` | `MCLibsPlugin`, the Folia scheduler and the only distributed jar. |
+| `.github/workflows/` | `publish.yml` and `release.yml`. |
+| `wiki/`, `README.md` | Human documentation and release notes (`wiki/logs/`). |
+
+## Key Boundaries
+
+- Every public type is a contract with many plugins. See [Shared Code Rules](.agents/architecture/shared-code-rules.md).
+- `api` and `common` never import a server type; Folia types appear only in `platforms/engine`. See [Module Layout](.agents/architecture/module-layout.md).
+- Never change `project-version` outside a release. See [Release Workflows](.agents/ci/release-workflows.md).
+
+## External Integrations
+
+- MCAgents implements `AgentService` and registers it with Bukkit's services manager; this repository holds only the contract and the lookup. See [Agent Contract](.agents/architecture/agent-contract.md).
+- `common` calls the MCEngine central server through `CentralHttpClient`; the callers own the routes.
+- `MCEngine/actions` workflows and the `io.github.mcengine.build-logic` plugin. See [Release Workflows](.agents/ci/release-workflows.md) and [Gradle Build](.agents/build/gradle-build.md).
+
+## Documentation
+
+- [Module Layout](.agents/architecture/module-layout.md): modules, packages and their dependencies
+- [Shared Code Rules](.agents/architecture/shared-code-rules.md): what belongs here and how it may change
+- [Agent Contract](.agents/architecture/agent-contract.md): how plugins and the AI provider meet
+- [Platform Scheduling](.agents/architecture/platform-scheduling.md): the scheduler and its Folia switch
+- [Gradle Build](.agents/build/gradle-build.md): build files, versions and commands
+- [Release Workflows](.agents/ci/release-workflows.md): Publish and Release
+
+## Skills
+
+- [Build and Test](.agents/skills/build-and-test/SKILL.md): before every commit that changes code
+- [Add Shared Code](.agents/skills/add-shared-code/SKILL.md): move duplicated plugin code here
+- [Release a Version](.agents/skills/release-a-version/SKILL.md): ship an approved version
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
+
+## State and History
+
+- [Project Status](.agents/state/project-status.md): current state of the repository
+- [Open Work](.agents/state/open-work.md): in-progress and planned work
+- [Known Issues](.agents/state/known-issues.md): known bugs and limitations
+- [History Index](.agents/history/history-index.md): chronological record of changes
+- [Decisions Index](.agents/decisions/decisions-index.md): significant technical decisions
+
+## Working Rules
+
+- Before starting a task, read Project Status and Open Work.
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
