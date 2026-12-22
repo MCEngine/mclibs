@@ -1,0 +1,43 @@
+package io.github.mcengine.mclibs.api.agent;
+
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * A tool an AI agent can call.
+ *
+ * <p>Any plugin implements it and hands it to {@link AgentService#registerTool}.</p>
+ */
+public interface AgentTool {
+
+    /** {@return the unique snake_case name the AI calls the tool by} */
+    String getName();
+
+    /** {@return what the tool does, written for the AI model} */
+    String getDescription();
+
+    /** {@return the JSON schema of the arguments the tool accepts} */
+    String getParametersJsonSchema();
+
+    /** {@return the ids of the categories the tool belongs to} */
+    List<String> getCategories();
+
+    /**
+     * Gets the permission node a player needs before the tool is offered to the
+     * AI or run for them. Operators always pass and the server is never
+     * restricted.
+     *
+     * @return The node.
+     */
+    String getPermission();
+
+    /**
+     * Runs the tool. It may be called from any thread.
+     *
+     * @param arguments The arguments the AI passed; never null.
+     * @param caller    The account the AI acts for; never null.
+     * @return A future holding the text sent back to the AI.
+     */
+    CompletableFuture<String> execute(Map<String, Object> arguments, ToolCaller caller);
+}

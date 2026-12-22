@@ -1,0 +1,12 @@
+---
+name: Decisions Index
+description: Numbered index of the significant technical decisions recorded for this repository, with their status.
+tags:
+  - agents/decision
+updated: 2026-12-22
+---
+
+# Decisions Index
+
+- 0001 accepted: [[0001-shared-code-as-a-server-plugin|Shared Code as a Server Plugin]]
+- 0002 accepted: [[0002-typed-agent-service|Typed Agent Service]]

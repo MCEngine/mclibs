@@ -1,0 +1,7 @@
+name: ${name}
+version: ${version}
+main: io.github.mcengine.mclibs.engine.MCLibsPlugin
+api-version: '1.20'
+author: MCEngine
+description: The code MCEngine family plugins share. It adds no commands and stores nothing.
+folia-supported: true
