@@ -29,3 +29,4 @@ It needs Java 25. Plugins that depend on MCLibs do not load without it.
 - [Build MCLibs](wiki/guides/building.md)
 - [What each module offers](wiki/information/modules.md)
 - [Compatibility](wiki/information/compatibility.md)
+- [Release notes](wiki/logs)

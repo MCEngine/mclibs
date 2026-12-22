@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 ## In Progress
 
-- First release, 0.1.0, on `release/0.1.0`. Record: [[2026-12-22-shared-library]].
+- None.
 
 ## Planned
 

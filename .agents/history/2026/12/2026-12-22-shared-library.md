@@ -25,6 +25,10 @@ The repository held only a README. It now builds MCLibs, the server plugin that 
 - Added: `README.md`, `wiki/guides/`, `wiki/information/`, `AGENTS.md` and `.agents/`.
 - Decided: [[0001-shared-code-as-a-server-plugin]] and [[0002-typed-agent-service]].
 
+### Task 2: release/0.1.0
+
+- Set `project-version` to `0.1.0` and added `wiki/logs/0/1/0/CHANGELOG.md`.
+
 ## Verification
 
 - `./gradlew build` passed. The jar holds the classes of all four modules, the three `accounts` schemas and an expanded `plugin.yml`.
