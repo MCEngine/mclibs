@@ -23,9 +23,9 @@ updated: 2026-12-22
 
 | Path | Purpose |
 |------|---------|
-| `api/` | Pure Java contracts: account key, AI provider contract. Published. |
-| `common/` | Pure Java helpers: shared `accounts` table, central server client, text. Published. |
-| `bukkit/` | Scheduler, AI service lookup, heads, messages. Published. |
+| `api/` | Pure Java contracts: account key, AI provider contract, access rules. Published. |
+| `common/` | Pure Java helpers: shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, HTTP, JSON, versions, text. Published. |
+| `bukkit/` | Scheduler, AI service lookup, heads, messages, central server settings. Published. |
 | `platforms/engine/` | `MCLibsPlugin`, the Folia scheduler and the only distributed jar. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/`, `README.md` | Human documentation and release notes (`wiki/logs/`). |
@@ -39,7 +39,7 @@ updated: 2026-12-22
 ## External Integrations
 
 - MCAgents implements `AgentService` and registers it with Bukkit's services manager; this repository holds only the contract and the lookup. See [Agent Contract](.agents/architecture/agent-contract.md).
-- `common` calls the MCEngine central server through `CentralHttpClient`; the callers own the routes.
+- `common` calls the MCEngine central server through `CentralHttpClient`; the callers own the routes. It also holds the GitHub, GitLab and Discord clients. See [Module Layout](.agents/architecture/module-layout.md).
 - `MCEngine/actions` workflows and the `io.github.mcengine.build-logic` plugin. See [Release Workflows](.agents/ci/release-workflows.md) and [Gradle Build](.agents/build/gradle-build.md).
 
 ## Documentation

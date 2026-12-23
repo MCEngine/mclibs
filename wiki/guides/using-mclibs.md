@@ -61,3 +61,19 @@ AgentServices.find(this).ifPresent(agents -> agents
 
 Look the agent service up each time you use it. It is missing while MCAgents is not
 installed, switched off or reloading.
+
+Check GitHub for a newer version. `GitLabHost` works the same way:
+
+```java
+JdkHttpTransport transport = new JdkHttpTransport(Duration.ofSeconds(10));
+GitHost github = new GitHubHost(transport, GitHubHost.DEFAULT_BASE_URL, null, "ExamplePlugin");
+github.hasNewerTag("ExampleOrg/example-plugin", getDescription().getVersion())
+        .thenAccept(newer -> getLogger().info(newer ? "An update is out." : "Up to date."));
+```
+
+Send a message to a Discord channel. Keep one sender, and close it in `onDisable`:
+
+```java
+DiscordApi discord = DiscordApi.create(new DiscordCredential.Webhook(id, token), getLogger());
+discord.sendMessage("The server has started.");
+```

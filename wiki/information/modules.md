@@ -13,18 +13,46 @@ Pure Java. Contracts and small records only.
 | `AgentCredential` | The model a caller runs on, and whether they have a key. |
 | `AgentsSettings`, `Modality` | A plugin's own `agents` settings, where `global` means "what MCAgents uses". |
 | `PromptLibrary`, `SavedPrompt` | The saved prompts of the server and of each account. |
+| `AccessRule`, `AccessRuleKind` | A rule on a world or realm: require a membership, or allow or deny one account. |
+| `AccessDecision`, `AccessOutcome` | Whether an account may enter, and why. |
+| `Membership`, `MembershipTypes` | A membership an account holds, and how membership types are written. |
 
 ## common
 
-Pure Java. Uses the Gson that every supported server ships.
+Pure Java. Uses the Gson that every supported server ships, and BouncyCastle, which the server
+downloads for MCLibs.
 
 | Type | Use |
 |---|---|
 | `SharedAccounts` | Creates the `accounts` table that plugins on one database share, and adds accounts to it. |
 | `CentralHttpClient`, `CentralServerException` | Calls the MCEngine central server. A refused call fails its future. |
+| `CentralCredentials`, `CentralCredential`, `BearerCredential`, `MlDsaCredential` | Proves who sends a central request, with the master key or with an issued key that signs it. |
+| `MlDsaKey`, `SignedMessage`, `Sha256` | The parts of a signed request. |
+| `CentralEndpoint`, `CentralUrlPolicy`, `ConfigOrEnv` | Reads the central address and key from the configuration or the environment, and refuses to send a key without HTTPS. |
+| `GitHost`, `GitHubHost`, `GitLabHost` | Reads repositories, tags, releases and files from GitHub or GitLab, through one interface. |
+| `GitRepository`, `GitTag`, `GitRelease`, `GitAsset`, `GitRateLimit` | What a `GitHost` answers with. |
+| `DiscordApi`, `DiscordConfig`, `DiscordCredential` | Sends messages to a Discord channel through a webhook or a bot, in the background. |
+| `DiscordMessage`, `AllowedMentions`, `DiscordSendResult` | A message, whom it may mention, and what became of it. |
+| `RestClient`, `HttpStatusException` | Reads a REST API, and gives its token to that API only. |
+| `HttpTransport`, `JdkHttpTransport`, `HttpCall`, `HttpResult` | One HTTP request and its answer, without blocking. |
+| `Json`, `JsonNode` | Reads and writes JSON, and reads missing parts as empty. |
+| `VersionComparator` | Orders version names, such as `v1.10` after `1.9`. |
 | `ToolArguments` | Reads the arguments an AI passed to a tool. |
 | `SkinTexture` | Reads and writes the Base64 texture value of a player head. |
 | `ErrorText` | Turns an error into one readable line. |
+
+### GitHub and GitLab
+
+- Something that does not exist is an empty result. Any other refusal fails the future.
+- `latestTag` picks the highest version, not the newest date or the host's first tag.
+- The access token is sent to the host only, not to other sites its answers link to.
+
+### Discord
+
+- Sending never waits. A message that does not fit in the queue pushes out the oldest one.
+- Every message reports what became of it: sent, dropped or failed.
+- Mentions do nothing unless the message allows them.
+- Rate limits are waited out. Close the sender when the plugin is disabled.
 
 ## bukkit
 
@@ -35,6 +63,7 @@ Pure Java. Uses the Gson that every supported server ships.
 | `AgentsConfig` | Reads the `agents` block of a `config.yml`. |
 | `SkullTextures` | Puts textures on player heads and reads them back. |
 | `Messages` | Sends chat messages behind a plugin's name. |
+| `CentralSettings` | Reads the `central` block of a `config.yml`. |
 
 ### Scheduler rules
 

@@ -40,3 +40,5 @@ Thumbs.db
 # --- [ Agents ] ---
 # Working plans are local scratch and never committed.
 .agents/plans/
+# Agent docs about the build, which the build/ rules above would hide.
+!.agents/build/
