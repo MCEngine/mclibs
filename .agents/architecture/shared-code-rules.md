@@ -3,7 +3,7 @@ name: Shared Code Rules
 description: What belongs in MCLibs and how its public API may change.
 tags:
   - agents/domain
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Shared Code Rules
@@ -12,7 +12,7 @@ One MCLibs jar serves every dependent plugin on a server at once, so a change he
 
 ## What belongs here
 
-- Code that at least two released plugins need and that means the same thing in each.
+- Code that at least two released plugins need and that means the same thing in each, or a client for a public service (GitHub, GitLab, Discord) that would otherwise be its own library. See [[0003-service-clients-in-mclibs]].
 - Not here: anything one plugin owns, such as its tables, central server routes, permission nodes, or item formats.
 - No command, no `config.yml`, no database, no `enable` switch: a switch would turn off every dependent plugin.
 

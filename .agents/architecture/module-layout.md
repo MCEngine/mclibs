@@ -8,7 +8,7 @@ source-paths:
   - common/
   - bukkit/
   - platforms/engine/
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Module Layout
@@ -17,13 +17,21 @@ Four modules under the package root `io.github.mcengine.mclibs`. Dependencies po
 
 | Module | Packages | May import |
 |--------|----------|------------|
-| `api` | `api.account`, `api.agent` | The JDK only |
-| `common` | `common.sql`, `common.central`, `common.agent`, `common.text` | `api`, Gson |
-| `bukkit` | `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message` | `common`, `api`, Spigot API |
+| `api` | `api.account`, `api.agent`, `api.access` | The JDK only |
+| `common` | `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
+| `bukkit` | `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config` | `common`, `api`, Spigot API |
 | `platforms/engine` | `engine` | Everything above, Folia API |
+
+## Clients
+
+- `common.http` is the base: `HttpTransport` is the seam tests replace, `JdkHttpTransport` the real one, `RestClient` adds the base URL, status handling and JSON.
+- `common.git` has one contract, `GitHost`. `RestGitHost` holds what GitHub and GitLab share; `GitHubHost` and `GitLabHost` name the paths and convert the documents.
+- `common.discord` splits a send into `QueuedDiscordApi` (queue and thread), `DiscordDelivery` (attempts and waits), `DiscordRetryPolicy` (decisions) and `DiscordRequests` (address, headers, JSON).
+- A token goes only to its own API: `RestClient` checks the address, and `JdkHttpTransport` drops the headers on a redirect to another host.
 
 ## Rules
 
 - `api` holds interfaces, records and enums. Logic in it is limited to validating and normalizing its own values.
+- BouncyCastle is `compileOnly` in `common/build.gradle` and a `libraries` entry in `platforms/engine/src/main/resources/plugin.yml`. Change both versions together.
 - `bukkit` compiles against Spigot, not Paper, so a Paper or Folia call does not compile there. Put it in `platforms/engine`.
 - `common/src/main/resources/schema/accounts/` holds the only copy of the shared `accounts` table. It must stay byte for byte what installed databases already have.

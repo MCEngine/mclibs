@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the plugin-libs repository, including capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Project Status
@@ -16,15 +16,17 @@ updated: 2026-12-22
 - Account key and the shared `accounts` table for SQLite, MySQL and PostgreSQL: complete, see [[module-layout]]
 - AI provider contract, lookup and tool registration: complete, see [[agent-contract]]
 - Scheduler for Spigot, Paper and Folia: complete, see [[platform-scheduling]]
+- GitHub, GitLab and Discord clients on one HTTP layer: complete, see [[module-layout]]
+- Central server signing, endpoint settings and access rules: complete, see [[module-layout]]
 - Central server client, head textures, messages and text helpers: complete, see [[module-layout]]
 
 ## Build and Test Health
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed, 22 tests | 2026-12-22 |
+| Build and tests | `./gradlew build` | passed, 108 tests | 2026-12-23 |
 | On a server | none | not run | 2026-12-22 |
 
 ## Last Change
 
-- [[2026-12-22-shared-library|Shared Library]]
+- [[2026-12-23-git-and-discord|Git and Discord]]

@@ -3,7 +3,7 @@ name: Known Issues
 description: Known bugs, limitations and technical debt currently present in the repository.
 tags:
   - agents/state
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Known Issues
@@ -13,3 +13,9 @@ updated: 2026-12-22
 - **Where:** `platforms/engine/src/main/java/io/github/mcengine/mclibs/engine/FoliaPlatformScheduler.java`
 - **Symptom:** a wrong region or global scheduler call would only show on a running Folia server.
 - **Evidence:** [[platform-scheduling]]
+
+## GitHub, GitLab and Discord clients are tested against fakes only ^clients-untested
+
+- **Where:** `common/src/main/java/io/github/mcengine/mclibs/common/git/`, `common/src/main/java/io/github/mcengine/mclibs/common/discord/`
+- **Symptom:** a change in a service's real answers would not show in the tests.
+- **Evidence:** [[2026-12-23-git-and-discord|Git and Discord]]
