@@ -30,3 +30,11 @@ It needs Java 25. Plugins that depend on MCLibs do not load without it.
 - [What each module offers](wiki/information/modules.md)
 - [Compatibility](wiki/information/compatibility.md)
 - [Release notes](wiki/logs)
+
+## License
+
+MCLibs is open core. You may use, change and sell it under the
+[MCEngine Open Core License](LICENSE), which is the MIT License with one added condition: if
+you build on it, fork it, distribute it or sell it, say where the original comes from and
+link to <https://github.com/MCEngine/plugin-libs>.
+[Read what this means](https://mcengine.github.io/license/).

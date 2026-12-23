@@ -10,5 +10,6 @@ updated: 2026-12-23
 
 ## 2026
 
+- 2026-12-23: [[2026-12-23-open-core-license|Open Core License]]
 - 2026-12-23: [[2026-12-23-git-and-discord|Git and Discord]]
 - 2026-12-22: [[2026-12-22-shared-library|Shared Library]]
