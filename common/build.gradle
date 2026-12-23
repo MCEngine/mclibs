@@ -1,7 +1,9 @@
-// Pure Java. Every supported server provides Gson, so it is not shaded.
+// Pure Java. Every supported server provides Gson, and plugin.yml has the server
+// load BouncyCastle, so neither is shaded.
 dependencies {
     api project(':api')
     compileOnly 'com.google.code.gson:gson:2.14.0'
+    compileOnly 'org.bouncycastle:bcprov-jdk18on:1.84'
 
     testImplementation 'org.xerial:sqlite-jdbc:3.50.3.0'
 }

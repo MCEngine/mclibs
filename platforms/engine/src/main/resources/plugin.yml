@@ -5,3 +5,6 @@ api-version: '1.20'
 author: MCEngine
 description: The code MCEngine family plugins share. It adds no commands and stores nothing.
 folia-supported: true
+# Signs requests to the central server. The server downloads it, so the jar stays small.
+libraries:
+  - org.bouncycastle:bcprov-jdk18on:1.84
