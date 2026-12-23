@@ -9,7 +9,7 @@ updated: 2026-12-23
 # Project Status
 
 > [!abstract] Snapshot
-> The four modules are implemented and build. `project-version` is `0.1.0`, the first release.
+> The four modules are implemented and build. `project-version` is `0.2.0`.
 
 ## Implemented Capabilities
 

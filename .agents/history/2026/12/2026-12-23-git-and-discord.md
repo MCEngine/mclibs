@@ -27,6 +27,10 @@ MCLibs now holds the GitHub, GitLab and Discord clients that were libraries of t
 - Fixed: `.gitignore` hid `.agents/build/`, so [[gradle-build]] was missing from the repository.
 - Decided: [[0003-service-clients-in-mclibs]].
 
+### Task 2: release/0.2.0
+
+- Set `project-version` to `0.2.0` and added `wiki/logs/0/2/0/CHANGELOG.md`. Task 1 merged as pull request 3.
+
 ## Verification
 
 - `./gradlew build` passed with 108 tests.
