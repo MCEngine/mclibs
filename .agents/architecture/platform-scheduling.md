@@ -17,7 +17,7 @@ updated: 2026-12-24
 | `BukkitPlatformScheduler` | `bukkit`, package-private | Spigot, Paper (the default) |
 | `FoliaPlatformScheduler` | `bukkit`, package-private | Folia |
 
-`PlatformSchedulers` chooses the Folia one when `io.papermc.paper.threadedregions.RegionizedServer` exists.
+`PlatformSchedulers` chooses the Folia one when `ServerType.current()` in `bukkit.server` is `FOLIA`. `ServerType` is the only place that tells Spigot, Paper and Folia apart, by a class only they have.
 
 ## Rules
 

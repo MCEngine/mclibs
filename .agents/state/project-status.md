@@ -19,6 +19,7 @@ updated: 2026-12-24
 - Account key and the shared `accounts` table for SQLite, MySQL and PostgreSQL: complete, see [[module-layout]]
 - AI provider contract, lookup and tool registration: complete, see [[agent-contract]]
 - Scheduler for Spigot, Paper and Folia: complete, see [[platform-scheduling]]
+- Server software, Spigot, Paper or Folia, in `ServerType`: complete, see [[platform-scheduling]]
 - GitHub, GitLab and Discord clients on one HTTP layer: complete, see [[module-layout]]
 - Version check for every plugin, from its tags: complete, see [[0006-git-provider-and-version-check]]
 - Central server signing, endpoint settings and access rules: complete, see [[module-layout]]
@@ -33,4 +34,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-server-jar-in-bukkit|Server Jar in bukkit]]
+- [[2026-12-24-server-type|Server Type]]

@@ -18,7 +18,7 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 |--------|----------|------------|
 | `api` | `api.account`, `api.agent`, `api.access`, `api.git` | The JDK only |
 | `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
-| `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.version` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
+| `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.server`, `bukkit.version` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
 
 ## API File
 

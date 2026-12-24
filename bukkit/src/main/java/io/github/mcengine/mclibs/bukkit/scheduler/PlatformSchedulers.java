@@ -1,5 +1,6 @@
 package io.github.mcengine.mclibs.bukkit.scheduler;
 
+import io.github.mcengine.mclibs.bukkit.server.ServerType;
 import org.bukkit.plugin.Plugin;
 
 import java.util.Objects;
@@ -10,11 +11,8 @@ import java.util.function.Function;
  */
 public final class PlatformSchedulers {
 
-    /** The class only Folia and its forks have. */
-    private static final String FOLIA_CLASS = "io.papermc.paper.threadedregions.RegionizedServer";
-
     private static volatile Function<Plugin, PlatformScheduler> factory =
-            isFolia() ? FoliaPlatformScheduler::new : BukkitPlatformScheduler::new;
+            ServerType.current() == ServerType.FOLIA ? FoliaPlatformScheduler::new : BukkitPlatformScheduler::new;
 
     private PlatformSchedulers() {
     }
@@ -37,14 +35,5 @@ public final class PlatformSchedulers {
      */
     public static void use(Function<Plugin, PlatformScheduler> replacement) {
         factory = Objects.requireNonNull(replacement, "replacement");
-    }
-
-    private static boolean isFolia() {
-        try {
-            Class.forName(FOLIA_CLASS);
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
     }
 }
