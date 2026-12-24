@@ -16,7 +16,8 @@ internet access once.
    dependency.
 3. Restart the server.
 
-It needs Java 25. Plugins that depend on MCLibs do not load without it.
+It needs Java 25. Use Java 25.0.5 or newer: from that version on, HTTPS connections use a post-quantum
+key exchange (X25519MLKEM768). MCLibs logs a warning on an older one. Plugins that depend on MCLibs do not load without it.
 
 ## What is in it
 

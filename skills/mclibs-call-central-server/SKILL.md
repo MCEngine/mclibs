@@ -117,11 +117,11 @@ Signatures:
 - `CentralSettings.read(ConfigurationSection central, Function<String, String> env)` returns `CentralEndpoint(String url, String apiKey, int timeoutSeconds)`.
 - `MCLibsProvider.centralSetting(String configValue, String envName, Function<String, String> env)` picks one setting the same way.
 - `MCLibsProvider.centralUrlProblem(String url)` returns the reason to refuse an address. Only `https` passes, and `http` to this machine.
-- `MCLibsProvider.centralClient(String baseUrl, String token, Duration timeout)` throws `IllegalArgumentException` for an address that is not HTTP.
-- `CentralHttpClient`: `send(String method, String path, JsonObject body)` returns every answer; `write(method, path, body)` fails on a non-2xx status; `read(String path, T missing, Function<JsonElement, T> parser)` answers `missing` on 404; `checkHealth()` calls `/health`; `close()`.
+- `MCLibsProvider.centralClient(String baseUrl, String token, Duration timeout)` throws `IllegalArgumentException` for an address that `centralUrlProblem` refuses. An issued `mcc_` key signs each request with ML-DSA-65 and never leaves the server. Any other key is sent as a bearer token.
+- `CentralHttpClient`: `send(String method, String path, JsonObject body)` returns every answer; `write(method, path, body)` fails on a non-2xx status; `read(String path, T missing, Function<JsonElement, T> parser)` answers `missing` on 404; `checkHealth()` calls `/health`; `close()`. A busy answer (429) is tried again twice.
 - A refused call fails with `io.github.mcengine.mclibs.common.central.CentralServerException`, which has `int status()`.
 
-Signed requests: `MCLibsProvider.centralCredential(String apiKey)` returns a `CentralCredential` whose `authorization(String method, String pathAndQuery, String bodySha256Hex)` gives the `Authorization` header for your own HTTP request. An issued `mcc_` key signs the request, any other key is a bearer token. Hash the body with `MCLibsProvider.sha256Hex(byte[])`. `CentralHttpClient` sends the key as a bearer token and does not sign.
+Signed requests: `MCLibsProvider.centralCredential(String apiKey)` returns a `CentralCredential` whose `authorization(String method, String pathAndQuery, String bodySha256Hex)` gives the `Authorization` header for your own HTTP request. `CentralHttpClient` already does this. Hash the body with `MCLibsProvider.sha256Hex(byte[])`.
 
 No function blocks. Futures complete off the game threads; schedule back before you touch Bukkit. Never log the key.
 

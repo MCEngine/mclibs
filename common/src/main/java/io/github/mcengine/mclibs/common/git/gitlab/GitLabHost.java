@@ -121,7 +121,9 @@ public final class GitLabHost extends RestGitHost {
      */
     private GitAsset toAsset(String project, String tag, JsonNode link) {
         String direct = link.get("direct_asset_url").text();
-        int marker = direct.indexOf(DOWNLOADS);
+        // GitLab repeats an outside address here, which may hold the same word.
+        int release = direct.indexOf("/-/releases/");
+        int marker = release < 0 ? -1 : direct.indexOf(DOWNLOADS, release);
         String url = (marker >= 0)
                 ? rest().uri(releasePath(project, tag) + direct.substring(marker)).toString()
                 : link.get("url").text();

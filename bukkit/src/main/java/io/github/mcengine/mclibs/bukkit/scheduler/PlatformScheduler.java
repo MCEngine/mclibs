@@ -41,7 +41,8 @@ public interface PlatformScheduler {
      *
      * @param entity  The entity.
      * @param task    The task.
-     * @param retired Runs instead when the entity is gone; may be null.
+     * @param retired Runs instead when the entity is gone; may be null. A player who left is gone, also when
+     *                they joined again: that is a new entity.
      */
     void runForEntity(Entity entity, Runnable task, Runnable retired);
 

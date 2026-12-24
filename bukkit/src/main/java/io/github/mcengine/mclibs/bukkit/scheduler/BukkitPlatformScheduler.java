@@ -72,7 +72,18 @@ final class BukkitPlatformScheduler implements PlatformScheduler {
     @Override
     public CompletableFuture<Boolean> teleport(Entity entity, Location target) {
         CompletableFuture<Boolean> moved = new CompletableFuture<>();
-        executeForEntity(entity, () -> moved.complete(entity.teleport(target)));
+        Runnable move = () -> {
+            try {
+                moved.complete(entity.teleport(target));
+            } catch (RuntimeException e) {
+                moved.completeExceptionally(e);
+            }
+        };
+        if (owns(entity)) {
+            move.run();
+        } else {
+            runForEntity(entity, move, () -> moved.complete(false));
+        }
         return moved;
     }
 
@@ -98,11 +109,19 @@ final class BukkitPlatformScheduler implements PlatformScheduler {
 
     /** Matches Folia, which retires the task of an entity that left. A dead player is still there. */
     private static void runUnlessGone(Entity entity, Runnable task, Runnable retired) {
-        if (entity instanceof Player player ? player.isOnline() : entity.isValid()) {
+        if (entity instanceof Player player ? isConnected(player) : entity.isValid()) {
             task.run();
         } else if (retired != null) {
             retired.run();
         }
+    }
+
+    /**
+     * {@code isOnline} looks the player up by id, so it is also true for the object of an old connection after a
+     * rejoin. Items put into or taken from that object are lost or doubled.
+     */
+    private static boolean isConnected(Player player) {
+        return player.getServer().getPlayer(player.getUniqueId()) == player;
     }
 
     private static long atLeastOne(long ticks) {

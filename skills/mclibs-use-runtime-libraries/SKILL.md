@@ -16,7 +16,7 @@ MCLibs lets the server download the usual runtime libraries once. Your plugin us
 
 ## Prerequisites
 
-- Java 25. MCLibs 0.4.0 or newer is a server plugin that must be installed beside yours.
+- Java 25. MCLibs 0.7.0 or newer is a server plugin that must be installed beside yours.
 - `plugin.yml` of your plugin, with no `libraries` entry for anything in the table below:
 
 ```yaml
@@ -56,13 +56,15 @@ package com.example.yourplugin;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
+import io.github.mcengine.mclibs.common.MCLibsProvider;
+
 public final class Database {
 
     /** Connects to the database: call from an async task, and close the result in onDisable. */
     public static HikariDataSource open(String host, int port, String database, String user, String password) {
         HikariConfig config = new HikariConfig();
         config.setDriverClassName("org.postgresql.Driver");
-        config.setJdbcUrl("jdbc:postgresql://" + host + ":" + port + "/" + database);
+        config.setJdbcUrl(MCLibsProvider.postgresqlUrl(host, port, database, false));
         config.setUsername(user);
         config.setPassword(password);
         config.setMaximumPoolSize(4);
@@ -73,6 +75,7 @@ public final class Database {
 
 2. Use these rules:
 
+- `MCLibsProvider.mysqlUrl` and `postgresqlUrl` `(String host, int port, String database, boolean verifyTls)` build the address. The connection is encrypted when the server can, and a dead connection ends after 30 seconds. Pass `true` to refuse a server without a valid certificate. They are in `io.github.mcengine:plugin-libs-common:0.6.0` from `https://maven.pkg.github.com/MCEngine/plugin-libs`, which needs a GitHub login.
 - For MongoDB, call `com.mongodb.client.MongoClients.create(uri)`. No driver class is needed.
 - Never query on a game thread.
 - Spigot and Paper ship their own SQLite and MySQL drivers. Their classes win, so the version can differ from the one you compile against.

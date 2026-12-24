@@ -33,6 +33,17 @@ public interface AgentTool {
     String getPermission();
 
     /**
+     * Tells whether a person has to confirm each call. The AI reads text that
+     * players wrote, so it must not install a plugin, change a key or change
+     * other data that matters only because a text told it to.
+     *
+     * @return True for a tool the AI provider runs only after the caller confirmed the call.
+     */
+    default boolean needsConfirmation() {
+        return false;
+    }
+
+    /**
      * Runs the tool. It may be called from any thread.
      *
      * @param arguments The arguments the AI passed; never null.

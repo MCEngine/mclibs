@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the plugin-libs repository, including capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Project Status
@@ -23,15 +23,16 @@ updated: 2026-12-24
 - GitHub, GitLab and Discord clients on one HTTP layer: complete, see [[module-layout]]
 - Version check for every plugin, from its tags: complete, see [[0006-git-provider-and-version-check]]
 - Central server signing, endpoint settings and access rules: complete, see [[module-layout]]
+- Item codec for databases, `StoredItems`, and database addresses, `JdbcUrls`: complete, see [[module-layout]]
 - Central server client, head textures, messages and text helpers: complete, see [[module-layout]]
 
 ## Build and Test Health
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed, 118 tests | 2026-12-24 |
+| Build and tests | `./gradlew build` | passed, 128 tests | 2026-12-25 |
 | On a server | none | not run | 2026-12-22 |
 
 ## Last Change
 
-- [[2026-12-24-server-type|Server Type]]
+- [[2026-12-25-shared-security|Shared Security]]

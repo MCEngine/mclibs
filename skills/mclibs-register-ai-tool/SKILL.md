@@ -109,6 +109,7 @@ public final class RepeatTool implements AgentTool {
 2. Use these rules and signatures:
 
 - `AgentTool` methods: `getName()` unique snake_case, `getDescription()` for the model, `getParametersJsonSchema()`, `getCategories()`, `getPermission()`, `execute(Map<String, Object> arguments, ToolCaller caller)`.
+- Override `needsConfirmation()` with `true` when the tool installs, deletes or changes something that matters. The AI reads text that players wrote, so a person must confirm such a call.
 - `AgentServices.register(Plugin plugin, List<? extends AgentTool> tools)` returns `false` and logs one line when there is no AI provider. Your plugin carries on.
 - To describe a category to the model: `AgentServices.find(plugin).ifPresent(a -> a.registerCategory("yourplugin", "What these tools do"))`. A tool with the same name replaces the older one.
 - A player needs the permission node before the AI may run the tool for them. Operators pass and the server is never restricted. Declare the node in your `plugin.yml`.

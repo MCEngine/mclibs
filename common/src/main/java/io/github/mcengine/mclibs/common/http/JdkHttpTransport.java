@@ -19,7 +19,8 @@ import java.util.concurrent.CompletableFuture;
  *
  * <p>Requests run on the client's own executor, never on the caller's thread.
  * Redirects are followed for {@code GET} only, never from HTTPS to HTTP, and a
- * redirect to another host carries no header that could hold a token.</p>
+ * redirect to another host carries no header that could hold a token. An
+ * answer has a size limit and a time limit.</p>
  */
 public final class JdkHttpTransport implements HttpTransport, AutoCloseable {
 
@@ -27,6 +28,16 @@ public final class JdkHttpTransport implements HttpTransport, AutoCloseable {
      * How many redirects one request may take.
      */
     private static final int MAX_REDIRECTS = 5;
+
+    /**
+     * The largest answer read into memory. No plugin jar comes near it.
+     */
+    private static final long MAX_ANSWER_BYTES = 256L * 1024 * 1024;
+
+    /**
+     * How long the body of an answer may take after the request timeout, enough for a large file.
+     */
+    private static final Duration BODY_TIME = Duration.ofMinutes(5);
 
     /**
      * The statuses that point a {@code GET} somewhere else.
@@ -106,7 +117,9 @@ public final class JdkHttpTransport implements HttpTransport, AutoCloseable {
         } catch (IllegalArgumentException e) {
             return CompletableFuture.failedFuture(e);
         }
-        return this.client.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray())
+        CompletableFuture<HttpResponse<byte[]>> sent = this.client.sendAsync(request,
+                HttpResponse.BodyHandlers.limiting(HttpResponse.BodyHandlers.ofByteArray(), MAX_ANSWER_BYTES));
+        return HttpDeadline.within(sent, this.requestTimeout.plus(BODY_TIME))
                 .thenApply(JdkHttpTransport::toResult)
                 .thenCompose(result -> {
                     Optional<HttpCall> next = (redirectsLeft > 0) ? redirect(call, result) : Optional.empty();
