@@ -3,7 +3,9 @@
 MCLibs is the code that MCEngine family plugins share, as one server plugin for SpigotMC,
 PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.
 
-It adds no commands, has no configuration and stores nothing.
+It adds no commands, has no configuration and stores nothing. On its first start it lets the
+server download the libraries these plugins need, such as database drivers, so the server needs
+internet access once.
 
 ## Install
 

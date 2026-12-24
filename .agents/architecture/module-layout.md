@@ -37,5 +37,6 @@ Four modules under the package root `io.github.mcengine.mclibs`. Dependencies po
 
 - `api` holds interfaces, records and enums. Logic in it is limited to validating and normalizing its own values.
 - BouncyCastle is `compileOnly` in `common/build.gradle` and a `libraries` entry in `platforms/engine/src/main/resources/plugin.yml`. Change both versions together.
+- The other `libraries` entries are for dependent plugins, see [[0005-runtime-libraries-in-mclibs]].
 - `bukkit` compiles against Spigot, not Paper, so a Paper or Folia call does not compile there. Put it in `platforms/engine`.
 - `common/src/main/resources/schema/accounts/` holds the only copy of the shared `accounts` table. It must stay byte for byte what installed databases already have.

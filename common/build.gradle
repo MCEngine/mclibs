@@ -2,8 +2,8 @@
 // load BouncyCastle, so neither is shaded.
 dependencies {
     api project(':api')
-    compileOnly 'com.google.code.gson:gson:2.14.0'
-    compileOnly 'org.bouncycastle:bcprov-jdk18on:1.84'
+    compileOnly 'com.google.code.gson:gson:2.15.0'
+    compileOnly 'org.bouncycastle:bcprov-jdk18on:1.87'
 
-    testImplementation 'org.xerial:sqlite-jdbc:3.50.3.0'
+    testImplementation 'org.xerial:sqlite-jdbc:3.55.0.0'
 }

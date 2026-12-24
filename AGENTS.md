@@ -15,7 +15,7 @@ updated: 2026-12-22
 
 ## Tech Stack
 
-- Java 25 toolchain, Gradle 9.5.0 wrapper, `io.github.mcengine.build-logic` 0.3.0 from the Gradle Plugin Portal (`build.gradle`).
+- Java 25 toolchain, Gradle 9.9.4 wrapper, `io.github.mcengine.build-logic` 0.4.1 from the Gradle Plugin Portal (`build.gradle`).
 - Spigot API for `bukkit`, Folia API for `platforms/engine`, Gson from the server.
 - JUnit 6 in every library module; Mockito in `bukkit`.
 
@@ -82,6 +82,7 @@ For developers of other plugins (published, public contract only):
 - [Send a Discord Message](skills/mclibs-send-discord-message/SKILL.md)
 - [Send a Chat Message](skills/mclibs-send-message/SKILL.md)
 - [Show a Head With a Texture](skills/mclibs-show-player-head/SKILL.md)
+- [Use a Database Driver Without Listing It](skills/mclibs-use-runtime-libraries/SKILL.md)
 - [Store Data for an Account](skills/mclibs-store-account/SKILL.md)
 
 ## State and History
