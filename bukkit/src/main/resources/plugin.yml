@@ -1,6 +1,6 @@
 name: ${name}
 version: ${version}
-main: io.github.mcengine.mclibs.engine.MCLibsPlugin
+main: io.github.mcengine.mclibs.bukkit.MCLibsPlugin
 api-version: '1.20'
 author: MCEngine
 # The repository whose tags the version check reads.

@@ -13,16 +13,17 @@ source-paths:
   - gradle.properties
   - common/build.gradle
   - bukkit/build.gradle
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Gradle Build
 
 | Path | Role |
 |------|------|
-| `build.gradle` | Applies `io.github.mcengine.build-logic` 0.4.1 from the Gradle Plugin Portal and names the plugin, which turns on its conventions: Java 25, repositories, module dependencies, JUnit, `plugin.yml` expansion, publishing and the engine jar. |
-| `settings.gradle` | Includes the four modules and the foojay toolchain resolver. |
+| `build.gradle` | Applies `io.github.mcengine.build-logic` 0.5.0 from the Gradle Plugin Portal and names the plugin, which turns on its conventions: Java 25, repositories, module dependencies, JUnit, `plugin.yml` expansion, publishing and the server jar. It sets `bukkitApi` to the Folia API. |
+| `settings.gradle` | Includes the three modules and the foojay toolchain resolver. |
 | `common/build.gradle` | Gson and BouncyCastle, both `compileOnly`; tests see them too. |
+| `bukkit/build.gradle` | Mockito for tests, and `compileSpigot`, which compiles all but `FoliaPlatformScheduler` against the Spigot API. |
 | `gradle.properties` | The project identity and `project-version`, the one version of every module. |
 | `gradle/wrapper/gradle-wrapper.properties` | Gradle 9.9.4. |
 

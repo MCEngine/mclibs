@@ -10,6 +10,7 @@ updated: 2026-12-24
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-server-jar-in-bukkit|Server Jar in bukkit]]
 - 2026-12-24: [[2026-12-24-git-provider|Git Provider and Version Check]]
 - 2026-12-24: [[2026-12-24-runtime-libraries|Runtime Libraries]]
 - 2026-12-24: [[2026-12-24-provider-api|Provider API]]

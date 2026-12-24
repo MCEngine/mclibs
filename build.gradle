@@ -1,9 +1,11 @@
 // Everything the modules share comes from the MCEngine convention plugin:
 // https://github.com/MCEngine/gradle-plugin
 plugins {
-    id 'io.github.mcengine.build-logic' version '0.4.1'
+    id 'io.github.mcengine.build-logic' version '0.5.0'
 }
 
 mcengineBuild {
     pluginName = 'MCLibs'
+    // Folia has no 26.4 API yet.
+    bukkitApi = 'dev.folia:folia-api:26.3.build.31-stable'
 }

@@ -5,8 +5,7 @@ tags:
   - agents/domain
 source-paths:
   - bukkit/src/main/java/io/github/mcengine/mclibs/bukkit/scheduler/
-  - platforms/engine/src/main/java/io/github/mcengine/mclibs/engine/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Platform Scheduling
@@ -16,9 +15,9 @@ updated: 2026-12-22
 | Class | Where | Used on |
 |-------|-------|---------|
 | `BukkitPlatformScheduler` | `bukkit`, package-private | Spigot, Paper (the default) |
-| `FoliaPlatformScheduler` | `platforms/engine`, package-private | Folia |
+| `FoliaPlatformScheduler` | `bukkit`, package-private | Folia |
 
-`MCLibsPlugin.onEnable` calls `PlatformSchedulers.use(...)` when `io.papermc.paper.threadedregions.RegionizedServer` exists. Every dependent plugin lists MCLibs under `depend`, so it enables after the choice is made.
+`PlatformSchedulers` chooses the Folia one when `io.papermc.paper.threadedregions.RegionizedServer` exists.
 
 ## Rules
 

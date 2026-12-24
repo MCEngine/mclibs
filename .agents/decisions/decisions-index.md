@@ -14,3 +14,4 @@ updated: 2026-12-24
 - 0004 accepted: [[0004-one-api-file|One API File]]
 - 0005 accepted: [[0005-runtime-libraries-in-mclibs|Runtime Libraries in MCLibs]]
 - 0006 accepted: [[0006-git-provider-and-version-check|Git Provider and Version Check]]
+- 0007 accepted: [[0007-server-jar-in-bukkit|Server Jar in bukkit]]

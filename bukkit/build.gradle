@@ -1,3 +1,21 @@
+configurations {
+    dependencyScope('spigot')
+    resolvable('spigotClasspath') { extendsFrom(spigot) }
+}
+
 dependencies {
+    spigot 'org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT'
+    spigot project(':common')
     testImplementation 'org.mockito:mockito-core:5.25.0'
 }
+
+// The module compiles against the Folia API for one scheduler. This compiles the rest against
+// Spigot, so a call that only Paper or Folia has fails the build.
+def compileSpigot = tasks.register('compileSpigot', JavaCompile) {
+    javaCompiler = tasks.named('compileJava', JavaCompile).flatMap { it.javaCompiler }
+    source = sourceSets.main.java.matching { exclude '**/FoliaPlatformScheduler.java' }
+    // The main classes hold the excluded one, which PlatformSchedulers names.
+    classpath = configurations.spigotClasspath + files(tasks.named('compileJava', JavaCompile).flatMap { it.destinationDirectory })
+    destinationDirectory = layout.buildDirectory.dir('classes/spigot')
+}
+tasks.named('check') { dependsOn compileSpigot }

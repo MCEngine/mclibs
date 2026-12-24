@@ -9,7 +9,7 @@ updated: 2026-12-24
 # Project Status
 
 > [!abstract] Snapshot
-> The four modules are implemented and build. `project-version` is `0.5.0`.
+> The three modules are implemented and build. `project-version` is `0.5.0`.
 
 ## Implemented Capabilities
 
@@ -33,4 +33,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-git-provider|Git Provider and Version Check]]
+- [[2026-12-24-server-jar-in-bukkit|Server Jar in bukkit]]
