@@ -17,21 +17,25 @@ Four modules under the package root `io.github.mcengine.mclibs`. Dependencies po
 
 | Module | Packages | May import |
 |--------|----------|------------|
-| `api` | `api.account`, `api.agent`, `api.access` | The JDK only |
-| `common` | `common` (`MCLibsProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
-| `bukkit` | `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config` | `common`, `api`, Spigot API |
+| `api` | `api.account`, `api.agent`, `api.access`, `api.git` | The JDK only |
+| `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
+| `bukkit` | `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.version` | `common`, `api`, Spigot API |
 | `platforms/engine` | `engine` | Everything above, Folia API |
 
 ## API File
 
-`common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the one entry point to the services of `common`. Each static function makes one delegating call. The work stays in the class it calls. See [[0004-one-api-file]].
+`common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the one entry point to the services of `common`, except GitHub, GitLab and version checks, whose entry is `MCLibsGitProvider.java` beside it. Each static function makes one delegating call. The work stays in the class it calls. See [[0004-one-api-file]] and [[0006-git-provider-and-version-check]].
 
 ## Clients
 
 - `common.http` is the base: `HttpTransport` is the seam tests replace, `JdkHttpTransport` the real one, `RestClient` adds the base URL, status handling and JSON.
-- `common.git` has one contract, `GitHost`. `RestGitHost` holds what GitHub and GitLab share; `GitHubHost` and `GitLabHost` name the paths and convert the documents.
+- `api.git` has one contract, `GitHost`, and its records. `RestGitHost` in `common.git` holds what GitHub and GitLab share; `GitHubHost` and `GitLabHost`, each in its own package, name the paths and convert the documents. `VersionTags` reads versions from tags.
 - `common.discord` splits a send into `QueuedDiscordApi` (queue and thread), `DiscordDelivery` (attempts and waits), `DiscordRetryPolicy` (decisions) and `DiscordRequests` (address, headers, JSON).
 - A token goes only to its own API: `RestClient` checks the address, and `JdkHttpTransport` drops the headers on a redirect to another host.
+
+## Version Check
+
+`PluginVersions.enable` in `bukkit.version` is the one call each plugin makes. `VersionCommand` wraps the command's executor and completer and takes only the exact input `version check`. `VersionReporter` reads the version and `website` from `plugin.yml`, runs the check off the game threads and words the result. A system property keeps the check at start to once per JVM.
 
 ## Rules
 

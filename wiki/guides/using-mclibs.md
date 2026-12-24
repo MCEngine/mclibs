@@ -69,15 +69,25 @@ AgentServices.find(this).ifPresent(agents -> agents
 Look the agent service up each time you use it. It is missing while MCAgents is not
 installed, switched off or reloading.
 
-Check GitHub for a newer version. `MCLibsProvider.gitLab` works the same way. Keep the transport,
-and close it in `onDisable`:
+Tell the server owner when a newer version of your plugin exists. `plugin.yml` holds the version, which
+Gradle writes, and the repository on github.com or gitlab.com:
+
+```yaml
+version: ${version}
+website: https://github.com/ExampleOrg/example-plugin
+```
+
+Then one call in `onEnable`, after the command has its executor, checks once per server start and adds
+`/example version check`:
 
 ```java
-JdkHttpTransport transport = MCLibsProvider.httpTransport(Duration.ofSeconds(10));
-GitHost github = MCLibsProvider.gitHub(transport, GitHubHost.DEFAULT_BASE_URL, null, "ExamplePlugin");
-github.hasNewerTag("ExampleOrg/example-plugin", getDescription().getVersion())
-        .thenAccept(newer -> getLogger().info(newer ? "An update is out." : "Up to date."));
+PluginVersions.enable(this, "example", "example.command.version");
 ```
+
+A private repository needs a token in `version_check.token` of your `config.yml`, or in the environment
+variable `GITHUB_TOKEN` or `GITLAB_TOKEN`.
+
+`MCLibsGitProvider` is the entry to everything else on GitHub and GitLab, such as releases and files.
 
 Send a message to a Discord channel. Keep one sender, and close it in `onDisable`:
 

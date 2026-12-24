@@ -8,7 +8,7 @@ metadata:
 
 # Add a Provider Function
 
-`common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the API of `common`. MCLibs is stateless: the class is final, has a private constructor and only static functions.
+`common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the API of `common`. Functions for GitHub, GitLab and versions go in `MCLibsGitProvider.java` beside it, under the same rules. MCLibs is stateless: the class is final, has a private constructor and only static functions.
 
 1. Put the work in a class of its own under `common/src/main/java/io/github/mcengine/mclibs/common/{package}/`, one responsibility per class, with a test in `common/src/test/java/` at the same path. Only `common` and `api` types may appear: no server type. A service that needs a server type belongs in `bukkit` and is not wrapped.
 2. Add the function to the provider: at most one guard, then one delegating call. No loop, stream, lock, thread, logging or instance field. `MCLibsProviderTest` fails on most of these.

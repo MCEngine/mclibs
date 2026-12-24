@@ -20,6 +20,7 @@ updated: 2026-12-24
 - AI provider contract, lookup and tool registration: complete, see [[agent-contract]]
 - Scheduler for Spigot, Paper and Folia: complete, see [[platform-scheduling]]
 - GitHub, GitLab and Discord clients on one HTTP layer: complete, see [[module-layout]]
+- Version check for every plugin, from its tags: complete, see [[0006-git-provider-and-version-check]]
 - Central server signing, endpoint settings and access rules: complete, see [[module-layout]]
 - Central server client, head textures, messages and text helpers: complete, see [[module-layout]]
 
@@ -32,4 +33,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-runtime-libraries|Runtime Libraries]]
+- [[2026-12-24-git-provider|Git Provider and Version Check]]
