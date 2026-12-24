@@ -25,4 +25,5 @@ updated: 2026-12-22
 - A blank `AgentRequest.token` spends the caller's own key. `ToolCaller.SERVER` is the server.
 - `AgentCredential` reports only whether a key exists. No method hands out a player's key.
 - `AgentTool.getPermission()` is abstract on purpose: each plugin names its own node.
+- `AgentTool.needsConfirmation()` is `false` by default. The provider runs a tool that answers `true` only after the caller confirmed the call, because the AI reads text that players wrote.
 - `AgentsSettings.GLOBAL` (`global`) defers a value to the provider; the resolve methods take the result of `find`.
