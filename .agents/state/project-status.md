@@ -9,7 +9,7 @@ updated: 2026-12-24
 # Project Status
 
 > [!abstract] Snapshot
-> The four modules are implemented and build. `project-version` is `0.4.0`.
+> The four modules are implemented and build. `project-version` is `0.5.0`.
 
 ## Implemented Capabilities
 
@@ -28,7 +28,7 @@ updated: 2026-12-24
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed, 109 tests | 2026-12-24 |
+| Build and tests | `./gradlew build` | passed, 118 tests | 2026-12-24 |
 | On a server | none | not run | 2026-12-22 |
 
 ## Last Change
