@@ -14,25 +14,30 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Answers recorded addresses and 404 for every other one.
  */
-final class FakeGitServer implements HttpTransport {
+public final class FakeGitServer implements HttpTransport {
 
     /**
      * The requests received.
      */
-    final List<HttpCall> calls = new ArrayList<>();
+    private final List<HttpCall> calls = new ArrayList<>();
 
     /**
      * The answers, by address.
      */
     private final Map<String, HttpResult> answers = new HashMap<>();
 
-    FakeGitServer on(String address, String body) {
+    public FakeGitServer on(String address, String body) {
         return on(address, body, Map.of());
     }
 
-    FakeGitServer on(String address, String body, Map<String, List<String>> headers) {
+    public FakeGitServer on(String address, String body, Map<String, List<String>> headers) {
         this.answers.put(address, new HttpResult(200, headers, body.getBytes(StandardCharsets.UTF_8), null));
         return this;
+    }
+
+    /** {@return the requests received} */
+    public List<HttpCall> calls() {
+        return this.calls;
     }
 
     @Override

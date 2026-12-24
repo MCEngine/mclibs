@@ -1,5 +1,11 @@
-package io.github.mcengine.mclibs.common.git;
+package io.github.mcengine.mclibs.common.git.gitlab;
 
+import io.github.mcengine.mclibs.api.git.GitAsset;
+import io.github.mcengine.mclibs.api.git.GitRateLimit;
+import io.github.mcengine.mclibs.api.git.GitRelease;
+import io.github.mcengine.mclibs.api.git.GitRepository;
+import io.github.mcengine.mclibs.api.git.GitTag;
+import io.github.mcengine.mclibs.common.git.RestGitHost;
 import io.github.mcengine.mclibs.common.http.HttpResult;
 import io.github.mcengine.mclibs.common.http.HttpTransport;
 import io.github.mcengine.mclibs.common.json.JsonNode;
@@ -76,27 +82,27 @@ public final class GitLabHost extends RestGitHost {
     }
 
     @Override
-    String latestReleasePath(String project) {
+    protected String latestReleasePath(String project) {
         return projectPath(project) + "/releases/permalink/latest";
     }
 
     @Override
-    String releasePath(String project, String tag) {
+    protected String releasePath(String project, String tag) {
         return projectPath(project) + "/releases/" + encode(tag);
     }
 
     @Override
-    String tagsPath(String project) {
+    protected String tagsPath(String project) {
         return projectPath(project) + "/repository/tags";
     }
 
     @Override
-    GitTag toTag(JsonNode json) {
+    protected GitTag toTag(JsonNode json) {
         return new GitTag(json.get("name").text(), json.get("commit").get("id").text());
     }
 
     @Override
-    GitRelease toRelease(String project, JsonNode json) {
+    protected GitRelease toRelease(String project, JsonNode json) {
         String tag = json.get("tag_name").text();
         List<GitAsset> assets = json.get("assets").get("links").elements().stream()
                 .map(link -> toAsset(project, tag, link)).toList();

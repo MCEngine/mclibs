@@ -1,4 +1,4 @@
-package io.github.mcengine.mclibs.common.git;
+package io.github.mcengine.mclibs.api.git;
 
 /**
  * One repository a search found.

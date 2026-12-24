@@ -53,10 +53,11 @@ dependencies {
 ```java
 package com.example.yourplugin;
 
+import io.github.mcengine.mclibs.api.git.GitHost;
+import io.github.mcengine.mclibs.api.git.GitRelease;
+import io.github.mcengine.mclibs.common.MCLibsGitProvider;
 import io.github.mcengine.mclibs.common.MCLibsProvider;
-import io.github.mcengine.mclibs.common.git.GitHost;
-import io.github.mcengine.mclibs.common.git.GitLabHost;
-import io.github.mcengine.mclibs.common.git.GitRelease;
+import io.github.mcengine.mclibs.common.git.gitlab.GitLabHost;
 import io.github.mcengine.mclibs.common.http.JdkHttpTransport;
 
 import java.time.Duration;
@@ -71,15 +72,16 @@ public final class GitLabReleases implements AutoCloseable {
 
     /** @param token the access token, or null for public projects only */
     public GitLabReleases(String token, Logger logger) {
-        this.host = MCLibsProvider.gitLab(transport, GitLabHost.DEFAULT_BASE_URL, token, "YourPlugin");
+        this.host = MCLibsGitProvider.gitLab(transport, GitLabHost.DEFAULT_BASE_URL, token, "YourPlugin");
         this.logger = logger;
     }
 
     public void checkUpdate(String installed) {
-        host.hasNewerTag("example-group/example-plugin", installed).whenComplete((newer, error) -> {
+        MCLibsGitProvider.latestVersion(host, "example-group/example-plugin").whenComplete((latest, error) -> {
             if (error != null) {
                 logger.warning("Update check failed: " + MCLibsProvider.errorText(error));
             } else {
+                boolean newer = latest.isPresent() && MCLibsProvider.isNewerVersion(latest.get(), installed);
                 logger.info(newer ? "An update is out." : "Up to date.");
             }
         });
@@ -107,14 +109,14 @@ Functions of `GitHost`. A project is the full path of the repository, such as `e
 | `latestRelease(String project)` | `Optional<GitRelease>` |
 | `release(String project, String tag)` | `Optional<GitRelease>` |
 | `tags(String project)` | `List<GitTag>`, empty when the project does not exist |
-| `latestTag(String project)` | `Optional<GitTag>`: the highest version, not the newest date |
-| `hasNewerTag(String project, String version)` | `Boolean` |
 | `file(String project, String ref, String path)` | `Optional<String>` with the text of the file |
 | `readme(String project, String ref)` | `Optional<String>` |
-| `download(String url)` | `HttpResult`: `int status()`, `byte[] body()`, `String text()` |
+| `download(String url)` | `byte[]`, the file |
 | `rateLimit()` | `GitRateLimit(long limit, long remaining, Instant reset)` |
 
-Records, in `io.github.mcengine.mclibs.common.git`:
+`MCLibsGitProvider.latestVersion(GitHost host, String project)` gives an `Optional<String>`: the highest finished version among the tags, without its `v`.
+
+Records, in `io.github.mcengine.mclibs.api.git`:
 
 - `GitRepository(String path, String name, String owner, String description, String url, long stars)`
 - `GitRelease(String name, String tag, String body, String publishedAt, List<GitAsset> assets)`

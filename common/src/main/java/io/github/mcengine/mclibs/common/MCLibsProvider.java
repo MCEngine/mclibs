@@ -11,9 +11,6 @@ import io.github.mcengine.mclibs.common.central.config.ConfigOrEnv;
 import io.github.mcengine.mclibs.common.discord.DiscordApi;
 import io.github.mcengine.mclibs.common.discord.DiscordConfig;
 import io.github.mcengine.mclibs.common.discord.DiscordCredential;
-import io.github.mcengine.mclibs.common.git.GitHost;
-import io.github.mcengine.mclibs.common.git.GitHubHost;
-import io.github.mcengine.mclibs.common.git.GitLabHost;
 import io.github.mcengine.mclibs.common.http.HttpTransport;
 import io.github.mcengine.mclibs.common.http.JdkHttpTransport;
 import io.github.mcengine.mclibs.common.http.RestClient;
@@ -38,7 +35,8 @@ import java.util.logging.Logger;
 
 /**
  * The API of MCLibs: one entry to the services of {@code common}. MCLibs holds no state, so every
- * function is static and nothing is registered with Bukkit. Records, enums and the Bukkit helpers are
+ * function is static and nothing is registered with Bukkit. GitHub and GitLab are in
+ * {@link MCLibsGitProvider}. Records, enums and the Bukkit helpers are
  * used directly.
  */
 public final class MCLibsProvider {
@@ -83,34 +81,6 @@ public final class MCLibsProvider {
     public static RestClient restClient(HttpTransport transport, String baseUrl, String userAgent,
             Supplier<Map<String, String>> apiHeaders) {
         return new RestClient(transport, baseUrl, userAgent, apiHeaders);
-    }
-
-    /**
-     * Creates a reader of GitHub.
-     * Returns at once; may be called on a game thread.
-     *
-     * @param transport sends the requests
-     * @param baseUrl   the API address, usually {@link GitHubHost#DEFAULT_BASE_URL}
-     * @param token     the access token, or {@code null} for none
-     * @param userAgent the {@code User-Agent} header
-     * @return the host; its futures hold empty for what does not exist and fail on any other refusal
-     */
-    public static GitHost gitHub(HttpTransport transport, String baseUrl, String token, String userAgent) {
-        return new GitHubHost(transport, baseUrl, token, userAgent);
-    }
-
-    /**
-     * Creates a reader of GitLab.
-     * Returns at once; may be called on a game thread.
-     *
-     * @param transport sends the requests
-     * @param baseUrl   the API address, usually {@link GitLabHost#DEFAULT_BASE_URL}
-     * @param token     the access token, or {@code null} for none
-     * @param userAgent the {@code User-Agent} header
-     * @return the host; its futures hold empty for what does not exist and fail on any other refusal
-     */
-    public static GitHost gitLab(HttpTransport transport, String baseUrl, String token, String userAgent) {
-        return new GitLabHost(transport, baseUrl, token, userAgent);
     }
 
     /**

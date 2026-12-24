@@ -1,5 +1,12 @@
-package io.github.mcengine.mclibs.common.git;
+package io.github.mcengine.mclibs.common.git.gitlab;
 
+import io.github.mcengine.mclibs.api.git.GitAsset;
+import io.github.mcengine.mclibs.api.git.GitHost;
+import io.github.mcengine.mclibs.api.git.GitRateLimit;
+import io.github.mcengine.mclibs.api.git.GitRelease;
+import io.github.mcengine.mclibs.api.git.GitRepository;
+import io.github.mcengine.mclibs.api.git.GitTag;
+import io.github.mcengine.mclibs.common.git.FakeGitServer;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -46,7 +53,7 @@ class GitLabHostTest {
         assertEquals(List.of(new GitTag("v1", "a")), this.host.tags("g/p").join());
         assertEquals(Optional.of("text"), this.host.file("g/p", "v1", "src/a.yml").join());
         assertEquals(Optional.of("readme"), this.host.readme("g/p", "v1").join());
-        assertEquals("fake", this.server.calls.getFirst().headers().get("PRIVATE-TOKEN"));
+        assertEquals("fake", this.server.calls().getFirst().headers().get("PRIVATE-TOKEN"));
     }
 
     @Test
@@ -59,7 +66,7 @@ class GitLabHostTest {
 
         assertEquals(expected, this.host.search("eco", 5).join());
         assertEquals(expected, new GitLabHost(this.server, API, " ", "tests").search("eco", 5).join());
-        assertFalse(this.server.calls.getLast().headers().containsKey("PRIVATE-TOKEN"));
+        assertFalse(this.server.calls().getLast().headers().containsKey("PRIVATE-TOKEN"));
     }
 
     @Test

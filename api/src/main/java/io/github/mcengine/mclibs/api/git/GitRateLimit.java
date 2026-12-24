@@ -1,4 +1,4 @@
-package io.github.mcengine.mclibs.common.git;
+package io.github.mcengine.mclibs.api.git;
 
 import java.time.Instant;
 
@@ -19,7 +19,7 @@ public record GitRateLimit(long limit, long remaining, Instant reset) {
      * @param resetSeconds The reset time in seconds since 1970; -1 when unknown.
      * @return The limit.
      */
-    static GitRateLimit of(long limit, long remaining, long resetSeconds) {
+    public static GitRateLimit of(long limit, long remaining, long resetSeconds) {
         return new GitRateLimit(limit, remaining, resetSeconds < 0 ? null : Instant.ofEpochSecond(resetSeconds));
     }
 }
