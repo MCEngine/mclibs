@@ -1,5 +1,12 @@
-package io.github.mcengine.mclibs.common.git;
+package io.github.mcengine.mclibs.common.git.github;
 
+import io.github.mcengine.mclibs.api.git.GitAsset;
+import io.github.mcengine.mclibs.api.git.GitHost;
+import io.github.mcengine.mclibs.api.git.GitRateLimit;
+import io.github.mcengine.mclibs.api.git.GitRelease;
+import io.github.mcengine.mclibs.api.git.GitRepository;
+import io.github.mcengine.mclibs.api.git.GitTag;
+import io.github.mcengine.mclibs.common.git.FakeGitServer;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -9,7 +16,6 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Checks the GitHub paths, headers and documents.
@@ -36,17 +42,13 @@ class GitHubHostTest {
     }
 
     @Test
-    void readsEveryPageOfTagsAndFindsTheNewest() {
+    void readsEveryPageOfTags() {
         String next = API + "/repositories/1/tags?per_page=100&page=2";
         this.server.on(API + "/repos/o/r/tags?per_page=100", "[{\"name\":\"v1.9.0\",\"commit\":{\"sha\":\"a\"}}]",
                         Map.of("link", List.of("<" + API + "/x?page=1>; rel=\"prev\", <" + next + ">; rel=\"next\"")))
                 .on(next, "[{\"name\":\"v1.10.0\",\"commit\":{\"sha\":\"b\"}}]");
 
         assertEquals(List.of(new GitTag("v1.9.0", "a"), new GitTag("v1.10.0", "b")), this.host.tags("o/r").join());
-        assertEquals(Optional.of(new GitTag("v1.10.0", "b")), this.host.latestTag("o/r").join());
-        assertTrue(this.host.hasNewerTag("o/r", "1.9.0").join());
-        assertFalse(this.host.hasNewerTag("o/r", "1.10").join());
-        assertFalse(this.host.hasNewerTag("o/none", "1").join());
     }
 
     @Test
@@ -56,7 +58,7 @@ class GitHubHostTest {
         assertEquals(Optional.of("text"), this.host.file("o/r", "v1", "src/a b.yml").join());
         assertEquals(Optional.of("readme"), this.host.readme("o/r", "v1").join());
         assertEquals(Optional.empty(), this.host.file("o/r", "v1", "none").join());
-        assertEquals("application/vnd.github.raw", this.server.calls.getFirst().headers().get("Accept"));
+        assertEquals("application/vnd.github.raw", this.server.calls().getFirst().headers().get("Accept"));
     }
 
     @Test
@@ -78,7 +80,7 @@ class GitHubHostTest {
         this.host.download(API + "/a").join();
         this.host.download("https://elsewhere.test/a").join();
 
-        assertEquals("Bearer fake", this.server.calls.get(0).headers().get("Authorization"));
-        assertFalse(this.server.calls.get(1).headers().containsKey("Authorization"));
+        assertEquals("Bearer fake", this.server.calls().get(0).headers().get("Authorization"));
+        assertFalse(this.server.calls().get(1).headers().containsKey("Authorization"));
     }
 }

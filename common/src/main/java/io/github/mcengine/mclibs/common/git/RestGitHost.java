@@ -1,5 +1,8 @@
 package io.github.mcengine.mclibs.common.git;
 
+import io.github.mcengine.mclibs.api.git.GitHost;
+import io.github.mcengine.mclibs.api.git.GitRelease;
+import io.github.mcengine.mclibs.api.git.GitTag;
 import io.github.mcengine.mclibs.common.http.HttpResult;
 import io.github.mcengine.mclibs.common.http.HttpTransport;
 import io.github.mcengine.mclibs.common.http.RestClient;
@@ -17,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
  * What the GitHub and GitLab REST APIs have in common. A subclass names the
  * paths and converts the documents.
  */
-abstract class RestGitHost implements GitHost {
+public abstract class RestGitHost implements GitHost {
 
     /**
      * The page size, which is the most both hosts accept.
@@ -37,7 +40,7 @@ abstract class RestGitHost implements GitHost {
      * @param userAgent The {@code User-Agent} sent with every request.
      * @param headers   The headers only the host itself may see.
      */
-    RestGitHost(HttpTransport transport, String baseUrl, String userAgent, Map<String, String> headers) {
+    protected RestGitHost(HttpTransport transport, String baseUrl, String userAgent, Map<String, String> headers) {
         Map<String, String> fixed = Map.copyOf(headers);
         this.rest = new RestClient(transport, baseUrl, userAgent, () -> fixed);
     }
@@ -50,7 +53,7 @@ abstract class RestGitHost implements GitHost {
      * @param project The project.
      * @return The path.
      */
-    abstract String latestReleasePath(String project);
+    protected abstract String latestReleasePath(String project);
 
     /**
      * Names the path of one release.
@@ -59,7 +62,7 @@ abstract class RestGitHost implements GitHost {
      * @param tag     The tag.
      * @return The path.
      */
-    abstract String releasePath(String project, String tag);
+    protected abstract String releasePath(String project, String tag);
 
     /**
      * Names the path of the tag list.
@@ -67,7 +70,7 @@ abstract class RestGitHost implements GitHost {
      * @param project The project.
      * @return The path, without a query.
      */
-    abstract String tagsPath(String project);
+    protected abstract String tagsPath(String project);
 
     /**
      * Converts a release document.
@@ -76,7 +79,7 @@ abstract class RestGitHost implements GitHost {
      * @param json    The document.
      * @return The release.
      */
-    abstract GitRelease toRelease(String project, JsonNode json);
+    protected abstract GitRelease toRelease(String project, JsonNode json);
 
     /**
      * Converts a tag document.
@@ -84,7 +87,7 @@ abstract class RestGitHost implements GitHost {
      * @param json The document.
      * @return The tag.
      */
-    abstract GitTag toTag(JsonNode json);
+    protected abstract GitTag toTag(JsonNode json);
 
     // --- The shared operations. ---
 
@@ -106,8 +109,8 @@ abstract class RestGitHost implements GitHost {
     }
 
     @Override
-    public final CompletableFuture<HttpResult> download(String url) {
-        return this.rest.get(URI.create(url), "application/octet-stream");
+    public final CompletableFuture<byte[]> download(String url) {
+        return this.rest.get(URI.create(url), "application/octet-stream").thenApply(HttpResult::body);
     }
 
     /**
@@ -115,7 +118,7 @@ abstract class RestGitHost implements GitHost {
      *
      * @return The client.
      */
-    final RestClient rest() {
+    protected final RestClient rest() {
         return this.rest;
     }
 
@@ -126,7 +129,7 @@ abstract class RestGitHost implements GitHost {
      * @param accept The {@code Accept} header; null for none.
      * @return A future completing with the text, or empty on a 404.
      */
-    final CompletableFuture<Optional<String>> text(String path, String accept) {
+    protected final CompletableFuture<Optional<String>> text(String path, String accept) {
         return RestClient.optional(this.rest.get(this.rest.uri(path), accept).thenApply(HttpResult::text));
     }
 
@@ -136,7 +139,7 @@ abstract class RestGitHost implements GitHost {
      * @param limit The requested count.
      * @return A count from 1 to the page size.
      */
-    static int pageSize(int limit) {
+    protected static int pageSize(int limit) {
         return Math.clamp(limit, 1, PER_PAGE);
     }
 

@@ -12,6 +12,11 @@ Pure Java. Contracts and small records only.
 | `AgentRequest`, `AgentReply`, `ChatTurn` | One request to an agent, its answer, and earlier messages. |
 | `AgentCredential` | The model a caller runs on, and whether they have a key. |
 | `AgentsSettings`, `Modality` | A plugin's own `agents` settings, where `global` means "what MCAgents uses". |
+| `AgentAccess` | The model and key a plugin runs on, with `global` already resolved. |
+| `GitHost` | Reads repositories, tags, releases and files. GitHub and GitLab both implement it. |
+| `GitRepository`, `GitTag`, `GitRelease`, `GitAsset`, `GitRateLimit` | What a `GitHost` answers with. |
+| `GitPlatform`, `GitAddress` | github.com or gitlab.com, and a repository on it. |
+| `VersionCheck` | The installed version, the newest one, and whether to update. |
 | `PromptLibrary`, `SavedPrompt` | The saved prompts of the server and of each account. |
 | `AccessRule`, `AccessRuleKind` | A rule on a world or realm: require a membership, or allow or deny one account. |
 | `AccessDecision`, `AccessOutcome` | Whether an account may enter, and why. |
@@ -25,13 +30,14 @@ downloads for MCLibs.
 | Type | Use |
 |---|---|
 | `MCLibsProvider` | The one entry to the services below. Each function is static and documented there. |
+| `MCLibsGitProvider` | The one entry to GitHub, GitLab and the version check. |
 | `SharedAccounts` | Creates the `accounts` table that plugins on one database share, and adds accounts to it. |
 | `CentralHttpClient`, `CentralServerException` | Calls the MCEngine central server. A refused call fails its future. |
 | `CentralCredentials`, `CentralCredential`, `BearerCredential`, `MlDsaCredential` | Proves who sends a central request, with the master key or with an issued key that signs it. |
 | `MlDsaKey`, `SignedMessage`, `Sha256` | The parts of a signed request. |
 | `CentralEndpoint`, `CentralUrlPolicy`, `ConfigOrEnv` | Reads the central address and key from the configuration or the environment, and refuses to send a key without HTTPS. |
-| `GitHost`, `GitHubHost`, `GitLabHost` | Reads repositories, tags, releases and files from GitHub or GitLab, through one interface. |
-| `GitRepository`, `GitTag`, `GitRelease`, `GitAsset`, `GitRateLimit` | What a `GitHost` answers with. |
+| `GitHubHost`, `GitLabHost` | The two hosts behind `GitHost`. |
+| `VersionTags` | Finds the newest version among the tags of a repository. |
 | `DiscordApi`, `DiscordConfig`, `DiscordCredential` | Sends messages to a Discord channel through a webhook or a bot, in the background. |
 | `DiscordMessage`, `AllowedMentions`, `DiscordSendResult` | A message, whom it may mention, and what became of it. |
 | `RestClient`, `HttpStatusException` | Reads a REST API, and gives its token to that API only. |
@@ -45,7 +51,8 @@ downloads for MCLibs.
 ### GitHub and GitLab
 
 - Something that does not exist is an empty result. Any other refusal fails the future.
-- `latestTag` picks the highest version, not the newest date or the host's first tag.
+- `latestVersion` picks the highest version, not the newest date or the host's first tag. It removes
+  the `v` and leaves out unfinished versions such as `v2.0.0-beta`.
 - The access token is sent to the host only, not to other sites its answers link to.
 
 ### Discord
@@ -59,6 +66,7 @@ downloads for MCLibs.
 
 | Type | Use |
 |---|---|
+| `PluginVersions` | Gives a plugin its version check at the first start and its `version check` command. |
 | `PlatformSchedulers`, `PlatformScheduler`, `PlatformTask` | Runs work on the right thread of Spigot, Paper and Folia. |
 | `AgentServices` | Finds the running AI provider and registers a plugin's tools. |
 | `AgentsConfig` | Reads the `agents` block of a `config.yml`. |

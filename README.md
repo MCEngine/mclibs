@@ -3,7 +3,8 @@
 MCLibs is the code that MCEngine family plugins share, as one server plugin for SpigotMC,
 PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.
 
-It adds no commands, has no configuration and stores nothing. On its first start it lets the
+It has no configuration and stores nothing. Its only command, `/mclibs version check`, tells you
+whether a newer version exists. MCLibs also checks that once when the server starts. On its first start it lets the
 server download the libraries these plugins need, such as database drivers, so the server needs
 internet access once.
 
@@ -21,9 +22,9 @@ It needs Java 25. Plugins that depend on MCLibs do not load without it.
 
 | Module | Contents |
 |---|---|
-| `api` | The account key, the contract between plugins and the AI provider, and access rules for worlds and realms. |
-| `common` | `MCLibsProvider`, the one entry to these services: the shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, and helpers for HTTP, JSON, versions and text. |
-| `bukkit` | One scheduler for Spigot, Paper and Folia, AI tool registration, player heads, chat messages and central server settings. |
+| `api` | The account key, the contract between plugins and the AI provider, the contract that GitHub and GitLab share, and access rules for worlds and realms. |
+| `common` | `MCLibsProvider`, the one entry to these services: the shared `accounts` table, clients for the central server and Discord, and helpers for HTTP, JSON, versions and text. `MCLibsGitProvider` is the entry to GitHub, GitLab and the version check. |
+| `bukkit` | One scheduler for Spigot, Paper and Folia, AI tool registration, player heads, chat messages, central server settings, and the version check every plugin uses. |
 
 ## Skills
 

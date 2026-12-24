@@ -1,5 +1,11 @@
-package io.github.mcengine.mclibs.common.git;
+package io.github.mcengine.mclibs.common.git.github;
 
+import io.github.mcengine.mclibs.api.git.GitAsset;
+import io.github.mcengine.mclibs.api.git.GitRateLimit;
+import io.github.mcengine.mclibs.api.git.GitRelease;
+import io.github.mcengine.mclibs.api.git.GitRepository;
+import io.github.mcengine.mclibs.api.git.GitTag;
+import io.github.mcengine.mclibs.common.git.RestGitHost;
 import io.github.mcengine.mclibs.common.http.HttpTransport;
 import io.github.mcengine.mclibs.common.json.JsonNode;
 
@@ -80,27 +86,27 @@ public final class GitHubHost extends RestGitHost {
     }
 
     @Override
-    String latestReleasePath(String project) {
+    protected String latestReleasePath(String project) {
         return "/repos/" + project + "/releases/latest";
     }
 
     @Override
-    String releasePath(String project, String tag) {
+    protected String releasePath(String project, String tag) {
         return "/repos/" + project + "/releases/tags/" + encode(tag);
     }
 
     @Override
-    String tagsPath(String project) {
+    protected String tagsPath(String project) {
         return "/repos/" + project + "/tags";
     }
 
     @Override
-    GitTag toTag(JsonNode json) {
+    protected GitTag toTag(JsonNode json) {
         return new GitTag(json.get("name").text(), json.get("commit").get("sha").text());
     }
 
     @Override
-    GitRelease toRelease(String project, JsonNode json) {
+    protected GitRelease toRelease(String project, JsonNode json) {
         List<GitAsset> assets = new ArrayList<>();
         for (JsonNode asset : json.get("assets").elements()) {
             // The API address serves private repositories too; the browser address does not.

@@ -18,7 +18,7 @@ updated: 2026-12-22
 | `BukkitPlatformScheduler` | `bukkit`, package-private | Spigot, Paper (the default) |
 | `FoliaPlatformScheduler` | `platforms/engine`, package-private | Folia |
 
-`MCLibsPlugin.onLoad` calls `PlatformSchedulers.use(...)` when `io.papermc.paper.threadedregions.RegionizedServer` exists. It runs in `onLoad` so that the choice is made before any dependent plugin enables.
+`MCLibsPlugin.onEnable` calls `PlatformSchedulers.use(...)` when `io.papermc.paper.threadedregions.RegionizedServer` exists. Every dependent plugin lists MCLibs under `depend`, so it enables after the choice is made.
 
 ## Rules
 
