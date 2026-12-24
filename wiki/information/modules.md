@@ -68,6 +68,7 @@ downloads for MCLibs.
 |---|---|
 | `PluginVersions` | Gives a plugin its version check at the first start and its `version check` command. |
 | `PlatformSchedulers`, `PlatformScheduler`, `PlatformTask` | Runs work on the right thread of Spigot, Paper and Folia. |
+| `ServerType` | Tells whether the server is Spigot, Paper or Folia. |
 | `AgentServices` | Finds the running AI provider and registers a plugin's tools. |
 | `AgentsConfig` | Reads the `agents` block of a `config.yml`. |
 | `SkullTextures` | Puts textures on player heads and reads them back. |

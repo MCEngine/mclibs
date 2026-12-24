@@ -25,7 +25,7 @@ updated: 2026-12-24
 |------|---------|
 | `api/` | Pure Java contracts: account key, AI provider contract, Git host contract, access rules. Published. |
 | `common/` | `MCLibsProvider`, the API file, `MCLibsGitProvider`, the API file for GitHub, GitLab and version checks, and pure Java helpers: shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, HTTP, JSON, versions, text. Published. |
-| `bukkit/` | Scheduler, version check, AI service lookup, heads, messages, central server settings, `MCLibsPlugin` and `plugin.yml`. Published, and builds the server jar. |
+| `bukkit/` | Scheduler, server type, version check, AI service lookup, heads, messages, central server settings, `MCLibsPlugin` and `plugin.yml`. Published, and builds the server jar. |
 | `skills/` | Published skills for developers of other plugins: public contract only. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/`, `README.md` | Human documentation and release notes (`wiki/logs/`). |
@@ -77,6 +77,7 @@ For developers of other plugins (published, public contract only):
 - [Read and Write JSON](skills/mclibs-read-json/SKILL.md)
 - [Read a REST API](skills/mclibs-read-rest-api/SKILL.md)
 - [Read a Saved Prompt](skills/mclibs-read-saved-prompt/SKILL.md)
+- [Read the Server Type](skills/mclibs-read-server-type/SKILL.md)
 - [Register a Tool for the AI](skills/mclibs-register-ai-tool/SKILL.md)
 - [Schedule a Task on Any Server](skills/mclibs-schedule-task/SKILL.md)
 - [Send a Discord Message](skills/mclibs-send-discord-message/SKILL.md)
