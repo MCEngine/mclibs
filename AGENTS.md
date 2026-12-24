@@ -24,7 +24,7 @@ updated: 2026-12-22
 | Path | Purpose |
 |------|---------|
 | `api/` | Pure Java contracts: account key, AI provider contract, access rules. Published. |
-| `common/` | Pure Java helpers: shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, HTTP, JSON, versions, text. Published. |
+| `common/` | `MCLibsProvider`, the one API file, and pure Java helpers: shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, HTTP, JSON, versions, text. Published. |
 | `bukkit/` | Scheduler, AI service lookup, heads, messages, central server settings. Published. |
 | `platforms/engine/` | `MCLibsPlugin`, the Folia scheduler and the only distributed jar. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
@@ -33,6 +33,7 @@ updated: 2026-12-22
 ## Key Boundaries
 
 - Every public type is a contract with many plugins. See [Shared Code Rules](.agents/architecture/shared-code-rules.md).
+- `common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the API file: one delegating call per function. See [Module Layout](.agents/architecture/module-layout.md).
 - `api` and `common` never import a server type; Folia types appear only in `platforms/engine`. See [Module Layout](.agents/architecture/module-layout.md).
 - Never change `project-version` outside a release. See [Release Workflows](.agents/ci/release-workflows.md).
 

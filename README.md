@@ -20,7 +20,7 @@ It needs Java 25. Plugins that depend on MCLibs do not load without it.
 | Module | Contents |
 |---|---|
 | `api` | The account key, the contract between plugins and the AI provider, and access rules for worlds and realms. |
-| `common` | The shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, and helpers for HTTP, JSON, versions and text. |
+| `common` | `MCLibsProvider`, the one entry to these services: the shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, and helpers for HTTP, JSON, versions and text. |
 | `bukkit` | One scheduler for Spigot, Paper and Folia, AI tool registration, player heads, chat messages and central server settings. |
 
 ## Documentation
