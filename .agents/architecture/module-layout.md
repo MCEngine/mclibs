@@ -7,20 +7,18 @@ source-paths:
   - api/
   - common/
   - bukkit/
-  - platforms/engine/
 updated: 2026-12-24
 ---
 
 # Module Layout
 
-Four modules under the package root `io.github.mcengine.mclibs`. Dependencies point one way: `api` <- `common` <- `bukkit` <- `platforms/engine`.
+Three modules under the package root `io.github.mcengine.mclibs`. Dependencies point one way: `api` <- `common` <- `bukkit`.
 
 | Module | Packages | May import |
 |--------|----------|------------|
 | `api` | `api.account`, `api.agent`, `api.access`, `api.git` | The JDK only |
 | `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
-| `bukkit` | `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.version` | `common`, `api`, Spigot API |
-| `platforms/engine` | `engine` | Everything above, Folia API |
+| `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.version` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
 
 ## API File
 
@@ -40,7 +38,8 @@ Four modules under the package root `io.github.mcengine.mclibs`. Dependencies po
 ## Rules
 
 - `api` holds interfaces, records and enums. Logic in it is limited to validating and normalizing its own values.
-- BouncyCastle is `compileOnly` in `common/build.gradle` and a `libraries` entry in `platforms/engine/src/main/resources/plugin.yml`. Change both versions together.
+- BouncyCastle is `compileOnly` in `common/build.gradle` and a `libraries` entry in `bukkit/src/main/resources/plugin.yml`. Change both versions together.
 - The other `libraries` entries are for dependent plugins, see [[0005-runtime-libraries-in-mclibs]].
-- `bukkit` compiles against Spigot, not Paper, so a Paper or Folia call does not compile there. Put it in `platforms/engine`.
+- Only `FoliaPlatformScheduler` may use a Paper or Folia call. `bukkit` compiles against the Folia API for it, and the `compileSpigot` task in `bukkit/build.gradle`, part of `check`, compiles every other class against Spigot. See [[0007-server-jar-in-bukkit]].
+- `bukkit` holds `plugin.yml` and builds the server jar, `build/libs/MCLibs-{version}.jar`.
 - `common/src/main/resources/schema/accounts/` holds the only copy of the shared `accounts` table. It must stay byte for byte what installed databases already have.

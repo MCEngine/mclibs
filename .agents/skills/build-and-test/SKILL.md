@@ -12,6 +12,6 @@ metadata:
    ```bash
    ./gradlew build
    ```
-2. Check that `platforms/engine/build/libs/MCLibs-{version}.jar` exists. `{version}` is `project-version` in `gradle.properties`.
+2. Check that `build/libs/MCLibs-{version}.jar` exists. `{version}` is `project-version` in `gradle.properties`.
 
 One module's tests alone: `./gradlew :common:test`.

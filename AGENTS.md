@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in the plugin-libs repository, with its map, boundaries and links to the detailed agent docs.
 tags:
   - agents/entry
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Agent Entry File
@@ -15,8 +15,8 @@ updated: 2026-12-22
 
 ## Tech Stack
 
-- Java 25 toolchain, Gradle 9.9.4 wrapper, `io.github.mcengine.build-logic` 0.4.1 from the Gradle Plugin Portal (`build.gradle`).
-- Spigot API for `bukkit`, Folia API for `platforms/engine`, Gson from the server.
+- Java 25 toolchain, Gradle 9.9.4 wrapper, `io.github.mcengine.build-logic` 0.5.0 from the Gradle Plugin Portal (`build.gradle`).
+- Spigot API for `bukkit`, Folia API for its `FoliaPlatformScheduler`, Gson from the server.
 - JUnit 6 in every library module; Mockito in `bukkit`.
 
 ## Repository Map
@@ -25,8 +25,7 @@ updated: 2026-12-22
 |------|---------|
 | `api/` | Pure Java contracts: account key, AI provider contract, Git host contract, access rules. Published. |
 | `common/` | `MCLibsProvider`, the API file, `MCLibsGitProvider`, the API file for GitHub, GitLab and version checks, and pure Java helpers: shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, HTTP, JSON, versions, text. Published. |
-| `bukkit/` | Scheduler, version check, AI service lookup, heads, messages, central server settings. Published. |
-| `platforms/engine/` | `MCLibsPlugin`, the Folia scheduler and the only distributed jar. |
+| `bukkit/` | Scheduler, version check, AI service lookup, heads, messages, central server settings, `MCLibsPlugin` and `plugin.yml`. Published, and builds the server jar. |
 | `skills/` | Published skills for developers of other plugins: public contract only. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/`, `README.md` | Human documentation and release notes (`wiki/logs/`). |
@@ -35,7 +34,7 @@ updated: 2026-12-22
 
 - Every public type is a contract with many plugins. See [Shared Code Rules](.agents/architecture/shared-code-rules.md).
 - `common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the API file, with `MCLibsGitProvider.java` beside it: one delegating call per function. See [Module Layout](.agents/architecture/module-layout.md).
-- `api` and `common` never import a server type; Folia types appear only in `platforms/engine`. See [Module Layout](.agents/architecture/module-layout.md).
+- `api` and `common` never import a server type; Folia types appear only in `FoliaPlatformScheduler`. See [Module Layout](.agents/architecture/module-layout.md).
 - Never change `project-version` outside a release. See [Release Workflows](.agents/ci/release-workflows.md).
 
 ## External Integrations

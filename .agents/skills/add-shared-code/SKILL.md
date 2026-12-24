@@ -10,14 +10,13 @@ metadata:
 
 1. Check that it belongs here: at least two released plugins need it and it means the same in each, or it is a client for a public service. Never a plugin's own tables, central server routes, permission nodes or item formats. MCLibs has no command besides its version check, and no `config.yml`, database or `enable` switch.
 2. Compare every copy. Where they behave differently, find out which callers need which behaviour, and offer both or fix the wrong one. Never pick one silently.
-3. Choose the lowest module that can hold it. Dependencies go one way: `api` <- `common` <- `bukkit` <- `platforms/engine`.
+3. Choose the lowest module that can hold it. Dependencies go one way: `api` <- `common` <- `bukkit`.
 
    | Module | Holds | May use |
    |---|---|---|
    | `api` | Interfaces, records, enums | The JDK only |
    | `common` | Pure Java helpers and clients | `api`, Gson, BouncyCastle (`common.central.auth` only) |
-   | `bukkit` | Helpers on the Spigot API | `common`, Spigot. No Paper or Folia call |
-   | `platforms/engine` | The plugin class and Folia code | All, Folia API |
+   | `bukkit` | Helpers on the Spigot API | `common`, Spigot. `FoliaPlatformScheduler` is the only class with a Paper or Folia call |
 
 4. Write it under `{module}/src/main/java/io/github/mcengine/mclibs/{module}/{package}/`, one responsibility per class, everything but the entry points package-private. A new package gets a `package-info.java`.
 5. Keep it additive: no removed or changed public signature, no new abstract method on an interface that plugins implement (`AgentTool`, `AgentService`, `PromptLibrary`), no new record component. A record that holds a key leaves it out of `toString()`.

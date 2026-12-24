@@ -10,7 +10,11 @@ import java.util.function.Function;
  */
 public final class PlatformSchedulers {
 
-    private static volatile Function<Plugin, PlatformScheduler> factory = BukkitPlatformScheduler::new;
+    /** The class only Folia and its forks have. */
+    private static final String FOLIA_CLASS = "io.papermc.paper.threadedregions.RegionizedServer";
+
+    private static volatile Function<Plugin, PlatformScheduler> factory =
+            isFolia() ? FoliaPlatformScheduler::new : BukkitPlatformScheduler::new;
 
     private PlatformSchedulers() {
     }
@@ -27,12 +31,20 @@ public final class PlatformSchedulers {
     }
 
     /**
-     * Replaces the Bukkit scheduler. MCLibs calls it on Folia while it loads,
-     * before any plugin that depends on it.
+     * Replaces the scheduler that fits the running server.
      *
      * @param replacement Creates a scheduler for a plugin.
      */
     public static void use(Function<Plugin, PlatformScheduler> replacement) {
         factory = Objects.requireNonNull(replacement, "replacement");
+    }
+
+    private static boolean isFolia() {
+        try {
+            Class.forName(FOLIA_CLASS);
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
     }
 }

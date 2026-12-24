@@ -1,7 +1,5 @@
-package io.github.mcengine.mclibs.engine;
+package io.github.mcengine.mclibs.bukkit.scheduler;
 
-import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
-import io.github.mcengine.mclibs.bukkit.scheduler.PlatformTask;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -13,7 +11,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
- * The scheduler of Folia, where each region has its own thread.
+ * The scheduler of Folia, where each region has its own thread. The only class that may name
+ * the Folia API: {@code compileSpigot} checks the others against Spigot.
  */
 final class FoliaPlatformScheduler implements PlatformScheduler {
 
