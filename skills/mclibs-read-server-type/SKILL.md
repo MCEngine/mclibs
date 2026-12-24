@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.5.1'
+    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.6.0'
 }
 ```
 
