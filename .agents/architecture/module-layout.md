@@ -29,11 +29,17 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 - `common.http` is the base: `HttpTransport` is the seam tests replace, `JdkHttpTransport` the real one, `RestClient` adds the base URL, status handling and JSON.
 - `api.git` has one contract, `GitHost`, and its records. `RestGitHost` in `common.git` holds what GitHub and GitLab share; `GitHubHost` and `GitLabHost`, each in its own package, name the paths and convert the documents. `VersionTags` reads versions from tags.
 - `common.discord` splits a send into `QueuedDiscordApi` (queue and thread), `DiscordDelivery` (attempts and waits), `DiscordRetryPolicy` (decisions) and `DiscordRequests` (address, headers, JSON).
+- Every request ends: `HttpDeadline` limits the whole answer, because the timeout of a JDK request stops at the headers. Answers have a size limit too.
+- `CentralHttpClient` refuses an address `CentralUrlPolicy` refuses, signs with `CentralCredentials`, and repeats a 429 twice.
 - A token goes only to its own API: `RestClient` checks the address, and `JdkHttpTransport` drops the headers on a redirect to another host.
 
 ## Version Check
 
 `PluginVersions.enable` in `bukkit.version` is the one call each plugin makes. `VersionCommand` wraps the command's executor and completer and takes only the exact input `version check`. `VersionReporter` reads the version and `website` from `plugin.yml`, runs the check off the game threads and words the result. A system property keeps the check at start to once per JVM.
+
+## Stored Items
+
+`bukkit.item.StoredItems` is the one codec for items in a database. It reads with a class filter: the stream classes Bukkit writes, and `ConfigurationSerializable` types, because Java checks the rebuilt item too.
 
 ## Rules
 

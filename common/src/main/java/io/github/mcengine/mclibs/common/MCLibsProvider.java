@@ -16,6 +16,7 @@ import io.github.mcengine.mclibs.common.http.JdkHttpTransport;
 import io.github.mcengine.mclibs.common.http.RestClient;
 import io.github.mcengine.mclibs.common.json.Json;
 import io.github.mcengine.mclibs.common.json.JsonNode;
+import io.github.mcengine.mclibs.common.sql.JdbcUrls;
 import io.github.mcengine.mclibs.common.sql.SharedAccounts;
 import io.github.mcengine.mclibs.common.text.ErrorText;
 import io.github.mcengine.mclibs.common.text.SkinTexture;
@@ -112,11 +113,11 @@ public final class MCLibsProvider {
      * Creates a JSON client of the MCEngine central server. The caller closes it.
      * Returns at once; may be called on a game thread.
      *
-     * @param baseUrl the server's address, starting with {@code http://} or {@code https://}
-     * @param token   the bearer token
-     * @param timeout the timeout of each request
+     * @param baseUrl the server's address; {@code https}, or {@code http} to this machine
+     * @param token   the API key: an issued {@code mcc_} key signs each request, any other key is a bearer token
+     * @param timeout how long each request may take, with its answer
      * @return the client; the futures of its calls fail when a call did not succeed
-     * @throws IllegalArgumentException when the address is not an HTTP address
+     * @throws IllegalArgumentException when the address must not be used
      */
     public static CentralHttpClient centralClient(String baseUrl, String token, Duration timeout) {
         return new CentralHttpClient(baseUrl, token, timeout);
@@ -132,6 +133,34 @@ public final class MCLibsProvider {
      */
     public static CentralCredential centralCredential(String apiKey) {
         return CentralCredentials.from(apiKey);
+    }
+
+    /**
+     * Builds the address of a MySQL server for Connector/J. The connection is encrypted when the server can.
+     * Returns at once; may be called on a game thread.
+     *
+     * @param host      the host
+     * @param port      the port
+     * @param database  the database name
+     * @param verifyTls whether to refuse a server without a valid certificate for the host
+     * @return the JDBC address
+     */
+    public static String mysqlUrl(String host, int port, String database, boolean verifyTls) {
+        return JdbcUrls.mysql(host, port, database, verifyTls);
+    }
+
+    /**
+     * Builds the address of a PostgreSQL server. The connection is encrypted when the server can.
+     * Returns at once; may be called on a game thread.
+     *
+     * @param host      the host
+     * @param port      the port
+     * @param database  the database name
+     * @param verifyTls whether to refuse a server without a valid certificate for the host
+     * @return the JDBC address
+     */
+    public static String postgresqlUrl(String host, int port, String database, boolean verifyTls) {
+        return JdbcUrls.postgresql(host, port, database, verifyTls);
     }
 
     /**

@@ -10,6 +10,9 @@ public final class MCLibsPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        if (!PostQuantumTls.available()) {
+            getLogger().warning("This Java has no post-quantum key exchange for HTTPS. Use Java 25.0.5 or newer.");
+        }
         PluginVersions.enable(this, "mclibs", "mcengine.mclibs.command.version");
     }
 }

@@ -32,7 +32,8 @@ downloads for MCLibs.
 | `MCLibsProvider` | The one entry to the services below. Each function is static and documented there. |
 | `MCLibsGitProvider` | The one entry to GitHub, GitLab and the version check. |
 | `SharedAccounts` | Creates the `accounts` table that plugins on one database share, and adds accounts to it. |
-| `CentralHttpClient`, `CentralServerException` | Calls the MCEngine central server. A refused call fails its future. |
+| `JdbcUrls` | Builds the address of a MySQL or PostgreSQL server, encrypted when the server can. |
+| `CentralHttpClient`, `CentralServerException` | Calls the MCEngine central server over HTTPS, and signs each request when the key is an issued one. A refused call fails its future. |
 | `CentralCredentials`, `CentralCredential`, `BearerCredential`, `MlDsaCredential` | Proves who sends a central request, with the master key or with an issued key that signs it. |
 | `MlDsaKey`, `SignedMessage`, `Sha256` | The parts of a signed request. |
 | `CentralEndpoint`, `CentralUrlPolicy`, `ConfigOrEnv` | Reads the central address and key from the configuration or the environment, and refuses to send a key without HTTPS. |
@@ -72,6 +73,7 @@ downloads for MCLibs.
 | `AgentServices` | Finds the running AI provider and registers a plugin's tools. |
 | `AgentsConfig` | Reads the `agents` block of a `config.yml`. |
 | `SkullTextures` | Puts textures on player heads and reads them back. |
+| `StoredItems` | Turns items into compressed text for a database, and reads it back without creating foreign classes. |
 | `Messages` | Sends chat messages behind a plugin's name. |
 | `CentralSettings` | Reads the `central` block of a `config.yml`. |
 
@@ -81,4 +83,4 @@ downloads for MCLibs.
 - The `execute` methods run the task at once when the current thread already owns the
   player, the location or the global state. Saving a player who is leaving needs that.
 - A task for an entity does not run once the entity is gone. Pass a `retired` task to do
-  something instead.
+  something instead. A player who left is gone, also when they joined again.

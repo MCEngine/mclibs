@@ -110,7 +110,11 @@ public abstract class RestGitHost implements GitHost {
 
     @Override
     public final CompletableFuture<byte[]> download(String url) {
-        return this.rest.get(URI.create(url), "application/octet-stream").thenApply(HttpResult::body);
+        URI uri = URI.create(url);
+        if (!"https".equalsIgnoreCase(uri.getScheme()) && !this.rest.isApi(uri)) {
+            return CompletableFuture.failedFuture(new IllegalArgumentException("A file is only downloaded over https"));
+        }
+        return this.rest.get(uri, "application/octet-stream").thenApply(HttpResult::body);
     }
 
     /**

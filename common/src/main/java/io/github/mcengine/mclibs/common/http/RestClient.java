@@ -161,7 +161,7 @@ public final class RestClient {
      * @param uri The address.
      * @return True for the API itself.
      */
-    private boolean isApi(URI uri) {
+    public boolean isApi(URI uri) {
         String address = uri.toString();
         if (!address.startsWith(this.baseUrl)) {
             return false;
