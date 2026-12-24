@@ -27,6 +27,7 @@ updated: 2026-12-22
 | `common/` | `MCLibsProvider`, the one API file, and pure Java helpers: shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, HTTP, JSON, versions, text. Published. |
 | `bukkit/` | Scheduler, AI service lookup, heads, messages, central server settings. Published. |
 | `platforms/engine/` | `MCLibsPlugin`, the Folia scheduler and the only distributed jar. |
+| `skills/` | Published skills for developers of other plugins: public contract only. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/`, `README.md` | Human documentation and release notes (`wiki/logs/`). |
 
@@ -54,10 +55,34 @@ updated: 2026-12-22
 
 ## Skills
 
+For changing this repository:
+
+- [Add a Provider Function](.agents/skills/add-provider-function/SKILL.md): a new function of `MCLibsProvider`
+- [Test in a Dependent Plugin](.agents/skills/test-in-dependent-plugin/SKILL.md): try an unreleased change
 - [Build and Test](.agents/skills/build-and-test/SKILL.md): before every commit that changes code
 - [Add Shared Code](.agents/skills/add-shared-code/SKILL.md): move duplicated plugin code here
 - [Release a Version](.agents/skills/release-a-version/SKILL.md): ship an approved version
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
+
+For developers of other plugins (published, public contract only):
+
+- [Ask the AI Agent Service](skills/mclibs-ask-agent-service/SKILL.md)
+- [Call the MCEngine Central Server](skills/mclibs-call-central-server/SKILL.md)
+- [Call GitHub](skills/mclibs-call-github/SKILL.md)
+- [Call GitLab](skills/mclibs-call-gitlab/SKILL.md)
+- [Describe and Read Access to a Place](skills/mclibs-check-access/SKILL.md)
+- [Compare Version Names](skills/mclibs-compare-versions/SKILL.md)
+- [Hash Bytes or a File With SHA-256](skills/mclibs-hash-file/SKILL.md)
+- [Read the Agent Settings of a Plugin](skills/mclibs-read-agent-settings/SKILL.md)
+- [Read and Write JSON](skills/mclibs-read-json/SKILL.md)
+- [Read a REST API](skills/mclibs-read-rest-api/SKILL.md)
+- [Read a Saved Prompt](skills/mclibs-read-saved-prompt/SKILL.md)
+- [Register a Tool for the AI](skills/mclibs-register-ai-tool/SKILL.md)
+- [Schedule a Task on Any Server](skills/mclibs-schedule-task/SKILL.md)
+- [Send a Discord Message](skills/mclibs-send-discord-message/SKILL.md)
+- [Send a Chat Message](skills/mclibs-send-message/SKILL.md)
+- [Show a Head With a Texture](skills/mclibs-show-player-head/SKILL.md)
+- [Store Data for an Account](skills/mclibs-store-account/SKILL.md)
 
 ## State and History
 

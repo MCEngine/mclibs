@@ -23,6 +23,11 @@ It needs Java 25. Plugins that depend on MCLibs do not load without it.
 | `common` | `MCLibsProvider`, the one entry to these services: the shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, and helpers for HTTP, JSON, versions and text. |
 | `bukkit` | One scheduler for Spigot, Paper and Folia, AI tool registration, player heads, chat messages and central server settings. |
 
+## Skills
+
+The [skills](skills) folder has one `SKILL.md` for each job a plugin does with MCLibs, such as
+calling GitHub or scheduling a task. Each file is enough on its own, for people and AI agents.
+
 ## Documentation
 
 - [Use MCLibs in a plugin](wiki/guides/using-mclibs.md)

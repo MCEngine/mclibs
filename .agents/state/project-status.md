@@ -13,6 +13,7 @@ updated: 2026-12-24
 
 ## Implemented Capabilities
 
+- Skills for developers of other plugins, under `skills/`: complete, not released
 - One API file for the services of `common`, `MCLibsProvider`: complete, not released, see [[0004-one-api-file]]
 - Account key and the shared `accounts` table for SQLite, MySQL and PostgreSQL: complete, see [[module-layout]]
 - AI provider contract, lookup and tool registration: complete, see [[agent-contract]]
