@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:plugin-libs-common:0.5.1'
+    compileOnly 'io.github.mcengine:plugin-libs-common:0.6.0'
     compileOnly 'com.google.code.gson:gson:2.15.0'
 }
 ```

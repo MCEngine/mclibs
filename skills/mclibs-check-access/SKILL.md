@@ -39,7 +39,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.1'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.6.0'
 }
 ```
 
