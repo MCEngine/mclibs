@@ -20,6 +20,11 @@ date: 2026-12-24
 | 2 | `docs/agent-skill` | Skills for users and for this repository |
 | 3 | `release/0.3.0` | The version and its changelog |
 
+### Task 2: docs/agent-skill
+
+- Added 17 skills under `skills/` for developers of other plugins; every Java example compiles against the built modules.
+- Added `add-provider-function` and split `test-in-dependent-plugin` out of `build-and-test`; every repository skill now stands alone.
+
 ## Verification
 
 - `./gradlew build` passed with 109 tests.
