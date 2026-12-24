@@ -3,7 +3,7 @@ name: Decisions Index
 description: Numbered index of the significant technical decisions recorded for this repository, with their status.
 tags:
   - agents/decision
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Decisions Index
@@ -11,3 +11,4 @@ updated: 2026-12-23
 - 0001 accepted: [[0001-shared-code-as-a-server-plugin|Shared Code as a Server Plugin]]
 - 0002 accepted: [[0002-typed-agent-service|Typed Agent Service]]
 - 0003 accepted: [[0003-service-clients-in-mclibs|Service Clients in MCLibs]]
+- 0004 accepted: [[0004-one-api-file|One API File]]

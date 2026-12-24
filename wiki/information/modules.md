@@ -24,6 +24,7 @@ downloads for MCLibs.
 
 | Type | Use |
 |---|---|
+| `MCLibsProvider` | The one entry to the services below. Each function is static and documented there. |
 | `SharedAccounts` | Creates the `accounts` table that plugins on one database share, and adds accounts to it. |
 | `CentralHttpClient`, `CentralServerException` | Calls the MCEngine central server. A refused call fails its future. |
 | `CentralCredentials`, `CentralCredential`, `BearerCredential`, `MlDsaCredential` | Proves who sends a central request, with the master key or with an issued key that signs it. |

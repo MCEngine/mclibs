@@ -8,7 +8,7 @@ source-paths:
   - common/
   - bukkit/
   - platforms/engine/
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Module Layout
@@ -18,9 +18,13 @@ Four modules under the package root `io.github.mcengine.mclibs`. Dependencies po
 | Module | Packages | May import |
 |--------|----------|------------|
 | `api` | `api.account`, `api.agent`, `api.access` | The JDK only |
-| `common` | `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
+| `common` | `common` (`MCLibsProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
 | `bukkit` | `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config` | `common`, `api`, Spigot API |
 | `platforms/engine` | `engine` | Everything above, Folia API |
+
+## API File
+
+`common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the one entry point to the services of `common`. Each static function makes one delegating call. The work stays in the class it calls. See [[0004-one-api-file]].
 
 ## Clients
 

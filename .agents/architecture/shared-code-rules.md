@@ -3,7 +3,7 @@ name: Shared Code Rules
 description: What belongs in MCLibs and how its public API may change.
 tags:
   - agents/domain
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Shared Code Rules
@@ -18,6 +18,7 @@ One MCLibs jar serves every dependent plugin on a server at once, so a change he
 
 ## How it may change
 
+- A new service of `common` gets one function with its Javadoc in `MCLibsProvider`, see [[0004-one-api-file]].
 - Never remove or change a public type or method, or add an abstract method to an interface other plugins implement (`AgentTool`, `AgentService`, `PromptLibrary`), outside a major version. Add a default method or an overload. While the major version is `0`, a minor version counts as major.
 - A record component cannot be added without breaking its constructor. Use a new record, or a `with` method backed by an overloaded constructor.
 - Classes that are not part of the contract stay package-private, as `BukkitPlatformScheduler` and `FoliaPlatformScheduler` are.
