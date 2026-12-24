@@ -13,8 +13,9 @@ updated: 2026-12-24
 
 ## Implemented Capabilities
 
-- Skills for developers of other plugins, under `skills/`: complete, not released
-- One API file for the services of `common`, `MCLibsProvider`: complete, not released, see [[0004-one-api-file]]
+- Skills for developers of other plugins, under `skills/`: complete
+- One API file for the services of `common`, `MCLibsProvider`: complete, see [[0004-one-api-file]]
+- Runtime libraries of the whole family in one `plugin.yml`: complete, see [[0005-runtime-libraries-in-mclibs]]
 - Account key and the shared `accounts` table for SQLite, MySQL and PostgreSQL: complete, see [[module-layout]]
 - AI provider contract, lookup and tool registration: complete, see [[agent-contract]]
 - Scheduler for Spigot, Paper and Folia: complete, see [[platform-scheduling]]
@@ -31,4 +32,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-provider-api|Provider API]]
+- [[2026-12-24-runtime-libraries|Runtime Libraries]]

@@ -36,6 +36,10 @@ services would not reach the other plugins.
 depend: [MCLibs]
 ```
 
+MCLibs 0.4.0 and newer also bring the runtime libraries: HikariCP, the SQLite, MySQL and
+PostgreSQL drivers, the MongoDB driver and BouncyCastle. Your plugin can use them without a
+`libraries` block of its own.
+
 ## 3. Use it
 
 The services of `common` start at `MCLibsProvider`, such as `MCLibsProvider.isNewerVersion("1.10", "1.9")`.

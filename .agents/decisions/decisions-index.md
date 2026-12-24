@@ -12,3 +12,4 @@ updated: 2026-12-24
 - 0002 accepted: [[0002-typed-agent-service|Typed Agent Service]]
 - 0003 accepted: [[0003-service-clients-in-mclibs|Service Clients in MCLibs]]
 - 0004 accepted: [[0004-one-api-file|One API File]]
+- 0005 accepted: [[0005-runtime-libraries-in-mclibs|Runtime Libraries in MCLibs]]

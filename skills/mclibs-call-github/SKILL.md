@@ -40,7 +40,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.github.mcengine:plugin-libs-common:0.3.0'
-    compileOnly 'com.google.code.gson:gson:2.14.0'
+    compileOnly 'com.google.code.gson:gson:2.15.0'
 }
 ```
 

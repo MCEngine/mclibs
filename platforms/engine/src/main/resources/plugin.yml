@@ -5,6 +5,14 @@ api-version: '1.20'
 author: MCEngine
 description: The code MCEngine family plugins share. It adds no commands and stores nothing.
 folia-supported: true
-# Signs requests to the central server. The server downloads it, so the jar stays small.
+# Every runtime library of the MCEngine family, in one place. The server downloads them once and lets
+# each plugin that lists MCLibs under depend use them, so no other plugin.yml names a library.
 libraries:
-  - org.bouncycastle:bcprov-jdk18on:1.84
+  # Signs requests to the central server.
+  - org.bouncycastle:bcprov-jdk18on:1.87
+  # Databases.
+  - com.zaxxer:HikariCP:7.1.0
+  - org.xerial:sqlite-jdbc:3.55.0.0
+  - com.mysql:mysql-connector-j:26.10.0
+  - org.postgresql:postgresql:42.7.15
+  - org.mongodb:mongodb-driver-sync:5.17.0
