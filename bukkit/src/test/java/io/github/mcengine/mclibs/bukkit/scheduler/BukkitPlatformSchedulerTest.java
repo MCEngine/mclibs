@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -21,6 +22,7 @@ import static org.mockito.Mockito.when;
 
 class BukkitPlatformSchedulerTest {
 
+    private final Server server = mock(Server.class);
     private final Plugin plugin = mock(Plugin.class);
     private final BukkitScheduler bukkit = mock(BukkitScheduler.class);
     private final List<String> ran = new ArrayList<>();
@@ -28,9 +30,8 @@ class BukkitPlatformSchedulerTest {
 
     @BeforeEach
     void setUp() {
-        Server server = mock(Server.class);
-        when(this.plugin.getServer()).thenReturn(server);
-        when(server.getScheduler()).thenReturn(this.bukkit);
+        when(this.plugin.getServer()).thenReturn(this.server);
+        when(this.server.getScheduler()).thenReturn(this.bukkit);
         when(this.bukkit.runTask(eq(this.plugin), any(Runnable.class))).thenAnswer(call -> {
             call.<Runnable>getArgument(1).run();
             return null;
@@ -41,10 +42,17 @@ class BukkitPlatformSchedulerTest {
     @Test
     void anEntityThatLeftRetiresItsTask() {
         Player online = mock(Player.class);
-        when(online.isOnline()).thenReturn(true);
+        Player beforeTheRejoin = mock(Player.class);
+        UUID id = UUID.randomUUID();
+        for (Player player : List.of(online, beforeTheRejoin)) {
+            when(player.getServer()).thenReturn(this.server);
+            when(player.getUniqueId()).thenReturn(id);
+            when(player.isOnline()).thenReturn(true);
+        }
+        when(this.server.getPlayer(id)).thenReturn(online);
 
         run(online);
-        run(mock(Player.class));
+        run(beforeTheRejoin);
         run(mock(Entity.class));
         this.scheduler.runForEntity(mock(Entity.class), () -> this.ran.add("task"));
 
