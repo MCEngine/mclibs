@@ -92,6 +92,7 @@ public final class Heads {
 - `SkullTextures.createHead(String)` returns a plain head when the value is not a texture.
 - `SkullTextures.apply(SkullMeta, String)` returns `false` and leaves the meta unchanged then. Call `item.setItemMeta(meta)` after `true`.
 - The server accepts only skins hosted by Mojang (`textures.minecraft.net`).
+- Two heads made from the same texture are equal and stack.
 - `SkullTextures.read(SkullMeta)` is empty for a head without a skin.
 - `MCLibsProvider.skinUrl(String)` and `skinTexture(URL)` work without a server.
 - Change items and inventories only on the thread that owns them.

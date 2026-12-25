@@ -30,9 +30,9 @@ updated: 2026-12-26
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed, 128 tests | 2026-12-25 |
+| Build and tests | `./gradlew build` | passed, 133 tests | 2026-12-26 |
 | On a server | none | not run | 2026-12-22 |
 
 ## Last Change
 
-- [[2026-12-26-postgresql-certificate|PostgreSQL Certificate]]
+- [[2026-12-26-head-identity|Head Identity]]
