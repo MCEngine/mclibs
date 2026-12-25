@@ -74,6 +74,8 @@ downloads for MCLibs.
 | `AgentsConfig` | Reads the `agents` block of a `config.yml`. |
 | `SkullTextures` | Puts textures on player heads and reads them back. |
 | `StoredItems` | Turns items into compressed text for a database, and reads it back without creating foreign classes. |
+| `IdleWorlds` | Tells a plugin which loaded worlds had no player for a while, so it can unload them. |
+| `LastPlace` | Remembers where a player left, to bring them back when the world was unloaded meanwhile. |
 | `Messages` | Sends chat messages behind a plugin's name. |
 | `CentralSettings` | Reads the `central` block of a `config.yml`. |
 

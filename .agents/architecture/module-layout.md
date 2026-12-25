@@ -18,7 +18,7 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 |--------|----------|------------|
 | `api` | `api.account`, `api.agent`, `api.access`, `api.git` | The JDK only |
 | `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
-| `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.server`, `bukkit.version` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
+| `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.server`, `bukkit.version`, `bukkit.world` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
 
 ## API File
 
@@ -40,6 +40,10 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 ## Stored Items
 
 `bukkit.item.StoredItems` is the one codec for items in a database. It reads with a class filter: the stream classes Bukkit writes, and `ConfigurationSerializable` types, because Java checks the rebuilt item too.
+
+## Worlds
+
+`bukkit.world` holds what MCMultiverse and MCRealm share to unload worlds: `IdleWorlds` looks for empty worlds on a timer, because a timer also sees a world nobody ever entered, and `LastPlace` keeps where a player left. Loading, saving and access stay in those plugins.
 
 ## Rules
 
