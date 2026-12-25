@@ -8,4 +8,6 @@ mcengineBuild {
     pluginName = 'MCLibs'
     // Folia has no 26.4 API yet.
     bukkitApi = 'dev.folia:folia-api:26.3.build.31-stable'
+    // A release publishes to the repository it runs in, so renaming the repository changes nothing here.
+    gitRepository = providers.environmentVariable('GITHUB_REPOSITORY').map { it.tokenize('/').last() }.orElse('mclibs')
 }

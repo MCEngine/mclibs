@@ -16,7 +16,7 @@ final class DiscordRequests {
     /**
      * Identifies the client in the form Discord asks API clients to use.
      */
-    private static final String USER_AGENT = "DiscordBot (https://github.com/MCEngine/plugin-libs, 1.0)";
+    private static final String USER_AGENT = "DiscordBot (https://github.com/MCEngine/mclibs, 1.0)";
 
     /**
      * The address messages are posted to. A webhook's holds its token, so it is

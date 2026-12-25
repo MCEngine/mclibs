@@ -12,6 +12,6 @@ metadata:
    ```bash
    ./gradlew publishToMavenLocal
    ```
-2. In the dependent plugin, add `mavenLocal()` to `repositories` and set the `io.github.mcengine:plugin-libs-*` version to `project-version` of this repository's `gradle.properties`.
+2. In the dependent plugin, add `mavenLocal()` to `repositories` and set the `io.github.mcengine:mclibs-*` version to `project-version` of this repository's `gradle.properties`.
 3. Run `./gradlew build` there.
 4. Undo both edits. Never commit `mavenLocal()`: the released plugin must build from GitHub Packages.

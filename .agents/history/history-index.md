@@ -10,6 +10,7 @@ updated: 2026-12-25
 
 ## 2026
 
+- 2026-12-25: [[2026-12-25-mclibs-name-and-worlds|MCLibs Name and Worlds]]
 - 2026-12-25: [[2026-12-25-shared-security|Shared Security]]
 - 2026-12-24: [[2026-12-24-server-type|Server Type]]
 - 2026-12-24: [[2026-12-24-server-jar-in-bukkit|Server Jar in bukkit]]
