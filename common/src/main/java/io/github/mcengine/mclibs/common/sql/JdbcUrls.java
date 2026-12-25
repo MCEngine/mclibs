@@ -29,12 +29,13 @@ public final class JdbcUrls {
      * @param host      the host of the database server
      * @param port      the port
      * @param database  the database name
-     * @param verifyTls whether to refuse a server without a valid certificate for {@code host}
+     * @param verifyTls whether to refuse a server without a certificate for {@code host} from an authority that Java
+     *                  knows; the driver alone reads only {@code ~/.postgresql/root.crt} and fails without that file
      * @return the address for the PostgreSQL driver
      */
     public static String postgresql(String host, int port, String database, boolean verifyTls) {
         return "jdbc:postgresql://" + host + ':' + port + '/' + database
-                + "?sslmode=" + (verifyTls ? "verify-full" : "prefer")
+                + "?sslmode=" + (verifyTls ? "verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory" : "prefer")
                 + "&connectTimeout=" + CONNECT_SECONDS + "&socketTimeout=" + ANSWER_SECONDS;
     }
 }
