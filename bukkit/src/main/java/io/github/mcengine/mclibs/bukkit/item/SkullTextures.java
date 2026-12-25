@@ -8,6 +8,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.profile.PlayerProfile;
 
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -45,7 +46,7 @@ public final class SkullTextures {
         if (skin.isEmpty()) {
             return false;
         }
-        PlayerProfile profile = Bukkit.createPlayerProfile(UUID.randomUUID());
+        PlayerProfile profile = Bukkit.createPlayerProfile(profileId(skin.get()));
         try {
             profile.getTextures().setSkin(skin.get());
         } catch (IllegalArgumentException e) {
@@ -54,6 +55,11 @@ public final class SkullTextures {
         }
         meta.setOwnerProfile(profile);
         return true;
+    }
+
+    /** The same for the same skin, so heads made twice are equal, stack, and are not loaded anew by the client. */
+    static UUID profileId(URL skin) {
+        return UUID.nameUUIDFromBytes(skin.toString().getBytes(StandardCharsets.UTF_8));
     }
 
     /**
