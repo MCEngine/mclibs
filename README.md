@@ -11,7 +11,7 @@ internet access once.
 ## Install
 
 1. Download `MCLibs-{version}.jar` from the
-   [releases](https://github.com/MCEngine/plugin-libs/releases).
+   [releases](https://github.com/MCEngine/mclibs/releases).
 2. Put it in the server's `plugins/` folder, beside the plugins that list `MCLibs` as a
    dependency.
 3. Restart the server.
@@ -45,5 +45,5 @@ calling GitHub or scheduling a task. Each file is enough on its own, for people 
 MCLibs is open core. You may use, change and sell it under the
 [MCEngine Open Core License](LICENSE), which is the MIT License with one added condition: if
 you build on it, fork it, distribute it or sell it, say where the original comes from and
-link to <https://github.com/MCEngine/plugin-libs>.
+link to <https://github.com/MCEngine/mclibs>.
 [Read what this means](https://mcengine.github.io/license/).

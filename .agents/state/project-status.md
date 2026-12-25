@@ -1,6 +1,6 @@
 ---
 name: Project Status
-description: Current state of the plugin-libs repository, including capabilities, build and test health, and versions, as last verified.
+description: Current state of the mclibs repository, including capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
 updated: 2026-12-25
@@ -35,4 +35,4 @@ updated: 2026-12-25
 
 ## Last Change
 
-- [[2026-12-25-shared-security|Shared Security]]
+- [[2026-12-25-mclibs-name-and-worlds|MCLibs Name and Worlds]]

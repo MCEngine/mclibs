@@ -1,6 +1,6 @@
 ---
 name: Agent Entry File
-description: Entry point for AI agents working in the plugin-libs repository, with its map, boundaries and links to the detailed agent docs.
+description: Entry point for AI agents working in the mclibs repository, with its map, boundaries and links to the detailed agent docs.
 tags:
   - agents/entry
 updated: 2026-12-24
@@ -11,7 +11,7 @@ updated: 2026-12-24
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`plugin-libs` builds MCLibs, a server plugin that holds the code MCEngine family plugins share. It runs on SpigotMC, PaperMC and Folia from one jar, and it is published as libraries that other plugins compile against. Its only command is `/mclibs version check`. It has no configuration and no storage of its own.
+`mclibs` builds MCLibs, a server plugin that holds the code MCEngine family plugins share. It runs on SpigotMC, PaperMC and Folia from one jar, and it is published as libraries that other plugins compile against. Its only command is `/mclibs version check`. It has no configuration and no storage of its own.
 
 ## Tech Stack
 
@@ -84,6 +84,7 @@ For developers of other plugins (published, public contract only):
 - [Send a Chat Message](skills/mclibs-send-message/SKILL.md)
 - [Show a Head With a Texture](skills/mclibs-show-player-head/SKILL.md)
 - [Store Items in a Database](skills/mclibs-store-items/SKILL.md)
+- [Unload Empty Worlds](skills/mclibs-unload-worlds/SKILL.md)
 - [Use a Database Driver Without Listing It](skills/mclibs-use-runtime-libraries/SKILL.md)
 - [Store Data for an Account](skills/mclibs-store-account/SKILL.md)
 

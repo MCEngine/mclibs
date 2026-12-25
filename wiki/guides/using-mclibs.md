@@ -11,7 +11,7 @@ repository in the root `build.gradle`:
 ```groovy
 mcengineBuild {
     pluginName = 'ExamplePlugin'
-    packageRepositories = ['MCEngine/plugin-libs']
+    packageRepositories = ['MCEngine/mclibs']
 }
 ```
 
@@ -20,7 +20,7 @@ brings `api`:
 
 ```groovy
 dependencies {
-    compileOnly 'io.github.mcengine:plugin-libs-bukkit:{version}'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:{version}'
 }
 ```
 

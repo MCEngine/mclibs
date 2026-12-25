@@ -4,7 +4,7 @@ main: io.github.mcengine.mclibs.bukkit.MCLibsPlugin
 api-version: '1.20'
 author: MCEngine
 # The repository whose tags the version check reads.
-website: https://github.com/MCEngine/plugin-libs
+website: https://github.com/MCEngine/mclibs
 description: The code MCEngine family plugins share. It stores nothing.
 folia-supported: true
 commands:
