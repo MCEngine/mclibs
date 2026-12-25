@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.1'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.2'
 }
 
 processResources {
