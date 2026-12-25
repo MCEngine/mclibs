@@ -14,7 +14,7 @@ class JdbcUrlsTest {
                 JdbcUrls.mysql("db", 3306, "mc", true));
         assertEquals("jdbc:postgresql://db:5432/mc?sslmode=prefer&connectTimeout=10&socketTimeout=30",
                 JdbcUrls.postgresql("db", 5432, "mc", false));
-        assertEquals("jdbc:postgresql://db:5432/mc?sslmode=verify-full&connectTimeout=10&socketTimeout=30",
+        assertEquals("jdbc:postgresql://db:5432/mc?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory&connectTimeout=10&socketTimeout=30",
                 JdbcUrls.postgresql("db", 5432, "mc", true));
     }
 }
