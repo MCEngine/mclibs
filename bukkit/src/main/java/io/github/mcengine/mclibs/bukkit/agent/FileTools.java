@@ -67,7 +67,7 @@ final class FileTools {
         List<String> files = this.folder.list(path).stream().filter(FileTools::isText).toList();
         List<String> folders = this.folder.folders(path);
         if (files.isEmpty() && folders.isEmpty()) {
-            return path.isEmpty() ? NOTHING : this.folder.read(withEnding(path)).map(FileTools::shortened).orElse(NOTHING);
+            return path.isEmpty() || hasEnding(path) ? NOTHING : this.folder.read(withEnding(path)).map(FileTools::shortened).orElse(NOTHING);
         }
         return "Folders: " + String.join(", ", folders) + "\nFiles: " + String.join(", ", files);
     }
