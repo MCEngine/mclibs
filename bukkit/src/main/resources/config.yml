@@ -1,0 +1,45 @@
+# The one configuration file of the MCEngine family. Every other setting of every plugin is in this
+# database, where you change it with /{command} chat, or by hand as described in the wiki.
+
+# Where the settings of all plugins are kept: sqlite, mysql, postgresql, mongodb or central.
+# SQLite needs no setup and serves one server. Servers that share another type share their settings,
+# and need the same settings.key in this folder. mysql also serves MariaDB.
+database:
+  type: sqlite
+  sqlite:
+    file: settings.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: mclibs
+    username: root
+    password: ""
+    # Refuse the connection when TLS or the certificate is missing.
+    ssl: false
+  postgresql:
+    host: localhost
+    port: 5432
+    database: mclibs
+    username: postgres
+    password: ""
+    ssl: false
+  mongodb:
+    uri: mongodb://localhost:27017
+    database: mclibs
+
+# The MCEngine central server, for type central. Every plugin that has no database.type of its own
+# then keeps its data there too, with this key.
+central_server:
+  url: ""
+  token: ""
+  timeout_seconds: 30
+
+# Settings that count on this server only and win over the database, by plugin name, as in
+#   MCRealm:
+#     instance:
+#       public_host: play.example.com
+local: {}
+
+version_check:
+  # A token for a private repository. Empty for a public one.
+  token: ""

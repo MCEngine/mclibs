@@ -5,7 +5,7 @@ api-version: '1.20'
 author: MCEngine
 # The repository whose tags the version check reads.
 website: https://github.com/MCEngine/mclibs
-description: The code MCEngine family plugins share. It stores nothing.
+description: The code MCEngine family plugins share. It also keeps their settings.
 folia-supported: true
 commands:
   mclibs:

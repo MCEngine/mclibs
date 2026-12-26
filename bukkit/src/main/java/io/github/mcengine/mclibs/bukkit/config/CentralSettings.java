@@ -7,7 +7,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.util.function.Function;
 
 /**
- * Reads the {@code central:} block of {@code config.yml}. A blank
+ * Reads the {@code central:} block of the settings of a plugin. A blank
  * {@code MCCENTRAL_SERVER_URL} or {@code MCCENTRAL_SERVER_API_KEY} is read from
  * the environment variable of the same name.
  */

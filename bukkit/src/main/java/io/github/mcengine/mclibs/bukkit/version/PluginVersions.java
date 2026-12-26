@@ -19,7 +19,7 @@ public final class PluginVersions {
      * Checks the version once per server start and adds {@code /{command} version check}. Call it in
      * {@code onEnable}, after the command has its executor and its tab completer.
      *
-     * <p>A private repository needs a token: {@code version_check.token} in {@code config.yml}, or the
+     * <p>A private repository needs a token: {@code version_check.token} in its settings, or the
      * environment variable {@code GITHUB_TOKEN} or {@code GITLAB_TOKEN}.</p>
      *
      * @param plugin     The plugin.

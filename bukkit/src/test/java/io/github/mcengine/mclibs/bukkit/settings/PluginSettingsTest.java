@@ -1,0 +1,208 @@
+package io.github.mcengine.mclibs.bukkit.settings;
+
+import io.github.mcengine.mclibs.api.agent.AgentTool;
+import io.github.mcengine.mclibs.api.agent.ToolCaller;
+import io.github.mcengine.mclibs.common.settings.SettingsCipher;
+import io.github.mcengine.mclibs.common.settings.SettingsStore;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Logger;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+class PluginSettingsTest {
+
+    private static final String DEFAULTS = """
+            database:
+              # sqlite, mysql or central.
+              type: sqlite
+              mysql:
+                host: localhost
+                port: 3306
+                password: ""
+            central_server:
+              url: ""
+              token: ""
+            queue:
+              # How many work at once.
+              workers: 2
+            currencies:
+              coin:
+                name: Coin
+              gem:
+                name: Gem
+            """;
+
+    @TempDir
+    Path folder;
+
+    private final Map<String, String> rows = new HashMap<>();
+    private final YamlConfiguration config = new YamlConfiguration();
+    private final JavaPlugin plugin = mock(JavaPlugin.class);
+
+    @BeforeEach
+    void setUp() throws IOException {
+        when(this.plugin.getName()).thenReturn("Shop");
+        when(this.plugin.getLogger()).thenReturn(Logger.getLogger("test"));
+        when(this.plugin.getDataFolder()).thenReturn(this.folder.toFile());
+        when(this.plugin.getConfig()).thenReturn(this.config);
+        when(this.plugin.getResource(anyString())).thenAnswer(call ->
+                new ByteArrayInputStream(DEFAULTS.getBytes(StandardCharsets.UTF_8)));
+        home("");
+    }
+
+    @Test
+    void readsTheDefaultsThenTheDatabaseThenThisServer() throws IOException {
+        home("local: {Shop: {queue: {workers: 9}}}");
+        PluginSettings settings = PluginSettings.load(this.plugin);
+        assertEquals(9, this.config.getInt("queue.workers"));
+
+        home("");
+        settings = PluginSettings.load(this.plugin);
+        assertEquals(2, this.config.getInt("queue.workers"));
+        settings.set("queue.workers", "5");
+        PluginSettings.load(this.plugin);
+        assertEquals(5, this.config.getInt("queue.workers"));
+        settings.reset("queue.workers");
+        PluginSettings.load(this.plugin);
+        assertEquals(2, this.config.getInt("queue.workers"));
+    }
+
+    @Test
+    void refusesWhatDoesNotFit() {
+        PluginSettings settings = PluginSettings.load(this.plugin);
+        assertThrows(IllegalArgumentException.class, () -> settings.set("queue.workers", "many"));
+        assertThrows(IllegalArgumentException.class, () -> settings.set("nothing.here", 1));
+    }
+
+    @Test
+    void aSecretIsNeverStoredInPlainText() {
+        PluginSettings settings = PluginSettings.load(this.plugin);
+        settings.set("central_server", Map.of("url", "https://a.example", "token", "hunter2"));
+        assertFalse(this.rows.toString().contains("hunter2"));
+        PluginSettings.load(this.plugin);
+        assertEquals("hunter2", this.config.getString("central_server.token"));
+    }
+
+    @Test
+    void anOldFileMovesIntoTheDatabase() throws IOException {
+        Path file = this.folder.resolve("config.yml");
+        Files.writeString(file, """
+                database: {type: mysql, mysql: {password: hunter2}}
+                queue: {workers: 2}
+                currencies: {coin: {name: Coin}}
+                """);
+        PluginSettings.load(this.plugin);
+        assertFalse(Files.exists(file));
+        assertEquals("mysql", this.config.getString("database.type"));
+        assertEquals("hunter2", this.config.getString("database.mysql.password"));
+        assertEquals("localhost", this.config.getString("database.mysql.host"));
+        assertFalse(this.rows.containsKey("queue.workers"), "a default is not stored");
+        assertFalse(this.config.getConfigurationSection("currencies").getKeys(false).contains("gem"), "a deleted entry stays deleted");
+    }
+
+    @Test
+    void aPluginUsesTheDatabaseOfMclibs() throws IOException {
+        home("database: {type: mariadb, mysql: {host: db.example, database: network, password: hunter2}}");
+        PluginSettings settings = PluginSettings.load(this.plugin);
+        assertEquals("mysql", this.config.getString("database.type"));
+        assertEquals("db.example", this.config.getString("database.mysql.host"));
+        assertEquals("hunter2", this.config.getString("database.mysql.password"));
+
+        settings.set("database.type", "sqlite");
+        PluginSettings.load(this.plugin);
+        assertEquals("sqlite", this.config.getString("database.type"), "its own choice wins");
+    }
+
+    @Test
+    void aPluginKeepsItsDatabaseWhenItCannotUseTheSharedOne() throws IOException {
+        home("database: {type: mongodb, mongodb: {uri: 'mongodb://db.example'}}");
+        PluginSettings.load(this.plugin);
+        assertEquals("sqlite", this.config.getString("database.type"));
+    }
+
+    @Test
+    void theToolsNeverShowOrTakeASecret() {
+        PluginSettings.load(this.plugin).set("central_server.token", "hunter2");
+        List<AgentTool> tools = SettingsTools.of("Shop", "shop.settings");
+        AgentTool read = tools.get(0);
+        AgentTool change = tools.get(1);
+        assertEquals("shop_change_setting", change.getName());
+        assertTrue(change.needsConfirmation());
+
+        String shown = read.execute(Map.of(), ToolCaller.SERVER).join();
+        assertFalse(shown.contains("hunter2"), shown);
+        assertTrue(shown.contains("central_server.token = set, hidden"), shown);
+        assertTrue(shown.contains("queue.workers = 2  # How many work at once."), shown);
+
+        Map<String, Object> whole = Map.of("path", "central_server", "value", "{\"token\":\"other\"}");
+        assertTrue(change.execute(whole, ToolCaller.SERVER).join().startsWith("Refused"));
+        assertTrue(change.execute(Map.of("path", "database.mysql.password", "value", "x"), ToolCaller.SERVER).join().startsWith("Refused"));
+        assertTrue(change.execute(Map.of("path", "queue.workers", "value", "7"), ToolCaller.SERVER).join().startsWith("Saved"));
+        assertEquals("7", this.rows.get("queue.workers"));
+    }
+
+    @Test
+    void aDatabaseTakesOnlyTheKeyItWasMadeWith() throws IOException {
+        this.rows.clear();
+        SettingsStore store = new Rows(this.rows);
+        Path first = this.folder.resolve("first.key");
+        SettingsHome.cipher(store, first);
+        SettingsHome.cipher(store, first);
+
+        Path second = this.folder.resolve("second.key");
+        assertThrows(IllegalStateException.class, () -> SettingsHome.cipher(store, second));
+        assertFalse(Files.exists(second), "no wrong key is made");
+        SettingsCipher.open(second);
+        assertThrows(IllegalStateException.class, () -> SettingsHome.cipher(store, second));
+    }
+
+    private void home(String mclibs) throws IOException {
+        YamlConfiguration own = new YamlConfiguration();
+        try {
+            own.loadFromString(mclibs);
+        } catch (InvalidConfigurationException e) {
+            throw new IOException(e);
+        }
+        SettingsHome.use(new SettingsHome(new Rows(this.rows), SettingsCipher.open(this.folder.resolve("settings.key")), own));
+    }
+
+    /** Holds the settings of one plugin. */
+    private record Rows(Map<String, String> rows) implements SettingsStore {
+
+        @Override
+        public Map<String, String> read(String plugin) {
+            return Map.copyOf(this.rows);
+        }
+
+        @Override
+        public void write(String plugin, String path, String json) {
+            delete(plugin, path);
+            this.rows.put(path, json);
+        }
+
+        @Override
+        public void delete(String plugin, String path) {
+            this.rows.keySet().removeIf(key -> key.equals(path) || key.startsWith(path + '.'));
+        }
+    }
+}
