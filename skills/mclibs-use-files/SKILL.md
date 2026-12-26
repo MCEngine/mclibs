@@ -35,7 +35,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.12.0'
 }
 ```
 - Never shade MCLibs into your jar.
