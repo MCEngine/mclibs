@@ -5,13 +5,16 @@ import io.github.mcengine.mclibs.api.git.VersionCheck;
 import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
+import io.github.mcengine.mclibs.bukkit.settings.PlatformTokens;
 import io.github.mcengine.mclibs.common.MCLibsGitProvider;
 import io.github.mcengine.mclibs.common.MCLibsProvider;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
+import java.util.Locale;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
 /**
@@ -22,8 +25,6 @@ import java.util.function.BiConsumer;
  * @param repository Where its tags are; empty when {@code plugin.yml} names no repository.
  */
 record VersionReporter(Plugin plugin, PlatformScheduler scheduler, Optional<GitAddress> repository) {
-
-    private static final String TOKEN_KEY = "version_check.token";
 
     static VersionReporter of(Plugin plugin) {
         return new VersionReporter(plugin, PlatformSchedulers.create(plugin),
@@ -75,10 +76,8 @@ record VersionReporter(Plugin plugin, PlatformScheduler scheduler, Optional<GitA
             return;
         }
         GitAddress address = this.repository.get();
-        String token = MCLibsProvider.centralSetting(this.plugin.getConfig().getString(TOKEN_KEY),
-                address.platform().tokenVariable(), System::getenv);
-        this.scheduler.runAsync(() -> MCLibsGitProvider
-                .checkVersion(address, token, this.plugin.getDescription().getVersion())
+        this.scheduler.runAsync(() -> CompletableFuture.supplyAsync(() -> token(address), Runnable::run)
+                .thenCompose(token -> MCLibsGitProvider.checkVersion(address, token, this.plugin.getDescription().getVersion()))
                 .whenComplete((check, error) -> {
                     if (error == null) {
                         result.accept(check.latest().isPresent() && !check.updateAvailable(), describe(address, check));
@@ -86,6 +85,15 @@ record VersionReporter(Plugin plugin, PlatformScheduler scheduler, Optional<GitA
                         result.accept(false, "Could not check for a newer version: " + MCLibsProvider.errorText(error));
                     }
                 }));
+    }
+
+    private static String token(GitAddress address) {
+        return PlatformTokens.find(platform(address), address.project())
+                .orElseGet(() -> System.getenv(address.platform().tokenVariable()));
+    }
+
+    private static String platform(GitAddress address) {
+        return address.platform().name().toLowerCase(Locale.ROOT);
     }
 
     /**
@@ -97,8 +105,8 @@ record VersionReporter(Plugin plugin, PlatformScheduler scheduler, Optional<GitA
      */
     static String describe(GitAddress address, VersionCheck check) {
         if (check.latest().isEmpty()) {
-            return "Found no version tag at " + address.url() + ". A private repository needs a token: set "
-                    + TOKEN_KEY + " in its settings or the environment variable " + address.platform().tokenVariable() + ".";
+            return "Found no version tag at " + address.url() + ". A private repository needs a token: use "
+                    + "/mclibs token set " + platform(address) + " " + address.project() + ".";
         }
         return check.updateAvailable()
                 ? "Version " + check.latest().get() + " is available, " + check.installed() + " is installed: " + address.url()

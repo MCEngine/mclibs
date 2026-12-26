@@ -26,6 +26,8 @@ updated: 2026-12-26
 - Item codec for databases, `StoredItems`, and database addresses, `JdbcUrls`: complete, see [[module-layout]]
 - Settings of every plugin in one database, with encrypted credentials and AI tools: complete, see [[0008-settings-in-the-database]]
 - `/mclibs settings`, settings that a plugin changes itself, and the local database: complete, see [[0011-no-files-in-the-plugins]]
+- Text files of every plugin in the local database, with `/mclibs files`: complete, see [[0011-no-files-in-the-plugins]]
+- Tokens of GitHub, GitLab and other platforms for every plugin, with `/mclibs token`: complete, see [[0012-platform-tokens]]
 - `ask` and `chat` for the command of any plugin: complete, see [[0009-ask-and-chat-for-every-plugin]]
 - Unique account names and the contract for account inventories: complete, see [[0010-unique-account-names]]
 - Central server client, head textures, messages and text helpers: complete, see [[module-layout]]
@@ -34,9 +36,9 @@ updated: 2026-12-26
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | 176 tests passed on Java 21 with the Folia 1.21.8 API; the full build runs in Publish | 2026-12-26 |
+| Build and tests | `./gradlew build` | 193 tests passed on Java 21 with the Folia 1.21.8 API; the full build runs in Publish | 2026-12-26 |
 | On a server | none | not run | 2026-12-22 |
 
 ## Last Change
 
-- [[2026-12-26-file-defaults|File Defaults]]
+- [[2026-12-26-texts-and-tokens|Texts and Tokens]]

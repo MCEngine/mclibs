@@ -4,8 +4,9 @@ MCLibs is the code that MCEngine family plugins share, as one server plugin for 
 PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.
 
 It also keeps the settings of these plugins in one database, so a network sets them once and an AI agent can
-change them for you: [Settings](wiki/guides/settings.md). `/mclibs settings` changes them without an AI, and `/mclibs version check` tells you
-whether a newer version exists. MCLibs also checks that once when the server starts. On its first start it lets the
+change them for you: [Settings](wiki/guides/settings.md). `/mclibs settings` changes them without an AI,
+`/mclibs token` keeps the tokens of GitHub, GitLab and other platforms for all plugins, `/mclibs files` shows the texts
+they keep in the database, and `/mclibs version check` tells you whether a newer version exists. MCLibs also checks that once when the server starts. On its first start it lets the
 server download the libraries these plugins need, such as database drivers, so the server needs
 internet access once.
 

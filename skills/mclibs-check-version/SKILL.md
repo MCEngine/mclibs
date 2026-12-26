@@ -3,7 +3,7 @@ name: mclibs-check-version
 description: Lets another plugin tell the server owner that a newer version of it exists, from the tags of its GitHub or GitLab repository, with one MCLibs call. Use it when your plugin needs an update check or a version check command.
 metadata:
   tags: agents/skill plugin/mclibs
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Check for a Newer Version
@@ -17,7 +17,7 @@ MCLibs reads the tags of your repository, takes the highest version, removes the
 
 ## Prerequisites
 
-- Java 25. MCLibs 0.5.0 or newer is a server plugin that must be installed beside yours.
+- Java 25. MCLibs 0.13.0 or newer is a server plugin that must be installed beside yours.
 - The repository is on github.com or gitlab.com, and its releases have tags such as `v1.2.0` or `1.2.0`.
 - `plugin.yml` of your plugin. `website` is the web address of the repository:
 
@@ -87,16 +87,13 @@ public final class YourPlugin extends JavaPlugin {
 
 This checks once per server start and writes the result to the log. It also answers `/yourplugin version check` and completes it. Every other input still goes to your own executor.
 
-2. For a private repository, let the server owner give a token. Add this to the settings of your plugin:
+2. For a private repository, tell the server owner to set a token once for all plugins. Your plugin needs no setting for it:
 
-```yaml
-version_check:
-  # An access token that may read the repository. Blank uses the environment
-  # variable GITHUB_TOKEN, or GITLAB_TOKEN for a repository on gitlab.com.
-  token: ''
+```
+/mclibs token set github ExampleOrg/your-plugin
 ```
 
-A public repository needs no token.
+MCLibs then asks for the token. `global` in place of the repository makes it count for every one. A public repository needs no token.
 
 3. To use the result yourself, call the check directly. It starts an HTTP client, so call it off the game thread:
 

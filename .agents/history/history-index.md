@@ -10,6 +10,7 @@ updated: 2026-12-26
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-texts-and-tokens|Texts and Tokens]]
 - 2026-12-26: [[2026-12-26-file-defaults|File Defaults]]
 - 2026-12-26: [[2026-12-26-file-tools|File Tools]]
 - 2026-12-26: [[2026-12-26-follow-ups|Follow-ups]]

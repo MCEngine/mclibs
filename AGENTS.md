@@ -11,7 +11,7 @@ updated: 2026-12-24
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`mclibs` builds MCLibs, a server plugin that holds the code MCEngine family plugins share. It runs on SpigotMC, PaperMC and Folia from one jar, and it is published as libraries that other plugins compile against. Its commands are `/mclibs version check` and `/mclibs settings`. It keeps the settings of every plugin in one database, and its `config.yml` is the only one of the family.
+`mclibs` builds MCLibs, a server plugin that holds the code MCEngine family plugins share. It runs on SpigotMC, PaperMC and Folia from one jar, and it is published as libraries that other plugins compile against. Its commands are `/mclibs version check`, `/mclibs settings`, `/mclibs token` and `/mclibs files`. It keeps the settings of every plugin in one database, and its `config.yml` is the only one of the family.
 
 ## Tech Stack
 
@@ -33,7 +33,7 @@ updated: 2026-12-24
 ## Key Boundaries
 
 - Settings live in the database, credentials encrypted, and an AI never sees one. See [Decision 0008](.agents/decisions/0008-settings-in-the-database.md).
-- No plugin writes a file: settings, local data and secrets go through MCLibs. See [Decision 0011](.agents/decisions/0011-no-files-in-the-plugins.md).
+- Only MCLibs has files in its folder: settings, texts, local data and platform tokens of every plugin go through it. See [Decision 0011](.agents/decisions/0011-no-files-in-the-plugins.md) and [Decision 0012](.agents/decisions/0012-platform-tokens.md).
 - Every public type is a contract with many plugins. See [Shared Code Rules](.agents/architecture/shared-code-rules.md).
 - `common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the API file, with `MCLibsGitProvider.java` beside it: one delegating call per function. See [Module Layout](.agents/architecture/module-layout.md).
 - `api` and `common` never import a server type; Folia types appear only in `FoliaPlatformScheduler`. See [Module Layout](.agents/architecture/module-layout.md).
@@ -90,7 +90,8 @@ For developers of other plugins (published, public contract only):
 - [Send a Chat Message](skills/mclibs-send-message/SKILL.md)
 - [Show a Head With a Texture](skills/mclibs-show-player-head/SKILL.md)
 - [Store Items in a Database](skills/mclibs-store-items/SKILL.md)
-- [Use Files in Your Own Folder](skills/mclibs-use-files/SKILL.md)
+- [Use Text Files](skills/mclibs-use-files/SKILL.md)
+- [Use the Token of a Platform](skills/mclibs-use-platform-token/SKILL.md)
 - [Unload Empty Worlds](skills/mclibs-unload-worlds/SKILL.md)
 - [Use a Database Driver Without Listing It](skills/mclibs-use-runtime-libraries/SKILL.md)
 - [Store Data for an Account](skills/mclibs-store-account/SKILL.md)
