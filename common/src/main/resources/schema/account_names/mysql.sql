@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS account_names (account_type VARCHAR(50) NOT NULL, account_uuid VARCHAR(36) NOT NULL, name VARCHAR(32) NOT NULL, PRIMARY KEY (account_type, account_uuid), UNIQUE (account_type, name), FOREIGN KEY (account_type, account_uuid) REFERENCES accounts (account_type, account_uuid) ON DELETE CASCADE);

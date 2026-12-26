@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /**
  * The kinds of AI work a model can be chosen for, each read from
- * {@code agents.{key}} in {@code config.yml}.
+ * {@code agents.{key}} in the settings of a plugin.
  */
 public enum Modality {
     /** Chat and text generation. */

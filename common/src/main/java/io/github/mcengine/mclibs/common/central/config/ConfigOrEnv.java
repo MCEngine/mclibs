@@ -3,7 +3,7 @@ package io.github.mcengine.mclibs.common.central.config;
 import java.util.function.Function;
 
 /**
- * Picks a setting from {@code config.yml}, or from the environment variable of
+ * Picks a setting from the settings of a plugin, or from the environment variable of
  * the same name when the config value is blank.
  */
 public final class ConfigOrEnv {
@@ -12,7 +12,7 @@ public final class ConfigOrEnv {
     }
 
     /**
-     * @param configValue the value read from {@code config.yml}, possibly {@code null}
+     * @param configValue the value read from the settings of a plugin, possibly {@code null}
      * @param envName     the environment variable to read when the config value is blank
      * @param env         reads an environment variable, such as {@code System::getenv}
      * @return the trimmed config value, else the trimmed environment value, else {@code ""}
