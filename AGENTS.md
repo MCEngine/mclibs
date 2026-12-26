@@ -90,6 +90,7 @@ For developers of other plugins (published, public contract only):
 - [Send a Chat Message](skills/mclibs-send-message/SKILL.md)
 - [Show a Head With a Texture](skills/mclibs-show-player-head/SKILL.md)
 - [Store Items in a Database](skills/mclibs-store-items/SKILL.md)
+- [Use Files in Your Own Folder](skills/mclibs-use-files/SKILL.md)
 - [Unload Empty Worlds](skills/mclibs-unload-worlds/SKILL.md)
 - [Use a Database Driver Without Listing It](skills/mclibs-use-runtime-libraries/SKILL.md)
 - [Store Data for an Account](skills/mclibs-store-account/SKILL.md)

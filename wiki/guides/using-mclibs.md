@@ -95,8 +95,9 @@ PluginSettings.load(this);
 ```
 
 Let people ask the AI about your plugin. One call after the one for the version check adds `/example ask` and
-`/example chat`, and tools that change your settings. `plugin.yml` needs the nodes `example.command.ask`,
-`example.command.chat` and `example.command.settings`:
+`/example chat`, and tools that change your settings and the text files in your folder. `plugin.yml` needs the nodes
+`example.command.ask`, `example.command.chat`, `example.command.settings` and `example.command.files`. A tool is
+sent to the AI only for a player who may use it, so it costs the others no tokens:
 
 ```java
 AgentCommands.enable(this, "example", "example.command");

@@ -17,8 +17,7 @@ public final class FollowUps {
      * Adds a message.
      *
      * @param message The message.
-     * @return false when the AI takes none: it did not start yet, works without a manager or is
-     *         finishing. Send the message as a request of its own after the answer.
+     * @return false when the AI takes none: it did not start yet or is finishing. Send the message as a request of its own after the answer.
      */
     public boolean offer(String message) {
         Runnable told;

@@ -66,6 +66,9 @@ permissions:
   example.command.settings:
     description: Let the AI read and change the settings of this plugin for you.
     default: op
+  example.command.files:
+    description: Let the AI read and change the text files in the folder of this plugin for you.
+    default: op
 ```
 
 2. Call this in `onEnable`, after the command has its executor and tab completer:
@@ -95,8 +98,8 @@ public final class YourPlugin extends JavaPlugin {
 
 3. Follow these rules:
 
-- `AgentCommands.enable(JavaPlugin plugin, String command, String permission)`: the nodes are the permission text with `.ask`, `.chat` and `.settings` behind it.
-- The AI gets the tools you gave to `AgentServices.register`, and the settings tools when you called `PluginSettings.load` before. A tool the player has no permission for is not sent.
+- `AgentCommands.enable(JavaPlugin plugin, String command, String permission)`: the nodes are the permission text with `.ask`, `.chat`, `.settings` and `.files` behind it.
+- The AI gets the tools you gave to `AgentServices.register`, and the settings tools when you called `PluginSettings.load` before, and two tools for the text files in the folder of your plugin. A tool the player has no permission for is not sent.
 - Declare the node of each tool in `plugin.yml`. A node that is not declared belongs to operators.
 - Each person can have one open message. The next one is refused until the answer is there.
 

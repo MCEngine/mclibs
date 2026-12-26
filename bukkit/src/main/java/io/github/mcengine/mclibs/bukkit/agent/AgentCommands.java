@@ -2,6 +2,7 @@ package io.github.mcengine.mclibs.bukkit.agent;
 
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
 import io.github.mcengine.mclibs.bukkit.settings.SettingsTools;
+import io.github.mcengine.mclibs.common.disk.PluginFolder;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -12,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Gives a plugin {@code /{command} ask <text>} and {@code /{command} chat [text]}, where the AI gets
  * only the tools that plugin registered with {@link AgentServices#register}. The tools for its settings
- * are among them.
+ * and for the text files in its folder are among them.
  */
 public final class AgentCommands {
 
@@ -24,8 +25,9 @@ public final class AgentCommands {
     /**
      * Adds both subcommands. Call it in {@code onEnable}, after the command has its executor and its
      * tab completer. They need the nodes {@code {permission}.ask} and {@code {permission}.chat}, and the
-     * tools for the settings need {@code {permission}.settings}. The plugin declares them in its
-     * {@code plugin.yml}.
+     * tools for the settings and the files need {@code {permission}.settings} and
+     * {@code {permission}.files}. The plugin declares them in its {@code plugin.yml}; a node it leaves
+     * out for the tools is for operators.
      *
      * @param plugin     The plugin.
      * @param command    The command of {@code plugin.yml} that gets the subcommands.
@@ -35,6 +37,8 @@ public final class AgentCommands {
         if (PluginSettings.of(plugin.getName()).isPresent()) {
             AgentServices.register(plugin, SettingsTools.of(plugin.getName(), permission + ".settings"));
         }
+        AgentServices.register(plugin, FileTools.of(plugin.getName(),
+                new PluginFolder(plugin.getDataFolder().toPath()), permission + ".files"));
         CHAT_PERMISSIONS.put(plugin.getName(), permission + ".chat");
         PluginCommand target = plugin.getCommand(command);
         if (target != null) {
