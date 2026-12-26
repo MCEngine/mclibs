@@ -108,6 +108,7 @@ public final class Assistant {
   - `withHistory(List<ChatTurn>)`: earlier turns, oldest first. `ChatTurn(String role, String content)` with role `user` or `assistant`.
   - `withTools(List<? extends AgentTool>)`: exactly these tools. An empty list allows none. Without the call the provider may pick any tool the caller may use.
   - `withProgress(Consumer<String>)`: progress reports, on any thread.
+  - `withFollowUps(FollowUps)`: messages added while the AI works. Keep the `FollowUps` and call `offer(message)`. It returns `false` when the AI takes none, so send the message after the answer. Needs MCLibs 0.10.0.
 - `ToolCaller.player(UUID)` or `ToolCaller.SERVER`.
 - `AgentService.send(request)` returns `CompletableFuture<AgentReply>` with `content()`, `promptTokens()`, `completionTokens()`, `totalTokens()`. It fails when the request cannot be answered.
 - `AgentService.resolveCredential(caller)` returns a future of `Optional<AgentCredential>`: `model()` and `hasKey()`. The key itself is never handed out.

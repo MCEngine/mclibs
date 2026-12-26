@@ -10,6 +10,7 @@ updated: 2026-12-26
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-follow-ups|Follow-ups]]
 - 2026-12-26: [[2026-12-26-no-files|No Files]]
 - 2026-12-26: [[2026-12-26-settings-chat-and-names|Settings, Chat and Names]]
 - 2026-12-26: [[2026-12-26-head-identity|Head Identity]]

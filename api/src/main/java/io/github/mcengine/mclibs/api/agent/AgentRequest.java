@@ -16,9 +16,10 @@ import java.util.function.Consumer;
  * @param tools    Exactly the tools the agent may call; null to let the service
  *                 choose from every tool the caller may use.
  * @param progress Receives progress reports while the agent works, on any thread.
+ * @param followUps The messages added while the agent works.
  */
 public record AgentRequest(ToolCaller caller, String model, String token, String prompt, List<ChatTurn> history,
-                           List<AgentTool> tools, Consumer<String> progress) {
+                           List<AgentTool> tools, Consumer<String> progress, FollowUps followUps) {
 
     /** Fills in the optional parts and copies the lists. */
     public AgentRequest {
@@ -29,6 +30,7 @@ public record AgentRequest(ToolCaller caller, String model, String token, String
         history = history == null ? List.of() : List.copyOf(history);
         tools = tools == null ? null : List.copyOf(tools);
         progress = progress == null ? report -> { } : progress;
+        followUps = followUps == null ? new FollowUps() : followUps;
     }
 
     /**
@@ -40,7 +42,7 @@ public record AgentRequest(ToolCaller caller, String model, String token, String
      * @return The request.
      */
     public static AgentRequest of(ToolCaller caller, String model, String prompt) {
-        return new AgentRequest(caller, model, null, prompt, null, null, null);
+        return new AgentRequest(caller, model, null, prompt, null, null, null, null);
     }
 
     /**
@@ -50,7 +52,7 @@ public record AgentRequest(ToolCaller caller, String model, String token, String
      * @return The changed request.
      */
     public AgentRequest withToken(String key) {
-        return new AgentRequest(this.caller, this.model, key, this.prompt, this.history, this.tools, this.progress);
+        return new AgentRequest(this.caller, this.model, key, this.prompt, this.history, this.tools, this.progress, this.followUps);
     }
 
     /**
@@ -60,7 +62,7 @@ public record AgentRequest(ToolCaller caller, String model, String token, String
      * @return The changed request.
      */
     public AgentRequest withHistory(List<ChatTurn> turns) {
-        return new AgentRequest(this.caller, this.model, this.token, this.prompt, turns, this.tools, this.progress);
+        return new AgentRequest(this.caller, this.model, this.token, this.prompt, turns, this.tools, this.progress, this.followUps);
     }
 
     /**
@@ -71,7 +73,7 @@ public record AgentRequest(ToolCaller caller, String model, String token, String
      */
     public AgentRequest withTools(List<? extends AgentTool> only) {
         return new AgentRequest(this.caller, this.model, this.token, this.prompt, this.history,
-                List.copyOf(only), this.progress);
+                List.copyOf(only), this.progress, this.followUps);
     }
 
     /**
@@ -81,7 +83,18 @@ public record AgentRequest(ToolCaller caller, String model, String token, String
      * @return The changed request.
      */
     public AgentRequest withProgress(Consumer<String> listener) {
-        return new AgentRequest(this.caller, this.model, this.token, this.prompt, this.history, this.tools, listener);
+        return new AgentRequest(this.caller, this.model, this.token, this.prompt, this.history, this.tools, listener, this.followUps);
+    }
+
+    /**
+     * Lets a person add messages while the agent works.
+     *
+     * @param messages Where the messages are offered.
+     * @return The changed request.
+     */
+    public AgentRequest withFollowUps(FollowUps messages) {
+        return new AgentRequest(this.caller, this.model, this.token, this.prompt, this.history, this.tools,
+                this.progress, messages);
     }
 
     /** Leaves the key out, so logging a request never exposes it. */

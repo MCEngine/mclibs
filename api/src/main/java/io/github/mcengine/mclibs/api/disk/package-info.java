@@ -1,2 +1,2 @@
-/** Files on the disk of the server, which MCAgents opens for the few plugins that may use them. */
+/** Files in the folder of a plugin, which MCAgents opens for the plugin that asks. */
 package io.github.mcengine.mclibs.api.disk;

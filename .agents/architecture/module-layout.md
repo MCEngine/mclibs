@@ -48,7 +48,7 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 
 ## Disk Access
 
-`api.disk` is only a contract. MCAgents implements it, decides which plugins may use it, and registers it with the services manager. See [[0011-no-files-in-the-plugins]].
+`api.disk` is only a contract. MCAgents implements it, gives each plugin its own folder and nothing else, and registers it with the services manager. See [[0011-no-files-in-the-plugins]].
 
 ## Ask and Chat
 
