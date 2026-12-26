@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.12.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.13.0'
 }
 ```
 
