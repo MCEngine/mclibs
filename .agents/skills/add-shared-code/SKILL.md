@@ -8,7 +8,7 @@ metadata:
 
 # Add Shared Code
 
-1. Check that it belongs here: at least two released plugins need it and it means the same in each, or it is a client for a public service. Never a plugin's own tables, central server routes, permission nodes or item formats. MCLibs has no command besides its version check, and no `config.yml`, database or `enable` switch.
+1. Check that it belongs here: at least two released plugins need it and it means the same in each, or it is a client for a public service. Never a plugin's own tables, central server routes, permission nodes or item formats. MCLibs has no command besides `/mclibs version check` and `/mclibs settings`, and no `enable` switch.
 2. Compare every copy. Where they behave differently, find out which callers need which behaviour, and offer both or fix the wrong one. Never pick one silently.
 3. Choose the lowest module that can hold it. Dependencies go one way: `api` <- `common` <- `bukkit`.
 

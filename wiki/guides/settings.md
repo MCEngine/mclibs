@@ -23,13 +23,27 @@ The AI never gets a credential. When one is needed, it asks you to type it in th
 line goes straight into the database, encrypted. No player, no log and no AI sees it, and the AI only hears whether it
 was saved. Type `cancel` to stop.
 
-### By hand
+### By command
 
-Write only the settings you want to change into a new file `plugins/{Plugin}/config.yml`, and restart the server.
-The plugin moves them into the database and renames the file to `config.yml.moved`. Delete that file when it held a
-password. The file `settings.yml` inside the jar of the plugin lists every setting with an explanation.
+No AI is needed. The console and everyone with the node `mcengine.mclibs.command.settings` (operators) can use:
 
-A `config.yml` from an older version moves the same way, once, at the first start.
+| Command | What it does |
+|---|---|
+| `/mclibs settings get <plugin> [setting]` | Shows every setting with an explanation, or one of them in full. |
+| `/mclibs settings set <plugin> <setting> <value>` | Saves a value. A list or a block is JSON, such as `["a", "b"]`. |
+| `/mclibs settings secret <plugin> <setting>` | Asks for a password, token or key. Type it as your next message. |
+| `/mclibs settings reset <plugin> <setting>` | Goes back to the default. |
+| `/mclibs settings remove <plugin> <entry>` | Removes an entry of a block, such as one currency. `reset` brings a default back. |
+
+Tab completes the plugins and the settings. Never put a password into `set`: the command refuses it, because the server
+writes commands into its log.
+
+```
+/mclibs settings set MCRealm worlds.unload_after_minutes 10
+/mclibs settings secret MCPackage version_check.token
+```
+
+No plugin reads a `config.yml` of its own.
 
 ## Share settings between servers
 
@@ -86,6 +100,12 @@ local:
     instance:
       public_host: play.example.com
 ```
+
+## Data of one server only
+
+`plugins/MCLibs/local.db` holds what belongs to one server: items that wait until the shared database is back, the name
+of the server in the network, or which plugins MCPackage installed. Do not copy it to another server, and do not delete it
+while the shared database is away.
 
 ## Problems
 

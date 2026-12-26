@@ -1,0 +1,29 @@
+---
+name: 0011 No Files in the Plugins
+description: Plugins write no files; settings, content and data of one server are in databases that MCLibs opens.
+tags:
+  - agents/decision
+date: 2026-12-26
+status: accepted
+related:
+  - "[[0008-settings-in-the-database]]"
+---
+
+# 0011 No Files in the Plugins
+
+## Context
+
+The owner wants no plugin to read or write a file on the disk: only its memory and the database. MCAgentsChat is the one plugin that may.
+
+## Decision
+
+- What a server owner writes, such as professions, mob rewards or prompts, is a setting of its plugin. No new table is needed, and every server of a network has the same.
+- `PluginSettings.change` lets menus and commands change settings at once. `/mclibs settings` changes them by hand, in place of a `config.yml` that a plugin moved into the database.
+- `LocalData` holds what must work while the shared database is away, such as items that are not saved yet, or what belongs to one server, such as its name. It is always SQLite.
+- `DiskAccess` is the contract for the plugins that may use files. MCAgents implements it and names those plugins, today only MCAgentsChat.
+- Files that stay are those that are the feature or cannot be elsewhere: SQLite databases, the `config.yml` of MCLibs (it says where the database is), `settings.key` (it must not be beside what it protects), and jars and world folders that the server itself reads.
+
+## Consequences
+
+- A `config.yml` of an older version is ignored.
+- A credential cannot be given with `set`, because the server logs commands. `secret` asks for it.

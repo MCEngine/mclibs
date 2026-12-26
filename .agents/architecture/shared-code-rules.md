@@ -15,7 +15,7 @@ One MCLibs jar serves every dependent plugin on a server at once, so a change he
 - Code that at least two released plugins need and that means the same thing in each, or a client for a public service (GitHub, GitLab, Discord) that would otherwise be its own library. See [[0003-service-clients-in-mclibs]].
 - Every library that a plugin of the family needs at run time, as a `libraries` entry of `plugin.yml`. See [[0005-runtime-libraries-in-mclibs]].
 - Not here: anything one plugin owns, such as its tables, central server routes, permission nodes, or item formats.
-- No command except `/mclibs version check`, no `config.yml`, no database, no `enable` switch: a switch would turn off every dependent plugin.
+- No command except `/mclibs version check` and `/mclibs settings`, no `enable` switch: a switch would turn off every dependent plugin.
 
 ## How it may change
 

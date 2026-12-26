@@ -15,6 +15,7 @@ Pure Java. Contracts and small records only.
 | `AgentCredential` | The model a caller runs on, and whether they have a key. |
 | `AgentsSettings`, `Modality` | A plugin's own `agents` settings, where `global` means "what MCAgents uses". |
 | `AgentAccess` | The model and key a plugin runs on, with `global` already resolved. |
+| `DiskAccess`, `DiskFolder` | Files on the disk, for the few plugins MCAgents lets use them. |
 | `GitHost` | Reads repositories, tags, releases and files. GitHub and GitLab both implement it. |
 | `GitRepository`, `GitTag`, `GitRelease`, `GitAsset`, `GitRateLimit` | What a `GitHost` answers with. |
 | `GitPlatform`, `GitAddress` | github.com or gitlab.com, and a repository on it. |
@@ -36,6 +37,7 @@ downloads for MCLibs.
 | `SharedAccounts` | Creates the `accounts` table that plugins on one database share, and adds accounts to it. |
 | `AccountNameTable`, `CentralAccountNames` | Keeps the unique account names, in SQL or on the central server. |
 | `AccountLookup` | Turns a typed name into an account, with a message when there is none. |
+| `LocalStore` | The texts one plugin keeps on this server. |
 | `SettingsStore`, `SettingsCipher` | Keeps the settings of every plugin, and encrypts the credentials among them. |
 | `JdbcUrls` | Builds the address of a MySQL or PostgreSQL server, encrypted when the server can. |
 | `CentralHttpClient`, `CentralServerException` | Calls the MCEngine central server over HTTPS, and signs each request when the key is an issued one. A refused call fails its future. |
@@ -78,7 +80,8 @@ downloads for MCLibs.
 | `ServerType` | Tells whether the server is Spigot, Paper or Folia. |
 | `AgentServices` | Finds the running AI provider and registers a plugin's tools. |
 | `AgentCommands`, `AgentChat` | Adds `ask` and `chat` to the command of a plugin, and the contract of the chat behind them. |
-| `PluginSettings` | Reads the settings of a plugin from the database. |
+| `PluginSettings` | Reads and changes the settings of a plugin in the database. |
+| `LocalData` | The database of one server, for what must work while the shared one is away. |
 | `SecretQuestion` | Asks a person for a password or key that no AI and no other player sees. |
 | `ItemSlots` | Puts items into an array of slots, such as a stored page. |
 | `AgentsConfig` | Reads the `agents` block of the settings. |

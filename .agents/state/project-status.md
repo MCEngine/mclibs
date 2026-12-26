@@ -25,6 +25,7 @@ updated: 2026-12-26
 - Central server signing, endpoint settings and access rules: complete, see [[module-layout]]
 - Item codec for databases, `StoredItems`, and database addresses, `JdbcUrls`: complete, see [[module-layout]]
 - Settings of every plugin in one database, with encrypted credentials and AI tools: complete, see [[0008-settings-in-the-database]]
+- `/mclibs settings`, settings that a plugin changes itself, and the local database: complete, see [[0011-no-files-in-the-plugins]]
 - `ask` and `chat` for the command of any plugin: complete, see [[0009-ask-and-chat-for-every-plugin]]
 - Unique account names and the contract for account inventories: complete, see [[0010-unique-account-names]]
 - Central server client, head textures, messages and text helpers: complete, see [[module-layout]]
@@ -33,9 +34,9 @@ updated: 2026-12-26
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed, 133 tests | 2026-12-26 |
+| Build and tests | `./gradlew build` | 175 tests passed on Java 21 with the Folia 1.21.8 API; the full build runs in Publish | 2026-12-26 |
 | On a server | none | not run | 2026-12-22 |
 
 ## Last Change
 
-- [[2026-12-26-settings-chat-and-names|Settings, Chat and Names]]
+- [[2026-12-26-no-files|No Files]]

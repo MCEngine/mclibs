@@ -3,8 +3,10 @@ package io.github.mcengine.mclibs.bukkit.settings;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.concurrent.TimeoutException;
 
-/** Opens the settings of every plugin when MCLibs starts. */
+/** Opens the settings of every plugin when MCLibs starts, and closes them when it stops. */
 public final class SettingsStartup {
 
     private SettingsStartup() {
@@ -21,10 +23,25 @@ public final class SettingsStartup {
         mclibs.saveDefaultConfig();
         mclibs.getServer().getPluginManager().registerEvents(SecretQuestion.INSTANCE, mclibs);
         try {
-            SettingsHome.use(SettingsHome.open(mclibs.getConfig(), mclibs.getDataFolder().toPath()));
+            Path folder = mclibs.getDataFolder().toPath();
+            LocalData.open(folder);
+            SettingsHome.use(SettingsHome.open(mclibs.getConfig(), folder));
         } catch (IOException | RuntimeException e) {
             mclibs.getLogger().severe("The settings of the plugins cannot be read, so they will not start. "
                     + "Reason: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Waits for settings that are not saved yet.
+     *
+     * @param mclibs MCLibs.
+     */
+    public static void close(JavaPlugin mclibs) {
+        try {
+            SettingWrites.finish();
+        } catch (TimeoutException e) {
+            mclibs.getLogger().severe("The database did not answer, so the last changed settings are lost.");
         }
     }
 }
