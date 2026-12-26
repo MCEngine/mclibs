@@ -21,6 +21,14 @@ public interface DiskFolder {
     List<String> list(String folder);
 
     /**
+     * Lists the folders in a folder, without those below them.
+     *
+     * @param folder The folder; empty for this one.
+     * @return Their paths in the order of their names; empty when there is no such folder.
+     */
+    List<String> folders(String folder);
+
+    /**
      * Reads a text file.
      *
      * @param path The file.

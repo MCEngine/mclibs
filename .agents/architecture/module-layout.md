@@ -17,7 +17,7 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 | Module | Packages | May import |
 |--------|----------|------------|
 | `api` | `api.account`, `api.agent`, `api.access`, `api.git`, `api.disk` | The JDK only |
-| `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.account`, `common.settings`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
+| `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.account`, `common.disk`, `common.settings`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
 | `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.settings`, `bukkit.server`, `bukkit.version`, `bukkit.world` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
 
 ## API File
@@ -48,7 +48,7 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 
 ## Disk Access
 
-`api.disk` is only a contract. MCAgents implements it, gives each plugin its own folder and nothing else, and registers it with the services manager. See [[0011-no-files-in-the-plugins]].
+`api.disk` is the contract. `PluginFolder` in `common.disk` is the one place that decides whether a path stays inside a folder, also behind a link. MCAgents finds the plugin that asks, opens its `PluginFolder` and registers this with the services manager. `FileTools` in `bukkit.agent` are the AI tools on top of it. See [[0011-no-files-in-the-plugins]].
 
 ## Ask and Chat
 

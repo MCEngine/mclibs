@@ -1,0 +1,91 @@
+package io.github.mcengine.mclibs.bukkit.agent;
+
+import io.github.mcengine.mclibs.api.agent.AgentTool;
+import io.github.mcengine.mclibs.api.disk.DiskFolder;
+import io.github.mcengine.mclibs.common.agent.FunctionTool;
+import io.github.mcengine.mclibs.common.agent.ToolArguments;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * The AI tools for the text files in the folder of one plugin. A caller without the node is never
+ * offered them, so they cost that caller no tokens.
+ *
+ * <p>Only plain text is reached. A database, a key and anything a server can run stay out of the
+ * reach of the AI, whoever asks.</p>
+ */
+final class FileTools {
+
+    private static final Set<String> TEXT = Set.of("txt", "md", "json", "yml", "yaml", "csv");
+    private static final int MAX_CHARACTERS = 20_000;
+    private static final String PATH = "\"path\":{\"type\":\"string\",\"description\":\"%s\"}";
+
+    private final DiskFolder folder;
+
+    private FileTools(DiskFolder folder) {
+        this.folder = folder;
+    }
+
+    /**
+     * Creates the tools.
+     *
+     * @param plugin     The plugin name.
+     * @param folder     Its folder.
+     * @param permission The node both of them need.
+     * @return The tools that read and change files.
+     */
+    static List<AgentTool> of(String plugin, DiskFolder folder, String permission) {
+        FileTools tools = new FileTools(folder);
+        String prefix = plugin.toLowerCase(Locale.ROOT);
+        String kinds = String.join(", ", TEXT.stream().sorted().toList());
+        return List.of(
+                new FunctionTool(prefix + "_read_file",
+                        "Reads a text file (" + kinds + ") in the folder of " + plugin + ", or lists a folder in it.",
+                        "{\"type\":\"object\",\"properties\":{" + PATH.formatted("The file or folder. Leave it out for the whole folder of the plugin.") + "}}",
+                        "files", permission, false,
+                        (arguments, caller) -> CompletableFuture.supplyAsync(() -> tools.read(ToolArguments.text(arguments, "path")))),
+                new FunctionTool(prefix + "_change_file",
+                        "Writes a text file (" + kinds + ") in the folder of " + plugin + " in place of the old one, or deletes it."
+                                + " Read the file first. Settings are not in files.",
+                        "{\"type\":\"object\",\"properties\":{" + PATH.formatted("The file, such as notes/rules.txt.")
+                                + ",\"text\":{\"type\":\"string\",\"description\":\"The whole new text. Leave it out to delete the file.\"}},\"required\":[\"path\"]}",
+                        "files", permission, true,
+                        (arguments, caller) -> CompletableFuture.supplyAsync(() -> tools.change(arguments))));
+    }
+
+    private String read(String path) {
+        if (!path.isEmpty() && isText(path)) {
+            return this.folder.read(path).map(FileTools::shortened).orElse("Error: There is no file '" + path + "'.");
+        }
+        List<String> files = this.folder.list(path).stream().filter(FileTools::isText).toList();
+        List<String> folders = this.folder.folders(path);
+        return files.isEmpty() && folders.isEmpty() ? "There are no text files here."
+                : "Folders: " + String.join(", ", folders) + "\nFiles: " + String.join(", ", files);
+    }
+
+    private String change(Map<String, Object> arguments) {
+        String path = ToolArguments.text(arguments, "path");
+        if (!isText(path)) {
+            return "Error: Only text files can be changed: " + String.join(", ", TEXT.stream().sorted().toList()) + ".";
+        }
+        if (arguments.get("text") instanceof String text) {
+            this.folder.write(path, text);
+            return "'" + path + "' was written.";
+        }
+        this.folder.delete(path);
+        return "'" + path + "' was deleted.";
+    }
+
+    private static boolean isText(String path) {
+        return TEXT.contains(path.substring(path.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT));
+    }
+
+    private static String shortened(String text) {
+        return text.length() <= MAX_CHARACTERS ? text
+                : text.substring(0, MAX_CHARACTERS) + "\n(The file is longer. Do not write it back: the rest would be lost.)";
+    }
+}

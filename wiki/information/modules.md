@@ -16,6 +16,7 @@ Pure Java. Contracts and small records only.
 | `AgentsSettings`, `Modality` | A plugin's own `agents` settings, where `global` means "what MCAgents uses". |
 | `AgentAccess` | The model and key a plugin runs on, with `global` already resolved. |
 | `DiskAccess`, `DiskFolder` | Files in `plugins/{name}/` of the plugin that asks. MCAgents runs it, and any plugin may use it. |
+| `PluginFolder` (in `common`) | One folder that no path leaves. |
 | `GitHost` | Reads repositories, tags, releases and files. GitHub and GitLab both implement it. |
 | `GitRepository`, `GitTag`, `GitRelease`, `GitAsset`, `GitRateLimit` | What a `GitHost` answers with. |
 | `GitPlatform`, `GitAddress` | github.com or gitlab.com, and a repository on it. |
