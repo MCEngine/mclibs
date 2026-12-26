@@ -10,6 +10,7 @@ updated: 2026-12-26
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-settings-chat-and-names|Settings, Chat and Names]]
 - 2026-12-26: [[2026-12-26-head-identity|Head Identity]]
 - 2026-12-26: [[2026-12-26-postgresql-certificate|PostgreSQL Certificate]]
 - 2026-12-25: [[2026-12-25-mclibs-name-and-worlds|MCLibs Name and Worlds]]

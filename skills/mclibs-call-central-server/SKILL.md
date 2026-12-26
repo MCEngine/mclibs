@@ -1,6 +1,6 @@
 ---
 name: mclibs-call-central-server
-description: Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in config.yml or the environment. Use it when your plugin stores data on the central server.
+description: Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in the settings or the environment. Use it when your plugin stores data on the central server.
 metadata:
   tags: agents/skill plugin/mclibs
   updated: "2026-12-24"
@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.2'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
 }
 ```
 
@@ -103,7 +103,7 @@ public final class Central implements AutoCloseable {
 
 2. Use these rules and signatures:
 
-The `config.yml` block that `CentralSettings.read` understands. A blank value is read from the environment variable of the same name. The timeout defaults to 10 seconds.
+The settings block that `CentralSettings.read` understands. A blank value is read from the environment variable of the same name. The timeout defaults to 10 seconds.
 
 ```yaml
 central:

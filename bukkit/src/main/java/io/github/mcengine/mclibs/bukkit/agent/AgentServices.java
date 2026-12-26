@@ -5,13 +5,19 @@ import io.github.mcengine.mclibs.api.agent.AgentTool;
 import org.bukkit.plugin.Plugin;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 /**
  * Finds the running {@link AgentService} and hands it a plugin's tools.
  */
 public final class AgentServices {
+
+    /** The names of the tools each plugin registered. */
+    private static final Map<String, Set<String>> TOOL_NAMES = new ConcurrentHashMap<>();
 
     private AgentServices() {
     }
@@ -42,8 +48,20 @@ public final class AgentServices {
             return false;
         }
         tools.forEach(service.get()::registerTool);
+        Set<String> names = TOOL_NAMES.computeIfAbsent(plugin.getName(), name -> ConcurrentHashMap.newKeySet());
+        tools.forEach(tool -> names.add(tool.getName()));
         plugin.getLogger().info("Registered " + tools.size() + " AI tools with MCAgents: "
                 + tools.stream().map(AgentTool::getName).collect(Collectors.joining(", ")));
         return true;
+    }
+
+    /**
+     * Gets the names of the tools a plugin registered, for an AI that works on that plugin alone.
+     *
+     * @param plugin The plugin name.
+     * @return The names; empty when the plugin registered none.
+     */
+    public static List<String> toolNames(String plugin) {
+        return List.copyOf(TOOL_NAMES.getOrDefault(plugin, Set.of()));
     }
 }

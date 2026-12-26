@@ -9,7 +9,7 @@ updated: 2026-12-26
 # Project Status
 
 > [!abstract] Snapshot
-> The three modules are implemented and build. `project-version` is `0.8.2`.
+> The three modules are implemented and build. `project-version` is `0.9.0`.
 
 ## Implemented Capabilities
 
@@ -24,6 +24,9 @@ updated: 2026-12-26
 - Version check for every plugin, from its tags: complete, see [[0006-git-provider-and-version-check]]
 - Central server signing, endpoint settings and access rules: complete, see [[module-layout]]
 - Item codec for databases, `StoredItems`, and database addresses, `JdbcUrls`: complete, see [[module-layout]]
+- Settings of every plugin in one database, with encrypted credentials and AI tools: complete, see [[0008-settings-in-the-database]]
+- `ask` and `chat` for the command of any plugin: complete, see [[0009-ask-and-chat-for-every-plugin]]
+- Unique account names and the contract for account inventories: complete, see [[0010-unique-account-names]]
 - Central server client, head textures, messages and text helpers: complete, see [[module-layout]]
 
 ## Build and Test Health
@@ -35,4 +38,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-head-identity|Head Identity]]
+- [[2026-12-26-settings-chat-and-names|Settings, Chat and Names]]

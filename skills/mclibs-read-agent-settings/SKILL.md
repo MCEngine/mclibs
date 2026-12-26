@@ -1,6 +1,6 @@
 ---
 name: mclibs-read-agent-settings
-description: Lets another plugin read its own agents block in config.yml, with a key and a model per kind of AI work, the way MCEngine plugins do. Use it when your plugin lets the administrator choose the AI model or key.
+description: Lets another plugin read its own agents block in the settings, with a key and a model per kind of AI work, the way MCEngine plugins do. Use it when your plugin lets the administrator choose the AI model or key.
 metadata:
   tags: agents/skill plugin/mclibs
   updated: "2026-12-24"
@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.2'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
 }
 ```
 
@@ -80,7 +80,7 @@ public final class Models {
 
 2. Use these rules and signatures:
 
-The block in `config.yml`. A key that is missing means `global`: use what the AI provider is configured with.
+The block in the settings (`settings.yml` in your jar). A key that is missing means `global`: use what the AI provider is configured with.
 
 ```yaml
 agents:
@@ -89,7 +89,7 @@ agents:
 ```
 
 - Model keys: `text`, `image`, `video`, `speech`, `decisions`, `embeddings`, `rerank`, `transcription`, `audio`. They are `Modality.key()`.
-- `AgentsConfig.read(ConfigurationSection root)` returns `AgentsSettings(String token, Map<Modality, String> models)`. Pass the root of `config.yml`.
+- `AgentsConfig.read(ConfigurationSection root)` returns `AgentsSettings(String token, Map<Modality, String> models)`. Pass `getConfig()`.
 - `model(Modality)`, `globalModel(Modality)`, `globalToken()`.
 - `resolveModel(Modality, Optional<AgentService>)` and `resolveToken(Optional<AgentService>)` return the value to use, blank when `global` and there is no provider.
 - Configured model names are lower-cased. `toString()` hides the key. Never log the key.
