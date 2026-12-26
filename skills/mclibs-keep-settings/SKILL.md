@@ -18,7 +18,7 @@ Not for much data that changes all the time, such as the money of players. Use a
 
 ## Prerequisites
 
-- Java 25. MCLibs 0.9.0 or newer is a server plugin that must be installed beside yours.
+- Java 25. MCLibs 0.10.0 or newer is a server plugin that must be installed beside yours.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.10.0'
 }
 ```
 
