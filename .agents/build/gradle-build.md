@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 | Path | Role |
 |------|------|
-| `build.gradle` | Applies `io.github.mcengine.build-logic` 0.5.0 from the Gradle Plugin Portal and names the plugin, which turns on its conventions: Java 25, repositories, module dependencies, JUnit, `plugin.yml` expansion, publishing and the server jar. It sets `bukkitApi` to the Folia API. |
+| `build.gradle` | Applies `io.github.mcengine.build-logic` 0.6.0 from the Gradle Plugin Portal and names the plugin, which turns on its conventions: Java 25, repositories, module dependencies, JUnit, `plugin.yml` expansion, publishing and the server jar. It sets `bukkitApi` to the Folia API. |
 | `settings.gradle` | Includes the three modules and the foojay toolchain resolver. |
 | `common/build.gradle` | Gson and BouncyCastle, both `compileOnly`; tests see them too. |
 | `bukkit/build.gradle` | Mockito for tests, and `compileSpigot`, which compiles all but `FoliaPlatformScheduler` against the Spigot API. |
