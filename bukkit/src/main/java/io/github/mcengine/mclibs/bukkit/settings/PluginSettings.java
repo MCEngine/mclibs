@@ -96,8 +96,13 @@ public final class PluginSettings {
         return this.defaults;
     }
 
-    /** {@return the settings as the next start will read them} */
-    FileConfiguration saved() {
+    /**
+     * Reads the settings from the database again, so also what another server that shares it changed. The settings in
+     * use stay as they are. It blocks, so call it off the game threads.
+     *
+     * @return The settings as the next start will read them.
+     */
+    public FileConfiguration saved() {
         YamlConfiguration view = new YamlConfiguration();
         fill(view);
         return view;
