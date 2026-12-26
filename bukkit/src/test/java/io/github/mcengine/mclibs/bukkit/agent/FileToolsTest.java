@@ -45,13 +45,24 @@ class FileToolsTest {
 
     @Test
     void neverReachesKeysDatabasesAndPrograms() {
-        for (String path : List.of("settings.key", "data.db", "tools/run.sh", "tools/run.py", "evil.jar", "run.bat", "run")) {
+        for (String path : List.of("settings.key", "data.db", "tools/run.sh", "tools/run.py", "evil.jar", "run.bat", ".env")) {
             this.folder.write(path, "hidden");
             assertTrue(run(this.change, Map.of("path", path, "text", "x")).startsWith("Error"), path);
             assertFalse(run(this.read, Map.of("path", path)).contains("hidden"), path);
             assertEquals(Optional.of("hidden"), this.folder.read(path));
         }
         assertFalse(run(this.read, Map.of()).contains("settings.key"));
+    }
+
+    @Test
+    void writesMarkdownWhenNoKindIsNamed() {
+        assertEquals("'installed/MCEconomy.md' was written.",
+                run(this.change, Map.of("path", "installed/MCEconomy", "text", "3.6.0")));
+        assertEquals("3.6.0", run(this.read, Map.of("path", "installed/MCEconomy")));
+        assertTrue(run(this.read, Map.of("path", "installed")).contains("installed/MCEconomy.md"));
+        assertEquals("'installed/MCEconomy.md' was deleted.", run(this.change, Map.of("path", "installed/MCEconomy")));
+        assertTrue(run(this.change, Map.of("path", "", "text", "x")).startsWith("Error"));
+        assertTrue(run(this.change, Map.of("path", "notes/", "text", "x")).startsWith("Error"));
     }
 
     @Test

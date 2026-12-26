@@ -21,7 +21,9 @@ import java.util.concurrent.CompletableFuture;
 final class FileTools {
 
     private static final Set<String> TEXT = Set.of("txt", "md", "json", "yml", "yaml", "csv");
+    private static final String DEFAULT_KIND = ".md";
     private static final int MAX_CHARACTERS = 20_000;
+    private static final String NOTHING = "There are no text files here.";
     private static final String PATH = "\"path\":{\"type\":\"string\",\"description\":\"%s\"}";
 
     private final DiskFolder folder;
@@ -50,7 +52,8 @@ final class FileTools {
                         (arguments, caller) -> CompletableFuture.supplyAsync(() -> tools.read(ToolArguments.text(arguments, "path")))),
                 new FunctionTool(prefix + "_change_file",
                         "Writes a text file (" + kinds + ") in the folder of " + plugin + " in place of the old one, or deletes it."
-                                + " Read the file first. Settings are not in files.",
+                                + " Read the file first. Settings are not in files. A path without an ending gets " + DEFAULT_KIND + "."
+                                + " Keep one subject in each file, such as one plugin or one player, and name the file after it.",
                         "{\"type\":\"object\",\"properties\":{" + PATH.formatted("The file, such as notes/rules.txt.")
                                 + ",\"text\":{\"type\":\"string\",\"description\":\"The whole new text. Leave it out to delete the file.\"}},\"required\":[\"path\"]}",
                         "files", permission, true,
@@ -58,17 +61,19 @@ final class FileTools {
     }
 
     private String read(String path) {
-        if (!path.isEmpty() && isText(path)) {
+        if (hasEnding(path) && isText(path)) {
             return this.folder.read(path).map(FileTools::shortened).orElse("Error: There is no file '" + path + "'.");
         }
         List<String> files = this.folder.list(path).stream().filter(FileTools::isText).toList();
         List<String> folders = this.folder.folders(path);
-        return files.isEmpty() && folders.isEmpty() ? "There are no text files here."
-                : "Folders: " + String.join(", ", folders) + "\nFiles: " + String.join(", ", files);
+        if (files.isEmpty() && folders.isEmpty()) {
+            return path.isEmpty() ? NOTHING : this.folder.read(withEnding(path)).map(FileTools::shortened).orElse(NOTHING);
+        }
+        return "Folders: " + String.join(", ", folders) + "\nFiles: " + String.join(", ", files);
     }
 
     private String change(Map<String, Object> arguments) {
-        String path = ToolArguments.text(arguments, "path");
+        String path = withEnding(ToolArguments.text(arguments, "path"));
         if (!isText(path)) {
             return "Error: Only text files can be changed: " + String.join(", ", TEXT.stream().sorted().toList()) + ".";
         }
@@ -78,6 +83,15 @@ final class FileTools {
         }
         this.folder.delete(path);
         return "'" + path + "' was deleted.";
+    }
+
+    /** {@return the path, as Markdown when it names no kind of file} */
+    private static String withEnding(String path) {
+        return path.isEmpty() || path.endsWith("/") || hasEnding(path) ? path : path + DEFAULT_KIND;
+    }
+
+    private static boolean hasEnding(String path) {
+        return path.indexOf('.', path.lastIndexOf('/') + 1) >= 0;
     }
 
     private static boolean isText(String path) {

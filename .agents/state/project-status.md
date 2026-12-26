@@ -34,9 +34,9 @@ updated: 2026-12-26
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | 175 tests passed on Java 21 with the Folia 1.21.8 API; the full build runs in Publish | 2026-12-26 |
+| Build and tests | `./gradlew build` | 176 tests passed on Java 21 with the Folia 1.21.8 API; the full build runs in Publish | 2026-12-26 |
 | On a server | none | not run | 2026-12-22 |
 
 ## Last Change
 
-- [[2026-12-26-file-tools|File Tools]]
+- [[2026-12-26-file-defaults|File Defaults]]
