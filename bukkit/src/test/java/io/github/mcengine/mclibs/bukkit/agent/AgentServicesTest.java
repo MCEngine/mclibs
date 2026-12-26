@@ -38,6 +38,7 @@ class AgentServicesTest {
 
     @Test
     void withoutAServiceNothingIsRegistered() {
+        when(this.plugin.getName()).thenReturn("Off");
         assertFalse(AgentServices.register(this.plugin, List.of(this.tool)));
     }
 
@@ -45,9 +46,12 @@ class AgentServicesTest {
     void everyToolReachesTheService() {
         AgentService service = mock(AgentService.class);
         when(this.services.load(AgentService.class)).thenReturn(service);
+        when(this.plugin.getName()).thenReturn("Shop");
 
         assertTrue(AgentServices.register(this.plugin, List.of(this.tool)));
         verify(service).registerTool(this.tool);
+        assertEquals(List.of("example"), AgentServices.toolNames("Shop"));
+        assertEquals(List.of(), AgentServices.toolNames("Other"));
     }
 
     @Test

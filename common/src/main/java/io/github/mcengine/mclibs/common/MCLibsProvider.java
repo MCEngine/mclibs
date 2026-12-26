@@ -1,7 +1,12 @@
 package io.github.mcengine.mclibs.common;
 
 import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcengine.mclibs.api.account.AccountInventories;
+import io.github.mcengine.mclibs.api.agent.AgentTool;
+import io.github.mcengine.mclibs.common.account.AccountLookup;
+import io.github.mcengine.mclibs.common.agent.AccountTools;
 import io.github.mcengine.mclibs.common.agent.ToolArguments;
+import io.github.mcengine.mclibs.common.central.CentralAccountNames;
 import io.github.mcengine.mclibs.common.central.CentralHttpClient;
 import io.github.mcengine.mclibs.common.central.auth.CentralCredential;
 import io.github.mcengine.mclibs.common.central.auth.CentralCredentials;
@@ -16,6 +21,7 @@ import io.github.mcengine.mclibs.common.http.JdkHttpTransport;
 import io.github.mcengine.mclibs.common.http.RestClient;
 import io.github.mcengine.mclibs.common.json.Json;
 import io.github.mcengine.mclibs.common.json.JsonNode;
+import io.github.mcengine.mclibs.common.sql.AccountNameTable;
 import io.github.mcengine.mclibs.common.sql.JdbcUrls;
 import io.github.mcengine.mclibs.common.sql.SharedAccounts;
 import io.github.mcengine.mclibs.common.text.ErrorText;
@@ -28,6 +34,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -167,7 +174,7 @@ public final class MCLibsProvider {
      * Picks a setting from the configuration, or from the environment when the configuration is blank.
      * Returns at once; may be called on a game thread.
      *
-     * @param configValue the value in {@code config.yml}, may be {@code null}
+     * @param configValue the value in the settings, may be {@code null}
      * @param envName     the environment variable to read otherwise
      * @param env         reads a variable, such as {@code System::getenv}
      * @return the trimmed value, empty when neither place sets it
@@ -226,6 +233,53 @@ public final class MCLibsProvider {
     public static void bindAccountUuid(SharedAccounts dialect, PreparedStatement statement, int index, Account account)
             throws SQLException {
         dialect.bindUuid(statement, index, account);
+    }
+
+    /**
+     * Gets the shared {@code account_names} table, which finds accounts by their unique name.
+     * Returns at once; the functions of the table block, so never call them on a game thread.
+     *
+     * @param dialect the database of the connections
+     * @return the table
+     */
+    public static AccountNameTable accountNames(SharedAccounts dialect) {
+        return new AccountNameTable(dialect);
+    }
+
+    /**
+     * Gets the unique account names a plugin keeps on the central server.
+     * Returns at once; no function of the result blocks.
+     *
+     * @param client the client of the central server
+     * @param prefix the start of the plugin's routes, such as {@code /api/mcrealm}
+     * @return the names
+     */
+    public static CentralAccountNames centralAccountNames(CentralHttpClient client, String prefix) {
+        return new CentralAccountNames(client, prefix);
+    }
+
+    /**
+     * Gets what turns the names people type into accounts, for commands and AI tools.
+     * Returns at once; no function of the result blocks.
+     *
+     * @param inventories knows the names
+     * @return the lookup
+     */
+    public static AccountLookup accountLookup(AccountInventories inventories) {
+        return new AccountLookup(inventories);
+    }
+
+    /**
+     * Creates the AI tools that find, change and delete accounts with their inventories and ender chests.
+     * Returns at once; may be called on a game thread.
+     *
+     * @param inventories what the tools work on
+     * @param plugin      the start of each tool name, such as {@code mcrealm}
+     * @param permission  the start of each permission node, such as {@code mcrealm.tool}
+     * @return the tools
+     */
+    public static List<AgentTool> accountTools(AccountInventories inventories, String plugin, String permission) {
+        return AccountTools.of(inventories, plugin, permission);
     }
 
     /**

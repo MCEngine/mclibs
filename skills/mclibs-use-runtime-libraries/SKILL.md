@@ -75,7 +75,7 @@ public final class Database {
 
 2. Use these rules:
 
-- `MCLibsProvider.mysqlUrl` and `postgresqlUrl` `(String host, int port, String database, boolean verifyTls)` build the address. The connection is encrypted when the server can, and a dead connection ends after 30 seconds. Pass `true` to refuse a server without a valid certificate. They are in `io.github.mcengine:mclibs-common:0.8.2` from `https://maven.pkg.github.com/MCEngine/mclibs`, which needs a GitHub login.
+- `MCLibsProvider.mysqlUrl` and `postgresqlUrl` `(String host, int port, String database, boolean verifyTls)` build the address. The connection is encrypted when the server can, and a dead connection ends after 30 seconds. Pass `true` to refuse a server without a valid certificate. They are in `io.github.mcengine:mclibs-common:0.9.0` from `https://maven.pkg.github.com/MCEngine/mclibs`, which needs a GitHub login.
 - For MongoDB, call `com.mongodb.client.MongoClients.create(uri)`. No driver class is needed.
 - Never query on a game thread.
 - Spigot and Paper ship their own SQLite and MySQL drivers. Their classes win, so the version can differ from the one you compile against.

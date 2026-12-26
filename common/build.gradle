@@ -4,6 +4,11 @@ dependencies {
     api project(':api')
     compileOnly 'com.google.code.gson:gson:2.15.0'
     compileOnly 'org.bouncycastle:bcprov-jdk18on:1.87'
+    compileOnly 'org.mongodb:mongodb-driver-sync:5.17.0'
 
     testImplementation 'org.xerial:sqlite-jdbc:3.55.0.0'
+    // For the settings test against the databases named in the environment.
+    testRuntimeOnly 'com.mysql:mysql-connector-j:26.10.0'
+    testRuntimeOnly 'org.postgresql:postgresql:42.7.15'
+    testImplementation 'org.mongodb:mongodb-driver-sync:5.17.0'
 }

@@ -11,7 +11,7 @@ updated: 2026-12-24
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`mclibs` builds MCLibs, a server plugin that holds the code MCEngine family plugins share. It runs on SpigotMC, PaperMC and Folia from one jar, and it is published as libraries that other plugins compile against. Its only command is `/mclibs version check`. It has no configuration and no storage of its own.
+`mclibs` builds MCLibs, a server plugin that holds the code MCEngine family plugins share. It runs on SpigotMC, PaperMC and Folia from one jar, and it is published as libraries that other plugins compile against. Its only command is `/mclibs version check`. It keeps the settings of every plugin in one database, and its `config.yml` is the only one of the family.
 
 ## Tech Stack
 
@@ -25,13 +25,14 @@ updated: 2026-12-24
 |------|---------|
 | `api/` | Pure Java contracts: account key, AI provider contract, Git host contract, access rules. Published. |
 | `common/` | `MCLibsProvider`, the API file, `MCLibsGitProvider`, the API file for GitHub, GitLab and version checks, and pure Java helpers: shared `accounts` table, clients for the central server, GitHub, GitLab and Discord, HTTP, JSON, versions, text. Published. |
-| `bukkit/` | Scheduler, server type, version check, AI service lookup, heads, messages, central server settings, `MCLibsPlugin` and `plugin.yml`. Published, and builds the server jar. |
+| `bukkit/` | Scheduler, server type, version check, AI service lookup, heads, messages, central server settings, the settings of every plugin, `ask` and `chat`, `MCLibsPlugin` and `plugin.yml`. Published, and builds the server jar. |
 | `skills/` | Published skills for developers of other plugins: public contract only. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/`, `README.md` | Human documentation and release notes (`wiki/logs/`). |
 
 ## Key Boundaries
 
+- Settings live in the database, credentials encrypted, and an AI never sees one. See [Decision 0008](.agents/decisions/0008-settings-in-the-database.md).
 - Every public type is a contract with many plugins. See [Shared Code Rules](.agents/architecture/shared-code-rules.md).
 - `common/src/main/java/io/github/mcengine/mclibs/common/MCLibsProvider.java` is the API file, with `MCLibsGitProvider.java` beside it: one delegating call per function. See [Module Layout](.agents/architecture/module-layout.md).
 - `api` and `common` never import a server type; Folia types appear only in `FoliaPlatformScheduler`. See [Module Layout](.agents/architecture/module-layout.md).
@@ -65,6 +66,10 @@ For changing this repository:
 
 For developers of other plugins (published, public contract only):
 
+- [Add Ask and Chat to a Command](skills/mclibs-add-ask-and-chat/SKILL.md)
+- [Keep Settings in the Database](skills/mclibs-keep-settings/SKILL.md)
+- [Ask a Person for a Secret](skills/mclibs-ask-for-secret/SKILL.md)
+- [Give an Account an Inventory](skills/mclibs-use-account-inventories/SKILL.md)
 - [Ask the AI Agent Service](skills/mclibs-ask-agent-service/SKILL.md)
 - [Call the MCEngine Central Server](skills/mclibs-call-central-server/SKILL.md)
 - [Call GitHub](skills/mclibs-call-github/SKILL.md)

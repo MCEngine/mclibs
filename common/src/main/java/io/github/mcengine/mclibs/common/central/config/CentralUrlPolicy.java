@@ -22,7 +22,7 @@ public final class CentralUrlPolicy {
      */
     public static Optional<String> problem(String url) {
         if (url == null || url.isBlank()) {
-            return Optional.of(CentralEndpoint.URL_NAME + " is not set in config.yml or the environment.");
+            return Optional.of(CentralEndpoint.URL_NAME + " is not set in the settings or the environment.");
         }
         URI uri;
         try {

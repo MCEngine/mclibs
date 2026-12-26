@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-common:0.8.2'
+    compileOnly 'io.github.mcengine:mclibs-common:0.9.0'
     compileOnly 'com.google.code.gson:gson:2.15.0'
 }
 ```
@@ -101,6 +101,7 @@ public final class ScoreTable {
 - `typeColumn()` and `uuidColumn()` give the column types. `FOREIGN_KEY` expects columns named `account_type` and `account_uuid`.
 - `MCLibsProvider.createAccountsTable(SharedAccounts, Connection)`, `ensureAccount(SharedAccounts, Connection, Account)`, `bindAccountUuid(SharedAccounts, PreparedStatement, int, Account)`. All throw `SQLException`.
 - Never create, alter or drop `accounts` yourself. Call `ensureAccount` before the first row of an account.
+- `MCLibsProvider.accountNames(SharedAccounts)` gives the shared `account_names` table, which finds accounts by a unique name: `create`, `find`, `search`, `name` and `set`.
 - All of it is blocking JDBC. Never call it on a game or region thread.
 - You bring the JDBC driver and the connection. MCLibs opens none.
 

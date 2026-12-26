@@ -3,7 +3,7 @@ name: Decisions Index
 description: Numbered index of the significant technical decisions recorded for this repository, with their status.
 tags:
   - agents/decision
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Decisions Index
@@ -15,3 +15,6 @@ updated: 2026-12-24
 - 0005 accepted: [[0005-runtime-libraries-in-mclibs|Runtime Libraries in MCLibs]]
 - 0006 accepted: [[0006-git-provider-and-version-check|Git Provider and Version Check]]
 - 0007 accepted: [[0007-server-jar-in-bukkit|Server Jar in bukkit]]
+- 0008 accepted: [[0008-settings-in-the-database|Settings in the Database]]
+- 0009 accepted: [[0009-ask-and-chat-for-every-plugin|Ask and Chat for Every Plugin]]
+- 0010 accepted: [[0010-unique-account-names|Unique Account Names]]

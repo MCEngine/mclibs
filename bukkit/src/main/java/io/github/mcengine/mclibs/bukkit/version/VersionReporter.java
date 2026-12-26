@@ -98,7 +98,7 @@ record VersionReporter(Plugin plugin, PlatformScheduler scheduler, Optional<GitA
     static String describe(GitAddress address, VersionCheck check) {
         if (check.latest().isEmpty()) {
             return "Found no version tag at " + address.url() + ". A private repository needs a token: set "
-                    + TOKEN_KEY + " in config.yml or the environment variable " + address.platform().tokenVariable() + ".";
+                    + TOKEN_KEY + " in its settings or the environment variable " + address.platform().tokenVariable() + ".";
         }
         return check.updateAvailable()
                 ? "Version " + check.latest().get() + " is available, " + check.installed() + " is installed: " + address.url()

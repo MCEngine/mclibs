@@ -31,12 +31,14 @@ public enum SharedAccounts {
             + "REFERENCES accounts (account_type, account_uuid)";
 
     private final String createSql;
+    private final String createNamesSql;
     private final String insertSql;
     private final String typeColumn;
     private final String uuidColumn;
 
     SharedAccounts(String dialect, String insertSql, String typeColumn, String uuidColumn) {
         this.createSql = read("/schema/accounts/" + dialect + ".sql");
+        this.createNamesSql = read("/schema/account_names/" + dialect + ".sql");
         this.insertSql = insertSql;
         this.typeColumn = typeColumn;
         this.uuidColumn = uuidColumn;
@@ -50,6 +52,11 @@ public enum SharedAccounts {
     /** {@return the SQL type of an {@code account_uuid} column} */
     public String uuidColumn() {
         return this.uuidColumn;
+    }
+
+    /** {@return the statement that creates the {@code account_names} table} */
+    String createNamesSql() {
+        return this.createNamesSql;
     }
 
     /**

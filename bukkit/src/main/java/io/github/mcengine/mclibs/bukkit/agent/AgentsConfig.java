@@ -10,7 +10,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Reads the {@code agents} block of a plugin's {@code config.yml}.
+ * Reads the {@code agents} block of a plugin's settings.
  */
 public final class AgentsConfig {
 
@@ -20,7 +20,7 @@ public final class AgentsConfig {
     /**
      * Reads the block. A key that is not set is {@value AgentsSettings#GLOBAL}.
      *
-     * @param config The root of {@code config.yml}.
+     * @param config The settings of the plugin.
      * @return The settings.
      */
     public static AgentsSettings read(ConfigurationSection config) {

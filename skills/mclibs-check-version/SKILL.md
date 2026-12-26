@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.2'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
 }
 
 processResources {
@@ -87,7 +87,7 @@ public final class YourPlugin extends JavaPlugin {
 
 This checks once per server start and writes the result to the log. It also answers `/yourplugin version check` and completes it. Every other input still goes to your own executor.
 
-2. For a private repository, let the server owner give a token. Add this to `config.yml`:
+2. For a private repository, let the server owner give a token. Add this to the settings of your plugin:
 
 ```yaml
 version_check:

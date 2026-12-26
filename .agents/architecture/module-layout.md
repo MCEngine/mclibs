@@ -7,7 +7,7 @@ source-paths:
   - api/
   - common/
   - bukkit/
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Module Layout
@@ -17,8 +17,8 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 | Module | Packages | May import |
 |--------|----------|------------|
 | `api` | `api.account`, `api.agent`, `api.access`, `api.git` | The JDK only |
-| `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
-| `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.server`, `bukkit.version`, `bukkit.world` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
+| `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.account`, `common.settings`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
+| `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.settings`, `bukkit.server`, `bukkit.version`, `bukkit.world` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
 
 ## API File
 
@@ -36,6 +36,20 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 ## Version Check
 
 `PluginVersions.enable` in `bukkit.version` is the one call each plugin makes. `VersionCommand` wraps the command's executor and completer and takes only the exact input `version check`. `VersionReporter` reads the version and `website` from `plugin.yml`, runs the check off the game threads and words the result. A system property keeps the check at start to once per JVM.
+
+## Settings
+
+- `PluginSettings` merges, from weak to strong: `settings.yml` in the jar, the shared database of MCLibs, the stored values, `local:` in the `config.yml` of MCLibs. See [[0008-settings-in-the-database]].
+- `SettingsHome` opens the store and the key once, in `SettingsStartup`. `SettingsStore` has three implementations in `common.settings`: SQL, MongoDB and central.
+- `SettingValues.isSecret` decides what a credential is, by name. A new kind of credential name must be added there, or it is stored in plain text and shown to the AI.
+
+## Ask and Chat
+
+`AgentCommands.enable` wraps a command in `AgentCommand`. It must run after the command has its executor and after `PluginVersions.enable`. See [[0009-ask-and-chat-for-every-plugin]].
+
+## Account Names
+
+`AccountNameTable` holds the SQL of the `account_names` table for all three dialects, `CentralAccountNames` the routes of the central server, and `AccountLookup` the messages for people. See [[0010-unique-account-names]].
 
 ## Stored Items
 
