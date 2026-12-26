@@ -90,6 +90,15 @@ class PluginSettingsTest {
     }
 
     @Test
+    void nothingInAnOldFileCounts() {
+        this.config.set("queue.workers", 7);
+        this.config.set("old_key", "x");
+        PluginSettings.load(this.plugin);
+        assertEquals(2, this.config.getInt("queue.workers"));
+        assertFalse(this.config.contains("old_key"));
+    }
+
+    @Test
     void refusesWhatDoesNotFit() {
         PluginSettings settings = PluginSettings.load(this.plugin);
         assertThrows(IllegalArgumentException.class, () -> settings.set("queue.workers", "many"));
