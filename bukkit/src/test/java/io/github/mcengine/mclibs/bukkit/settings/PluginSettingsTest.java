@@ -19,6 +19,8 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.TimeoutException;
 import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -104,20 +106,56 @@ class PluginSettingsTest {
     }
 
     @Test
-    void anOldFileMovesIntoTheDatabase() throws IOException {
-        Path file = this.folder.resolve("config.yml");
-        Files.writeString(file, """
-                database: {type: mysql, mysql: {password: hunter2}}
-                queue: {workers: 2}
-                currencies: {coin: {name: Coin}}
-                """);
+    void aBlockThatWasSavedWholeHasNoOtherEntries() {
+        PluginSettings.load(this.plugin).set("currencies", Map.of("coin", Map.of("name", "Coin")));
         PluginSettings.load(this.plugin);
-        assertFalse(Files.exists(file));
-        assertEquals("mysql", this.config.getString("database.type"));
-        assertEquals("hunter2", this.config.getString("database.mysql.password"));
-        assertEquals("localhost", this.config.getString("database.mysql.host"));
-        assertFalse(this.rows.containsKey("queue.workers"), "a default is not stored");
-        assertFalse(this.config.getConfigurationSection("currencies").getKeys(false).contains("gem"), "a deleted entry stays deleted");
+        assertEquals(Set.of("coin"), currencies());
+    }
+
+    @Test
+    void anEntryCanBeRemovedAndComesBackAfterAReset() {
+        PluginSettings settings = PluginSettings.load(this.plugin);
+        assertThrows(IllegalArgumentException.class, () -> settings.remove("currencies"));
+        settings.remove("currencies.gem");
+        PluginSettings.load(this.plugin);
+        assertEquals(Set.of("coin"), currencies());
+        settings.reset("currencies.gem");
+        PluginSettings.load(this.plugin);
+        assertEquals(Set.of("coin", "gem"), currencies());
+    }
+
+    @Test
+    void aChangeCountsAtOnceAndIsSavedInOrder() throws TimeoutException {
+        PluginSettings settings = PluginSettings.load(this.plugin);
+        settings.change("queue.workers", 3);
+        settings.change("queue.workers", 4);
+        settings.change("currencies.ruby", Map.of("name", "Ruby"));
+        settings.change("currencies.gem", null);
+        assertEquals(4, this.config.getInt("queue.workers"));
+        assertEquals("Ruby", this.config.getString("currencies.ruby.name"));
+        assertEquals(Set.of("coin", "ruby"), currencies());
+        SettingWrites.finish();
+        assertEquals("4", this.rows.get("queue.workers"));
+        PluginSettings.load(this.plugin);
+        assertEquals(Set.of("coin", "ruby"), currencies());
+        assertThrows(IllegalArgumentException.class, () -> settings.change("queue.workers", "many"));
+    }
+
+    @Test
+    void manySettingsAreFolded() {
+        PluginSettings settings = PluginSettings.load(this.plugin);
+        for (int i = 0; i < 60; i++) {
+            settings.set("currencies.c" + i, Map.of("name", "C"));
+        }
+        String all = SettingsView.show(settings, "");
+        assertTrue(all.contains("currencies: 62 entries"), all);
+        assertTrue(all.contains("queue.workers = 2"), all);
+        assertFalse(all.contains("currencies.c1"), all);
+        assertTrue(SettingsView.show(settings, "currencies").contains("currencies.c1.name = \"C\""));
+    }
+
+    private Set<String> currencies() {
+        return this.config.getConfigurationSection("currencies").getKeys(false);
     }
 
     @Test
@@ -159,6 +197,7 @@ class PluginSettingsTest {
         assertTrue(change.execute(Map.of("path", "database.mysql.password", "value", "x"), ToolCaller.SERVER).join().startsWith("Refused"));
         assertTrue(change.execute(Map.of("path", "queue.workers", "value", "7"), ToolCaller.SERVER).join().startsWith("Saved"));
         assertEquals("7", this.rows.get("queue.workers"));
+        assertTrue(change.execute(Map.of("path", "currencies.gem", "value", "null"), ToolCaller.SERVER).join().startsWith("Removed"));
     }
 
     @Test

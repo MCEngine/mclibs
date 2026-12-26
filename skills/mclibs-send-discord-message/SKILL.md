@@ -112,7 +112,7 @@ Rules:
 - A full queue drops the oldest message, which reports `DROPPED`. Rate limits are waited out.
 - `send` after `close` throws `IllegalStateException`.
 - A wrong id or a blank token or content throws `IllegalArgumentException`.
-- Never write the token into code, logs or a public file. Read it from your `config.yml`.
+- Never write the token into code, logs or a public file. Keep it as a setting named `token`, which MCLibs stores encrypted.
 
 ## Verification
 

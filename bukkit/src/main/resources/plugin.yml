@@ -9,10 +9,18 @@ description: The code MCEngine family plugins share. It also keeps their setting
 folia-supported: true
 commands:
   mclibs:
-    description: Check whether a newer version of MCLibs exists.
-    usage: /mclibs version check
-    permission: mcengine.mclibs.command.version
+    description: Read and change the settings of every plugin, and check for a newer version of MCLibs.
+    usage: |
+      /mclibs settings get <plugin> [setting]
+      /mclibs settings set <plugin> <setting> <value>
+      /mclibs settings secret <plugin> <setting>
+      /mclibs settings reset <plugin> <setting>
+      /mclibs settings remove <plugin> <entry>
+      /mclibs version check
 permissions:
+  mcengine.mclibs.command.settings:
+    description: Allows /mclibs settings, which changes the settings of every plugin.
+    default: op
   mcengine.mclibs.command.version:
     description: Allows /mclibs version check.
     default: op

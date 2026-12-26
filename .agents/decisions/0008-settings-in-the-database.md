@@ -8,6 +8,7 @@ status: accepted
 related:
   - "[[0001-shared-code-as-a-server-plugin]]"
   - "[[0004-one-api-file]]"
+  - "[[0011-no-files-in-the-plugins]]"
 ---
 
 # 0008 Settings in the Database
@@ -30,4 +31,4 @@ The owner wants AI agents to change settings for people, every server of a netwo
 
 - MCLibs has configuration and storage now, which the first decisions excluded.
 - Changes count after a restart, or after the `reload` of a plugin that has one.
-- A plugin moves an existing `config.yml` into the database at its next start and renames the file to `config.yml.moved`. Writing a new `config.yml` is also the way to change settings by hand.
+- A person changes settings with an AI or with `/mclibs settings`, see [[0011-no-files-in-the-plugins]].

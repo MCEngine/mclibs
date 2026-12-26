@@ -14,7 +14,7 @@ Replace `config.yml` with settings that all servers of a network share.
 
 - Your plugin has settings, and an administrator or an AI agent must be able to change them.
 
-Not for data that changes while the server runs. Use a table of your own for that.
+Not for much data that changes all the time, such as the money of players. Use a table of your own for that.
 
 ## Prerequisites
 
@@ -83,10 +83,13 @@ public final class YourPlugin extends JavaPlugin {
 - `PluginSettings.load(JavaPlugin)` blocks on the database and fills `getConfig()`. Call it again to reload.
 - It throws when the database cannot be reached. Let it: Bukkit then disables your plugin, which is safer than running on defaults.
 - A setting whose last name is `token`, `password`, `secret`, `key`, `api_key`, `uri`, `connection_string`, `webhook` or `webhook_url` is a credential. It is stored encrypted and the AI never sees it. Name your credentials so.
-- A `config.yml` in the folder of your plugin moves into the database at the next start. That is how an administrator changes settings by hand.
+- An administrator changes settings with `/mclibs settings set YourPlugin <setting> <value>` and types a credential after `/mclibs settings secret YourPlugin <setting>`.
+- When a menu or a command of your plugin changes a setting, use `PluginSettings.of("YourPlugin").orElseThrow().change(path, value)`. `getConfig()` has the new value at once, and the database gets it off the game thread. `null` as the value removes an entry of a block. Call it from one thread only.
+- What belongs to one server and must work while the shared database is away goes into `LocalData.of(plugin)`: `write(key, text)`, `read()` and `delete(key)`. They block, so call them off the game thread.
+- Write no file of your own.
 - With the keys `database.type` and `database.{type}.host`, `port`, `database`, `username`, `password` and `ssl` for `mysql` and `postgresql`, or `uri` for `mongodb`, your plugin follows the shared database of MCLibs until someone sets its type.
 
 ## Verification
 
 1. Start a server. No `config.yml` appears in the folder of your plugin, and the log shows 30.
-2. Write `cooldown_seconds: 5` into `plugins/YourPlugin/config.yml` and restart. The log shows 5, and the file is named `config.yml.moved`.
+2. Run `/mclibs settings set YourPlugin cooldown_seconds 5` in the console and restart. The log shows 5.

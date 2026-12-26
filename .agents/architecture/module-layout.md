@@ -16,7 +16,7 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 
 | Module | Packages | May import |
 |--------|----------|------------|
-| `api` | `api.account`, `api.agent`, `api.access`, `api.git` | The JDK only |
+| `api` | `api.account`, `api.agent`, `api.access`, `api.git`, `api.disk` | The JDK only |
 | `common` | `common` (`MCLibsProvider` and `MCLibsGitProvider` only), `common.sql`, `common.central`, `common.central.auth`, `common.central.config`, `common.http`, `common.json`, `common.version`, `common.git`, `common.git.github`, `common.git.gitlab`, `common.discord`, `common.agent`, `common.account`, `common.settings`, `common.text` | `api`, Gson, BouncyCastle (`common.central.auth` only) |
 | `bukkit` | `bukkit` (`MCLibsPlugin` only), `bukkit.scheduler`, `bukkit.agent`, `bukkit.item`, `bukkit.message`, `bukkit.config`, `bukkit.settings`, `bukkit.server`, `bukkit.version`, `bukkit.world` | `common`, `api`, Spigot API, Folia API (`FoliaPlatformScheduler` only) |
 
@@ -41,7 +41,14 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 
 - `PluginSettings` merges, from weak to strong: `settings.yml` in the jar, the shared database of MCLibs, the stored values, `local:` in the `config.yml` of MCLibs. See [[0008-settings-in-the-database]].
 - `SettingsHome` opens the store and the key once, in `SettingsStartup`. `SettingsStore` has three implementations in `common.settings`: SQL, MongoDB and central.
+- `PluginSettings.set` counts after a restart. `change` also updates `getConfig()` and saves off the game thread through the one queue `SettingWrites`, which MCLibs empties when it stops. `remove` stores JSON `null` over a default.
+- `SettingsCommand` and `SettingsTools` share `SettingsView` (show) and `SettingEdits` (change, ask for a secret).
+- `LocalData` is a second SQLite database, `local.db`, for what belongs to one server. See [[0011-no-files-in-the-plugins]].
 - `SettingValues.isSecret` decides what a credential is, by name. A new kind of credential name must be added there, or it is stored in plain text and shown to the AI.
+
+## Disk Access
+
+`api.disk` is only a contract. MCAgents implements it, decides which plugins may use it, and registers it with the services manager. See [[0011-no-files-in-the-plugins]].
 
 ## Ask and Chat
 

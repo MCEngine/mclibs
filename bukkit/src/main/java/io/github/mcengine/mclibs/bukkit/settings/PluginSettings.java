@@ -2,6 +2,7 @@ package io.github.mcengine.mclibs.bukkit.settings;
 
 import io.github.mcengine.mclibs.common.settings.SettingsCipher;
 import io.github.mcengine.mclibs.common.settings.SettingsStore;
+import io.github.mcengine.mclibs.common.text.ErrorText;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -11,16 +12,13 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.security.GeneralSecurityException;
 import java.util.Comparator;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -35,7 +33,6 @@ public final class PluginSettings {
 
     private static final Map<String, PluginSettings> LOADED = new ConcurrentHashMap<>();
     private static final String DEFAULTS = "settings.yml";
-    private static final String OLD_FILE = "config.yml";
     /** Marks a value that is encrypted. */
     private static final String ENCRYPTED = "$encrypted";
 
@@ -51,8 +48,7 @@ public final class PluginSettings {
 
     /**
      * Reads the settings into {@link JavaPlugin#getConfig()}. Call it first in {@code onEnable}, in
-     * place of {@code saveDefaultConfig}, and again to reload. A {@code config.yml} that is in the
-     * folder of the plugin moves into the database.
+     * place of {@code saveDefaultConfig}, and again to reload.
      *
      * <p>It blocks, and throws when the database cannot be reached: a plugin that ran on defaults
      * could harm the data of a network.</p>
@@ -62,7 +58,6 @@ public final class PluginSettings {
      */
     public static PluginSettings load(JavaPlugin plugin) {
         PluginSettings settings = new PluginSettings(plugin, SettingsHome.current(), readDefaults(plugin));
-        settings.moveOldFile();
         plugin.reloadConfig();
         FileConfiguration config = plugin.getConfig();
         settings.fill(config);
@@ -86,6 +81,16 @@ public final class PluginSettings {
         return Optional.ofNullable(LOADED.get(plugin));
     }
 
+    /** {@return the names of the plugins that loaded settings} */
+    static Set<String> plugins() {
+        return Set.copyOf(LOADED.keySet());
+    }
+
+    /** {@return the paths of the settings that count now} */
+    Set<String> paths() {
+        return this.plugin.getConfig().getKeys(true);
+    }
+
     /** {@return the defaults, with a comment for each setting} */
     FileConfiguration defaults() {
         return this.defaults;
@@ -107,6 +112,50 @@ public final class PluginSettings {
      */
     public void set(String path, Object value) {
         store(path, fit(path, value));
+    }
+
+    /**
+     * Changes a setting at once: {@link JavaPlugin#getConfig()} has it when this returns, and the database a moment
+     * later. For a plugin that changes its own settings, such as a menu. Another server that shares the database
+     * reads it at its next start.
+     *
+     * @param path  Its path.
+     * @param value The value, as for {@link #set}; null to remove it, see {@link #remove}.
+     * @return Completes when it is saved. A failure is logged.
+     * @throws IllegalArgumentException When there is no such setting or the value does not fit.
+     */
+    public CompletableFuture<Void> change(String path, Object value) {
+        if (value == null) {
+            requireKnown(path);
+            this.plugin.getConfig().set(path, null);
+            return save(path, () -> remove(path));
+        }
+        Object fitted = fit(path, value);
+        put(this.plugin.getConfig(), path, fitted);
+        return save(path, () -> store(path, fitted));
+    }
+
+    private CompletableFuture<Void> save(String path, Runnable write) {
+        return SettingWrites.add(write).whenComplete((done, error) -> {
+            if (error != null) {
+                this.plugin.getLogger().severe("The setting '" + path + "' was not saved, so it is lost at the next stop: "
+                        + ErrorText.of(error));
+            }
+        });
+    }
+
+    /**
+     * Removes an entry, such as one currency, also when it is a default. {@link #reset} brings a default back.
+     *
+     * @param path Its path, with at least one dot.
+     * @throws IllegalArgumentException When there is no such setting.
+     */
+    public void remove(String path) {
+        requireKnown(path);
+        if (path.indexOf('.') < 0) {
+            throw new IllegalArgumentException("Only an entry inside a block can be removed.");
+        }
+        this.home.store().write(this.plugin.getName(), path, SettingValues.toJson(null));
     }
 
     /** {@return the value as it would be saved} */
@@ -190,47 +239,6 @@ public final class PluginSettings {
         } else {
             target.set(path, value);
         }
-    }
-
-    /** Saves what differs from the defaults in a {@code config.yml}, and puts the file aside. */
-    private void moveOldFile() {
-        Path file = this.plugin.getDataFolder().toPath().resolve(OLD_FILE);
-        if (!Files.exists(file) || this.defaults.getKeys(false).isEmpty()) {
-            return;
-        }
-        YamlConfiguration old = new YamlConfiguration();
-        try {
-            old.load(file.toFile());
-            for (String top : old.getKeys(false)) {
-                if (this.defaults.isSet(top)) {
-                    move(top, old.get(top));
-                }
-            }
-            Files.move(file, file.resolveSibling(OLD_FILE + ".moved"), StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
-            throw new UncheckedIOException("Could not move " + file + " into the database: " + e.getMessage(), e);
-        } catch (InvalidConfigurationException e) {
-            throw new IllegalStateException(file + " is no valid YAML, so it was not moved into the database: " + e.getMessage(), e);
-        }
-        this.plugin.getLogger().warning("The settings of " + OLD_FILE + " are in the database now. The old file is "
-                + OLD_FILE + ".moved: check your settings, then delete it, because it may hold passwords.");
-    }
-
-    private void move(String path, Object value) {
-        Object standard = this.defaults.get(path);
-        if (value instanceof ConfigurationSection block && standard instanceof ConfigurationSection known
-                && known.getKeys(false).containsAll(block.getKeys(false)) && !isOpen(known)) {
-            block.getKeys(false).forEach(key -> move(path + '.' + key, block.get(key)));
-        } else if (!SettingValues.toJson(value).equals(SettingValues.toJson(standard))) {
-            store(path, SettingValues.plain(value));
-        }
-    }
-
-    /** A block of blocks, such as the currencies, lists things, so one that is not in the file was deleted. */
-    private static boolean isOpen(ConfigurationSection block) {
-        List<String> keys = List.copyOf(block.getKeys(false));
-        return keys.size() > 1 && keys.stream().allMatch(block::isConfigurationSection)
-                && keys.stream().map(key -> block.getConfigurationSection(key).getKeys(false)).distinct().count() == 1;
     }
 
     private static YamlConfiguration readDefaults(JavaPlugin plugin) {
