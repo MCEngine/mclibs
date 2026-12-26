@@ -84,8 +84,8 @@ Then one call in `onEnable`, after the command has its executor, checks once per
 PluginVersions.enable(this, "example", "example.command.version");
 ```
 
-A private repository needs a token in the setting `version_check.token` of your plugin, or in the environment
-variable `GITHUB_TOKEN` or `GITLAB_TOKEN`.
+A private repository needs a token. The server owner sets it once for all plugins with
+`/mclibs token set github <global|owner/repository>`, or in the environment variable `GITHUB_TOKEN` or `GITLAB_TOKEN`.
 
 Keep your settings in the database of MCLibs. Put the defaults with their comments in `settings.yml` in your
 jar, and load them first in `onEnable`. After that `getConfig()` holds them:
@@ -95,7 +95,7 @@ PluginSettings.load(this);
 ```
 
 Let people ask the AI about your plugin. One call after the one for the version check adds `/example ask` and
-`/example chat`, and tools that change your settings and the text files in your folder. `plugin.yml` needs the nodes
+`/example chat`, and tools that change your settings and the text files it keeps for your plugin in the database. `plugin.yml` needs the nodes
 `example.command.ask`, `example.command.chat`, `example.command.settings` and `example.command.files`. A tool is
 sent to the AI only for a player who may use it, so it costs the others no tokens:
 

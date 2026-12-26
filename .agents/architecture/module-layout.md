@@ -44,11 +44,13 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 - `PluginSettings.set` counts after a restart. `change` also updates `getConfig()` and saves off the game thread through the one queue `SettingWrites`, which MCLibs empties when it stops. `remove` stores JSON `null` over a default.
 - `SettingsCommand` and `SettingsTools` share `SettingsView` (show) and `SettingEdits` (change, ask for a secret).
 - `LocalData` is a second SQLite database, `local.db`, for what belongs to one server. See [[0011-no-files-in-the-plugins]].
+- `PlatformTokens` holds the tokens of GitHub, GitLab and other platforms for every plugin, `TokenCommand` sets them. See [[0012-platform-tokens]].
+- `CommandGroup` puts one group of subcommands, such as `files` and `token`, before the rest of `/mclibs`.
 - `SettingValues.isSecret` decides what a credential is, by name. A new kind of credential name must be added there, or it is stored in plain text and shown to the AI.
 
 ## Disk Access
 
-`api.disk` is the contract. `PluginFolder` in `common.disk` is the one place that decides whether a path stays inside a folder, also behind a link. MCAgents finds the plugin that asks, opens its `PluginFolder` and registers this with the services manager. `FileTools` in `bukkit.agent` are the AI tools on top of it. See [[0011-no-files-in-the-plugins]].
+`api.disk` is the contract. `PluginFolder` in `common.disk` is the one place that decides whether a path stays inside a folder, also behind a link. MCAgents finds the plugin that asks, opens its `PluginFolder` and registers this with the services manager. `StoredFolder` in `common.disk` is the same contract over the texts of a `LocalStore`, and `LocalData.files` opens it for a plugin. `FileTools` in `bukkit.agent` are the AI tools on top of that. See [[0011-no-files-in-the-plugins]].
 
 ## Ask and Chat
 

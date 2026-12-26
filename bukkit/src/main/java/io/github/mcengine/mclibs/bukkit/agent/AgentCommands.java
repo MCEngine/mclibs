@@ -1,8 +1,8 @@
 package io.github.mcengine.mclibs.bukkit.agent;
 
+import io.github.mcengine.mclibs.bukkit.settings.LocalData;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
 import io.github.mcengine.mclibs.bukkit.settings.SettingsTools;
-import io.github.mcengine.mclibs.common.disk.PluginFolder;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Gives a plugin {@code /{command} ask <text>} and {@code /{command} chat [text]}, where the AI gets
  * only the tools that plugin registered with {@link AgentServices#register}. The tools for its settings
- * and for the text files in its folder are among them.
+ * and for its text files, which are in the database, are among them.
  */
 public final class AgentCommands {
 
@@ -37,8 +37,7 @@ public final class AgentCommands {
         if (PluginSettings.of(plugin.getName()).isPresent()) {
             AgentServices.register(plugin, SettingsTools.of(plugin.getName(), permission + ".settings"));
         }
-        AgentServices.register(plugin, FileTools.of(plugin.getName(),
-                new PluginFolder(plugin.getDataFolder().toPath()), permission + ".files"));
+        AgentServices.register(plugin, FileTools.of(plugin.getName(), LocalData.files(plugin), permission + ".files"));
         CHAT_PERMISSIONS.put(plugin.getName(), permission + ".chat");
         PluginCommand target = plugin.getCommand(command);
         if (target != null) {

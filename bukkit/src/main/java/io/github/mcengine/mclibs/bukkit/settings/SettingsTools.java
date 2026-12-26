@@ -50,7 +50,7 @@ public final class SettingsTools {
                 new FunctionTool(prefix + "_ask_secret_setting",
                         "Asks the person in the game to type a token, key or password of " + plugin + ", and saves it. You are only"
                                 + " told whether it was saved. Never ask for a credential in any other way.",
-                        schema("\"path\"", PATH.formatted("The path, such as version_check.token.")),
+                        schema("\"path\"", PATH.formatted("The path, such as central_server.token.")),
                         "settings", permission, false,
                         (arguments, caller) -> SettingEdits.ask(plugin, settings, ToolArguments.text(arguments, "path"), caller)));
     }

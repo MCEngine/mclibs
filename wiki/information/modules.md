@@ -82,7 +82,8 @@ downloads for MCLibs.
 | `AgentServices` | Finds the running AI provider and registers a plugin's tools. |
 | `AgentCommands`, `AgentChat` | Adds `ask` and `chat` to the command of a plugin, and the contract of the chat behind them. |
 | `PluginSettings` | Reads and changes the settings of a plugin in the database. |
-| `LocalData` | The database of one server, for what must work while the shared one is away. |
+| `LocalData` | The database of one server, for what must work while the shared one is away, and the text files of a plugin. |
+| `PlatformTokens` | The tokens of GitHub, GitLab, Modrinth and other platforms, once for every plugin. |
 | `SecretQuestion` | Asks a person for a password or key that no AI and no other player sees. |
 | `ItemSlots` | Puts items into an array of slots, such as a stored page. |
 | `AgentsConfig` | Reads the `agents` block of the settings. |

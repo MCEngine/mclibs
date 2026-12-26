@@ -9,17 +9,29 @@ description: The code MCEngine family plugins share. It also keeps their setting
 folia-supported: true
 commands:
   mclibs:
-    description: Read and change the settings of every plugin, and check for a newer version of MCLibs.
+    description: Read and change the settings, tokens and text files of every plugin, and check for a newer version of MCLibs.
     usage: |
       /mclibs settings get <plugin> [setting]
       /mclibs settings set <plugin> <setting> <value>
       /mclibs settings secret <plugin> <setting>
       /mclibs settings reset <plugin> <setting>
       /mclibs settings remove <plugin> <entry>
+      /mclibs files list <plugin>
+      /mclibs files read <plugin> <file>
+      /mclibs files delete <plugin> <file>
+      /mclibs token list
+      /mclibs token set <platform> <global|project>
+      /mclibs token remove <platform> <global|project>
       /mclibs version check
 permissions:
   mcengine.mclibs.command.settings:
     description: Allows /mclibs settings, which changes the settings of every plugin.
+    default: op
+  mcengine.mclibs.command.files:
+    description: Allows /mclibs files, which reads and deletes the text files that plugins and their AI keep in the database.
+    default: op
+  mcengine.mclibs.command.token:
+    description: Allows /mclibs token, which sets the tokens of GitHub, GitLab and other platforms for every plugin.
     default: op
   mcengine.mclibs.command.version:
     description: Allows /mclibs version check.

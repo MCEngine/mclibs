@@ -9,6 +9,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -60,6 +61,7 @@ public final class PluginSettings {
         PluginSettings settings = new PluginSettings(plugin, SettingsHome.current(), readDefaults(plugin));
         plugin.reloadConfig();
         FileConfiguration config = plugin.getConfig();
+        ignoreFile(plugin, config);
         settings.fill(config);
         config.setDefaults(settings.defaults);
         LOADED.put(plugin.getName(), settings);
@@ -69,6 +71,15 @@ public final class PluginSettings {
                     + config.getString("database.type") + '.');
         }
         return settings;
+    }
+
+    /** The server reads a {@code config.yml} that an old version left. Nothing in it may count. */
+    private static void ignoreFile(JavaPlugin plugin, FileConfiguration config) {
+        Set.copyOf(config.getKeys(false)).forEach(key -> config.set(key, null));
+        if (new File(plugin.getDataFolder(), "config.yml").isFile()) {
+            plugin.getLogger().warning("The config.yml in the folder of this plugin is of an old version and is not used."
+                    + " Delete it: it may hold a password or a key.");
+        }
     }
 
     /**

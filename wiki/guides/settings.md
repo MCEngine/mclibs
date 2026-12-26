@@ -40,10 +40,34 @@ writes commands into its log.
 
 ```
 /mclibs settings set MCRealm worlds.unload_after_minutes 10
-/mclibs settings secret MCPackage version_check.token
+/mclibs settings secret MCRealm central_server.token
 ```
 
-No plugin reads a `config.yml` of its own.
+No plugin reads a `config.yml` of its own. When MCLibs finds an old one, it ignores it and says in the log that you can
+delete it.
+
+## Tokens of GitHub, GitLab and other platforms
+
+One table holds the tokens for all plugins. MCPackage downloads with them, and the version check of every plugin reads
+private repositories with them:
+
+| Platform | Type | Token |
+|---|---|---|
+| `github` | `global` | Counts for every project on GitHub. |
+| `github` | `MCEngine/repoA` | Counts for this repository only. |
+| `modrinth` | the project id | Counts for this project only. |
+
+The token of a project wins over `global`. Upper and lower case make no difference.
+
+| Command | What it does |
+|---|---|
+| `/mclibs token list` | Shows what there are tokens for, never the tokens. |
+| `/mclibs token set <platform> <global\|project>` | Asks for the token. Type it as your next message, not in the command. |
+| `/mclibs token remove <platform> <global\|project>` | Removes it. |
+
+They need the node `mcengine.mclibs.command.token` (operators). The tokens are encrypted, and all servers that share the
+database use them. Without one, the version check still reads the environment variables `GITHUB_TOKEN` and
+`GITLAB_TOKEN`.
 
 ## Share settings between servers
 
@@ -106,6 +130,21 @@ local:
 `plugins/MCLibs/local.db` holds what belongs to one server: items that wait until the shared database is back, the name
 of the server in the network, or which plugins MCPackage installed. Do not copy it to another server, and do not delete it
 while the shared database is away.
+
+It also holds the text files that the AI writes for a plugin, such as notes and reports. Nothing appears in the folder
+of that plugin. Read them with these commands, which need the node `mcengine.mclibs.command.files` (operators):
+
+| Command | What it does |
+|---|---|
+| `/mclibs files list <plugin>` | Shows the names of the files. |
+| `/mclibs files read <plugin> <file>` | Shows a file. |
+| `/mclibs files delete <plugin> <file>` | Deletes a file. |
+
+## Which files there are on the disk
+
+Only `plugins/MCLibs/` holds files: `config.yml`, `settings.key` and the databases of MCLibs. Another plugin has a folder
+only when it keeps its data in a SQLite database of its own, which is then the one `.db` file in it. A plugin that has to
+hand real files to the server, such as MCPackage with its jars, keeps them in a folder below `plugins/MCLibs/`.
 
 ## Problems
 

@@ -1,13 +1,11 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
-import io.github.mcengine.mclibs.api.agent.ToolCaller;
 import io.github.mcengine.mclibs.common.text.ErrorText;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
-import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -92,8 +90,7 @@ public final class SettingsCommand implements TabExecutor {
         return switch (action) {
             case RESET -> CompletableFuture.supplyAsync(() -> SettingEdits.change(settings, args[3], null));
             case REMOVE -> CompletableFuture.supplyAsync(() -> SettingEdits.remove(settings, args[3]));
-            case SECRET -> SettingEdits.ask(plugin, settings, args[3],
-                    sender instanceof Player player ? ToolCaller.player(player.getUniqueId()) : ToolCaller.SERVER);
+            case SECRET -> SettingEdits.ask(plugin, settings, args[3], CommandGroup.caller(sender));
             default -> null;
         };
     }

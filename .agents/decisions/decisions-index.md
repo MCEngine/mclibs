@@ -19,3 +19,4 @@ updated: 2026-12-26
 - 0009 accepted: [[0009-ask-and-chat-for-every-plugin|Ask and Chat for Every Plugin]]
 - 0010 accepted: [[0010-unique-account-names|Unique Account Names]]
 - 0011 accepted: [[0011-no-files-in-the-plugins|No Files in the Plugins]]
+- 0012 accepted: [[0012-platform-tokens|Platform Tokens]]

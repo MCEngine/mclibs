@@ -39,7 +39,3 @@ central_server:
 #     instance:
 #       public_host: play.example.com
 local: {}
-
-version_check:
-  # A token for a private repository. Empty for a public one.
-  token: ""

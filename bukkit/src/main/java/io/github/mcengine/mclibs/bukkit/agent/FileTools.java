@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * The AI tools for the text files in the folder of one plugin. A caller without the node is never
+ * The AI tools for the text files of one plugin, which are in the local database and not on the disk. A caller without the node is never
  * offered them, so they cost that caller no tokens.
  *
  * <p>Only plain text is reached. A database, a key and anything a server can run stay out of the
@@ -36,7 +36,7 @@ final class FileTools {
      * Creates the tools.
      *
      * @param plugin     The plugin name.
-     * @param folder     Its folder.
+     * @param folder     Its text files.
      * @param permission The node both of them need.
      * @return The tools that read and change files.
      */
@@ -46,13 +46,13 @@ final class FileTools {
         String kinds = String.join(", ", TEXT.stream().sorted().toList());
         return List.of(
                 new FunctionTool(prefix + "_read_file",
-                        "Reads a text file (" + kinds + ") in the folder of " + plugin + ", or lists a folder in it.",
-                        "{\"type\":\"object\",\"properties\":{" + PATH.formatted("The file or folder. Leave it out for the whole folder of the plugin.") + "}}",
+                        "Reads a text file (" + kinds + ") of " + plugin + ", or lists them. They are in the database, not on the disk.",
+                        "{\"type\":\"object\",\"properties\":{" + PATH.formatted("The file or folder. Leave it out for everything.") + "}}",
                         "files", permission, false,
                         (arguments, caller) -> CompletableFuture.supplyAsync(() -> tools.read(ToolArguments.text(arguments, "path")))),
                 new FunctionTool(prefix + "_change_file",
-                        "Writes a text file (" + kinds + ") in the folder of " + plugin + " in place of the old one, or deletes it."
-                                + " Read the file first. Settings are not in files. A path without an ending gets " + DEFAULT_KIND + "."
+                        "Writes a text file (" + kinds + ") of " + plugin + " in place of the old one, or deletes it."
+                                + " Read the file first. It is saved in the database, not on the disk. Settings are not in files. A path without an ending gets " + DEFAULT_KIND + "."
                                 + " Keep one subject in each file, such as one plugin or one player, and name the file after it.",
                         "{\"type\":\"object\",\"properties\":{" + PATH.formatted("The file, such as notes/rules.txt.")
                                 + ",\"text\":{\"type\":\"string\",\"description\":\"The whole new text. Leave it out to delete the file.\"}},\"required\":[\"path\"]}",
