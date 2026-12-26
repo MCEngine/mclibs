@@ -2,7 +2,8 @@ package io.github.mcengine.mclibs.api.disk;
 
 /**
  * The only way to files on the disk. MCAgents implements it and registers it with the services manager of
- * the server. It decides which plugins may use it; every other plugin keeps its data in a database.
+ * the server. Every plugin may use it, and each one reaches only its own folder, {@code plugins/{name}/}.
+ * Data belongs in a database: this is for files that a person edits.
  */
 public interface DiskAccess {
 
@@ -10,7 +11,7 @@ public interface DiskAccess {
      * Opens the folder of the plugin whose class calls this function.
      *
      * @return Its folder.
-     * @throws SecurityException When MCAgents does not let that plugin use the disk.
+     * @throws IllegalStateException When no plugin calls it.
      */
     DiskFolder open();
 }

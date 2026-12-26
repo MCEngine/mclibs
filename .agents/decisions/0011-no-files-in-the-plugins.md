@@ -20,7 +20,7 @@ The owner wants no plugin to read or write a file on the disk: only its memory a
 - What a server owner writes, such as professions, mob rewards or prompts, is a setting of its plugin. No new table is needed, and every server of a network has the same.
 - `PluginSettings.change` lets menus and commands change settings at once. `/mclibs settings` changes them by hand, in place of a `config.yml` that a plugin moved into the database.
 - `LocalData` holds what must work while the shared database is away, such as items that are not saved yet, or what belongs to one server, such as its name. It is always SQLite.
-- `DiskAccess` is the contract for the plugins that may use files. MCAgents implements it and names those plugins, today only MCAgentsChat.
+- `DiskAccess` is the contract for files. MCAgents implements it. Any plugin may use it, also of other developers, but each reaches only its own folder. Of our plugins only MCAgentsChat uses it.
 - Files that stay are those that are the feature or cannot be elsewhere: SQLite databases, the `config.yml` of MCLibs (it says where the database is), `settings.key` (it must not be beside what it protects), and jars and world folders that the server itself reads.
 
 ## Consequences

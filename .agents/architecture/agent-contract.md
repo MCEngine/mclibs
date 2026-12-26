@@ -23,6 +23,7 @@ updated: 2026-12-22
 
 - `AgentService.send(AgentRequest)` is the only way to prompt. `tools == null` lets the provider choose the tools; a list restricts the agent to exactly those tools.
 - A blank `AgentRequest.token` spends the caller's own key. `ToolCaller.SERVER` is the server.
+- `AgentRequest.followUps` carries messages that a person adds while the AI works. The sender calls `offer`; the provider calls `open`, `take`, `closeIfEmpty` and `close`.
 - `AgentCredential` reports only whether a key exists. No method hands out a player's key.
 - `AgentTool.getPermission()` is abstract on purpose: each plugin names its own node.
 - `AgentTool.needsConfirmation()` is `false` by default. The provider runs a tool that answers `true` only after the caller confirmed the call, because the AI reads text that players wrote.
