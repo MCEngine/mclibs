@@ -43,7 +43,7 @@ class LocalDataTest {
         assertEquals(Map.of(), of("Shop").read());
         assertEquals("notes/rules.md", FilesCommand.listed(LocalData.files(shop)));
         assertEquals("Be kind", FilesCommand.read(LocalData.files(shop), "notes/rules.md"));
-        FilesCommand.delete(LocalData.files(shop), "notes/rules.md");
+        FilesCommand.delete(shop, "notes/rules.md");
         LocalData.open(this.folder);
         assertEquals("There are no text files.", FilesCommand.listed(LocalData.files(shop)));
     }

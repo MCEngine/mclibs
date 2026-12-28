@@ -1,6 +1,10 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
+import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
+import io.github.mcengine.mclibs.common.log.LogContext;
+import io.github.mcengine.mclibs.common.log.LogDraft;
 import org.bukkit.command.CommandSender;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collection;
@@ -38,14 +42,14 @@ public final class TokenCommand {
     static CompletableFuture<String> run(CommandSender sender, String[] args) {
         String action = args.length < 2 ? "" : args[1].toLowerCase(Locale.ROOT);
         if (action.equals(LIST) && args.length == 2) {
-            return CompletableFuture.supplyAsync(TokenCommand::listed);
+            return LogContext.async(TokenCommand::listed);
         }
         if (args.length != 4) {
             return null;
         }
         return switch (action) {
             case SET -> set(sender, args[2], args[3]);
-            case REMOVE -> CompletableFuture.supplyAsync(() -> remove(args[2], args[3]));
+            case REMOVE -> LogContext.async(() -> remove(args[2], args[3]));
             default -> null;
         };
     }
@@ -66,13 +70,20 @@ public final class TokenCommand {
         return SecretQuestion.INSTANCE.ask(CommandGroup.caller(sender), "the " + platform + " token for " + type)
                 .thenApply(answer -> answer.map(token -> {
                     PlatformTokens.save(platform, type, token);
+                    record("token.saved", platform, type);
                     return "Saved. Every plugin uses it now, on other servers with the same database within a minute.";
                 }).orElse("Nothing changed: no token was typed."));
     }
 
     private static String remove(String platform, String type) {
         PlatformTokens.remove(platform, type);
+        record("token.removed", platform, type);
         return "There is no " + platform + " token for " + type + " any more.";
+    }
+
+    private static void record(String change, String platform, String type) {
+        Plugin mclibs = JavaPlugin.getProvidingPlugin(TokenCommand.class);
+        PluginLogs.of(mclibs).record(LogDraft.audit(change).source("settings").with("platform", platform).with("for", type));
     }
 
     private static Collection<String> words(String[] args) {

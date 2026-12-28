@@ -1,5 +1,6 @@
 package io.github.mcengine.mclibs.bukkit.agent;
 
+import io.github.mcengine.mclibs.bukkit.log.LogTools;
 import io.github.mcengine.mclibs.bukkit.settings.LocalData;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
 import io.github.mcengine.mclibs.bukkit.settings.SettingsTools;
@@ -38,6 +39,7 @@ public final class AgentCommands {
             AgentServices.register(plugin, SettingsTools.of(plugin.getName(), permission + ".settings"));
         }
         AgentServices.register(plugin, FileTools.of(plugin.getName(), LocalData.files(plugin), permission + ".files"));
+        AgentServices.register(plugin, LogTools.of(plugin, permission + ".log"));
         CHAT_PERMISSIONS.put(plugin.getName(), permission + ".chat");
         PluginCommand target = plugin.getCommand(command);
         if (target != null) {

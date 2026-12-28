@@ -34,6 +34,20 @@ central_server:
   token: ""
   timeout_seconds: 30
 
+# What every plugin records: what players do with it, how it works, and who changed what. The entries are in the database
+# above; with sqlite they are in log.db in this folder. Read them with /{command} log, or all of them with /mclibs log.
+log:
+  enabled: true
+  # How many seconds entries wait in memory, to be stored together.
+  flush_seconds: 5
+  # The most entries in memory, and on the disk of this server while the database is away.
+  memory_entries: 10000
+  disk_entries: 100000
+  # After how many days entries are deleted. 0 keeps them for ever.
+  keep_days:
+    events: 90
+    audit: 365
+
 # Settings that count on this server only and win over the database, by plugin name, as in
 #   MCRealm:
 #     instance:

@@ -1,5 +1,6 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
+import io.github.mcengine.mclibs.common.log.LogContext;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -17,7 +18,7 @@ final class SettingWrites {
     }
 
     static synchronized CompletableFuture<Void> add(Runnable write) {
-        CompletableFuture<Void> done = last.thenRunAsync(write);
+        CompletableFuture<Void> done = last.thenRunAsync(LogContext.keep(write));
         last = done.exceptionally(error -> null);
         return done;
     }

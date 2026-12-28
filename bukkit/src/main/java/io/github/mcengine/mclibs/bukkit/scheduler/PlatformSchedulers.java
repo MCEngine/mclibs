@@ -25,7 +25,7 @@ public final class PlatformSchedulers {
      * @return The scheduler.
      */
     public static PlatformScheduler create(Plugin plugin) {
-        return factory.apply(plugin);
+        return new ContextScheduler(factory.apply(plugin));
     }
 
     /**

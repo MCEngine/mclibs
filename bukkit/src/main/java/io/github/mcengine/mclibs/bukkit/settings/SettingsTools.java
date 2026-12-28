@@ -4,9 +4,9 @@ import io.github.mcengine.mclibs.api.agent.AgentTool;
 import io.github.mcengine.mclibs.common.agent.FunctionTool;
 import io.github.mcengine.mclibs.common.agent.ToolArguments;
 
+import io.github.mcengine.mclibs.common.log.LogContext;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * The AI tools for the settings of one plugin. The AI never sees a credential: it reads only whether
@@ -38,7 +38,7 @@ public final class SettingsTools {
                         "Shows the settings of " + plugin + " with what each one does. Credentials show only whether they are set.",
                         schema("", PATH.formatted("Only this setting or block, in full. Leave it out for all.")),
                         "settings", permission, false,
-                        (arguments, caller) -> CompletableFuture.supplyAsync(() -> SettingsView.show(settings, ToolArguments.text(arguments, "path")))),
+                        (arguments, caller) -> LogContext.async(() -> SettingsView.show(settings, ToolArguments.text(arguments, "path")))),
                 new FunctionTool(prefix + "_change_setting",
                         "Changes one setting of " + plugin + ". Read the settings first for its path. Not for a token, key or"
                                 + " password: use " + prefix + "_ask_secret_setting.",
@@ -46,7 +46,7 @@ public final class SettingsTools {
                                 "\"value\":{\"type\":\"string\",\"description\":\"The new value. A list or a block is JSON."
                                         + " Write null to remove an entry from a block. Leave it out to go back to the default.\"}"),
                         "settings", permission, true,
-                        (arguments, caller) -> CompletableFuture.supplyAsync(() -> SettingEdits.change(settings, ToolArguments.text(arguments, "path"), arguments.get("value")))),
+                        (arguments, caller) -> LogContext.async(() -> SettingEdits.change(settings, ToolArguments.text(arguments, "path"), arguments.get("value")))),
                 new FunctionTool(prefix + "_ask_secret_setting",
                         "Asks the person in the game to type a token, key or password of " + plugin + ", and saves it. You are only"
                                 + " told whether it was saved. Never ask for a credential in any other way.",
