@@ -34,7 +34,8 @@ belong to one action, such as a command and the purchase it made, share an id.
 
 Every plugin records, besides its own events:
 
-- every use of its command, with its result and duration
+- every use of its commands, with its result and duration
+- every menu of it that a player opens
 - every use of an AI tool, with its result and duration
 - each changed setting with the old and the new value
 - failed and slow database calls, and an hourly count of all calls

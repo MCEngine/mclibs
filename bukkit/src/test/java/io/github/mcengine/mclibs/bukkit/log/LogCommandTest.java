@@ -89,6 +89,14 @@ class LogCommandTest {
     }
 
     @Test
+    void aSecondCommandIsOnlyRecorded() {
+        LogCommand second = new LogCommand(this.executor, null, this.log, null);
+        assertFalse(second.onCommand(this.player, this.command, "pay", new String[] {"log"}));
+        assertEquals(null, second.onTabComplete(this.player, this.command, "pay", new String[] {"log", ""}));
+        assertEquals("shop ?", this.entries.getFirst().attributes().get("command"));
+    }
+
+    @Test
     void anotherWordAfterLogBelongsToThePlugin() {
         assertFalse(run("log", "oak"));
         verify(this.player, never()).sendMessage(anyString());

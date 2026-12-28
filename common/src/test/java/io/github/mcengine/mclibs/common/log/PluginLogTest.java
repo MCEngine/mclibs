@@ -96,6 +96,16 @@ class PluginLogTest {
     }
 
     @Test
+    void onePaymentIsOneEntryForEachPlayer() {
+        UUID alex = UUID.randomUUID();
+        Shop paid = this.log.observe(Shop.class, this.storage, (method, arguments, answer) ->
+                LogDraft.audit("money.sent").player(STEVE).also(LogDraft.audit("money.received").player(alex)));
+        paid.price("stone").join();
+        assertEquals(List.of(STEVE, alex), this.entries.stream().map(LogEntry::playerId).toList());
+        assertTrue(this.entries.stream().allMatch(entry -> "done".equals(entry.attributes().get("result"))));
+    }
+
+    @Test
     void readingIsOnlyCounted() {
         assertEquals(5, this.shop.price("stone").join());
         this.shop.close();

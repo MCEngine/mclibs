@@ -87,7 +87,8 @@ final class StorageObserver implements InvocationHandler {
         try {
             LogDraft change = this.changes.describe(method, arguments, answer);
             if (change != null) {
-                this.log.record(signed(change.source(SOURCE), error));
+                change.all().forEach(entry -> sign(entry.source(SOURCE), error));
+                this.log.record(change);
             }
             if (error != null && !isRefusal(cause(error))) {
                 this.repeats.pass(method + cause(error).getClass()).ifPresent(times -> this.log.record(LogDraft.integrity("storage.failed")
@@ -104,13 +105,14 @@ final class StorageObserver implements InvocationHandler {
         }
     }
 
-    private static LogDraft signed(LogDraft change, Throwable error) {
+    private static void sign(LogDraft change, Throwable error) {
         if (error == null) {
-            return change.withDefault("result", "done");
+            change.withDefault("result", "done");
+            return;
         }
         Throwable cause = cause(error);
         // Only the text of a refusal is for people. That of a broken database may name its address.
-        return change.severity(LogSeverity.WARNING).with("result", "failed")
+        change.severity(LogSeverity.WARNING).with("result", "failed")
                 .with("reason", isRefusal(cause) ? cause.getMessage() : cause.getClass().getSimpleName());
     }
 

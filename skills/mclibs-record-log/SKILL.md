@@ -65,7 +65,7 @@ PluginLog log = PluginLogs.of(this);
 PluginLogs.enable(this, "shop", "example.shop");
 ```
 
-This also records every use of the command, the warnings of your logger, and the start and stop of the plugin.
+This also records every use of the commands in `plugin.yml`, every menu with an `InventoryHolder` of your plugin, the warnings of your logger, and the start and stop of the plugin.
 
 3. Record what happens. `activity` and `operation` go to the event log, `integrity` is for what went wrong, `audit` is for who changed what:
 

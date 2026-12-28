@@ -42,7 +42,8 @@ public final class PluginLog {
      * @param draft The entry.
      */
     public void record(LogDraft draft) {
-        this.sink.accept(draft.finish(this.origin, this.clock.getAsLong()));
+        long now = this.clock.getAsLong();
+        draft.all().forEach(entry -> this.sink.accept(entry.finish(this.origin, now)));
     }
 
     /**
