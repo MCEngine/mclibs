@@ -9,7 +9,7 @@ updated: 2026-12-28
 # Project Status
 
 > [!abstract] Snapshot
-> The three modules are implemented and build. `project-version` is `0.13.0`.
+> The three modules are implemented and build. `project-version` is `0.13.1`.
 
 ## Implemented Capabilities
 
