@@ -31,7 +31,10 @@ depend: [MCLibs]
 commands:
   yourplugin:
     description: Main command.
-    usage: /yourplugin version check
+    # The server prints this line to everyone, so it names no subcommand. MCLibs answers "help".
+    usage: /yourplugin help
+    # The server hides the command from a player without it. List the node of each subcommand, divided by ";".
+    permission: yourplugin.command.version
 permissions:
   yourplugin.command.version:
     description: Allows /yourplugin version check.

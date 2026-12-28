@@ -29,6 +29,10 @@ public final class SettingsCommand implements TabExecutor {
     private static final String SECRET = "secret";
     private static final List<String> ACTIONS = List.of(GET, SET, SECRET, RESET, REMOVE);
 
+    private static final List<String> USAGE = List.of("settings get <plugin> [setting]",
+            "settings set <plugin> <setting> <value>", "settings secret <plugin> <setting>",
+            "settings reset <plugin> <setting>", "settings remove <plugin> <entry>");
+
     SettingsCommand() {
     }
 
@@ -50,6 +54,9 @@ public final class SettingsCommand implements TabExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0 || !GROUP.equalsIgnoreCase(args[0])) {
+            if (CommandGroup.isHelp(args)) {
+                CommandGroup.showUsage(sender, PERMISSION, label, USAGE);
+            }
             return false;
         }
         if (!sender.hasPermission(PERMISSION)) {
@@ -57,7 +64,8 @@ public final class SettingsCommand implements TabExecutor {
             return true;
         }
         if (args.length < 3) {
-            return false;
+            CommandGroup.showUsage(sender, PERMISSION, label, USAGE);
+            return true;
         }
         Optional<String> plugin = PluginSettings.plugins().stream().filter(args[2]::equalsIgnoreCase).findFirst();
         if (plugin.isEmpty()) {
@@ -66,7 +74,8 @@ public final class SettingsCommand implements TabExecutor {
         }
         CompletableFuture<String> answer = run(sender, plugin.get(), args);
         if (answer == null) {
-            return false;
+            CommandGroup.showUsage(sender, PERMISSION, label, USAGE);
+            return true;
         }
         answer.exceptionally(error -> ChatColor.RED + ErrorText.of(error))
                 .thenAccept(text -> text.lines().forEach(sender::sendMessage));

@@ -24,13 +24,14 @@ import java.util.function.Function;
  *
  * @param group      The first word.
  * @param permission The node all of them need.
+ * @param usage      How each of them is typed, without the command.
  * @param action     Does the work.
  * @param words      What can be typed as the last word.
  * @param executor   The executor of the other words.
  * @param completer  Its tab completer.
  */
-record CommandGroup(String group, String permission, Action action, Function<String[], Collection<String>> words,
-                    CommandExecutor executor, TabCompleter completer) implements TabExecutor {
+record CommandGroup(String group, String permission, List<String> usage, Action action,
+                    Function<String[], Collection<String>> words, CommandExecutor executor, TabCompleter completer) implements TabExecutor {
 
     /** Does the work of a group. */
     @FunctionalInterface
@@ -41,11 +42,12 @@ record CommandGroup(String group, String permission, Action action, Function<Str
     }
 
     /** Puts a group before what the command does now. */
-    static void enable(JavaPlugin mclibs, String command, String group, String permission, Action action,
-                       Function<String[], Collection<String>> words) {
+    static void enable(JavaPlugin mclibs, String command, String group, String permission, List<String> usage,
+                       Action action, Function<String[], Collection<String>> words) {
         PluginCommand target = mclibs.getCommand(command);
         if (target != null) {
-            CommandGroup own = new CommandGroup(group, permission, action, words, target.getExecutor(), target.getTabCompleter());
+            CommandGroup own = new CommandGroup(group, permission, usage, action, words, target.getExecutor(),
+                    target.getTabCompleter());
             target.setExecutor(own);
             target.setTabCompleter(own);
         }
@@ -56,10 +58,26 @@ record CommandGroup(String group, String permission, Action action, Function<Str
         return sender instanceof Player player ? ToolCaller.player(player.getUniqueId()) : ToolCaller.SERVER;
     }
 
+    /** Shows how subcommands are typed, only to whoever may use them. */
+    static void showUsage(CommandSender sender, String permission, String label, List<String> usage) {
+        if (sender.hasPermission(permission)) {
+            usage.forEach(line -> sender.sendMessage(ChatColor.GRAY + "  /" + label + " " + line));
+        }
+    }
+
+    /** {@return whether the input asks for the help of the command} */
+    static boolean isHelp(String[] args) {
+        return args.length == 1 && args[0].equalsIgnoreCase("help");
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0 || !this.group.equalsIgnoreCase(args[0])) {
-            return this.executor.onCommand(sender, command, label, args);
+            boolean known = this.executor.onCommand(sender, command, label, args);
+            if (isHelp(args)) {
+                showUsage(sender, this.permission, label, this.usage);
+            }
+            return known;
         }
         if (!sender.hasPermission(this.permission)) {
             sender.sendMessage(ChatColor.RED + "You need the permission " + this.permission + ".");
@@ -67,7 +85,8 @@ record CommandGroup(String group, String permission, Action action, Function<Str
         }
         CompletableFuture<String> answer = this.action.run(sender, args);
         if (answer == null) {
-            return false;
+            showUsage(sender, this.permission, label, this.usage);
+            return true;
         }
         answer.exceptionally(error -> ChatColor.RED + ErrorText.of(error))
                 .thenAccept(text -> text.lines().forEach(sender::sendMessage));

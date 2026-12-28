@@ -19,6 +19,9 @@ public final class TokenCommand {
     private static final String SET = "set";
     private static final String REMOVE = "remove";
 
+    private static final List<String> USAGE = List.of("token list", "token set <platform> <global|project>",
+            "token remove <platform> <global|project>");
+
     private TokenCommand() {
     }
 
@@ -29,7 +32,7 @@ public final class TokenCommand {
      * @param command The command of {@code plugin.yml}.
      */
     public static void enable(JavaPlugin mclibs, String command) {
-        CommandGroup.enable(mclibs, command, "token", PERMISSION, TokenCommand::run, TokenCommand::words);
+        CommandGroup.enable(mclibs, command, "token", PERMISSION, USAGE, TokenCommand::run, TokenCommand::words);
     }
 
     static CompletableFuture<String> run(CommandSender sender, String[] args) {

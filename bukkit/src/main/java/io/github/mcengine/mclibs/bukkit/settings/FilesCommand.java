@@ -24,6 +24,9 @@ public final class FilesCommand {
     private static final String READ = "read";
     private static final String DELETE = "delete";
 
+    private static final List<String> USAGE = List.of("files list <plugin>", "files read <plugin> <file>",
+            "files delete <plugin> <file>");
+
     private FilesCommand() {
     }
 
@@ -34,7 +37,7 @@ public final class FilesCommand {
      * @param command The command of {@code plugin.yml}.
      */
     public static void enable(JavaPlugin mclibs, String command) {
-        CommandGroup.enable(mclibs, command, "files", PERMISSION, FilesCommand::run, FilesCommand::words);
+        CommandGroup.enable(mclibs, command, "files", PERMISSION, USAGE, FilesCommand::run, FilesCommand::words);
     }
 
     private static CompletableFuture<String> run(CommandSender sender, String[] args) {

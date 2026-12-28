@@ -30,7 +30,8 @@ record VersionCommand(CommandExecutor executor, TabCompleter completer, String p
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         // Only the whole subcommand is taken, so a market or a world may still be named "version".
         if (args.length != 2 || !GROUP.equalsIgnoreCase(args[0]) || !ACTION.equalsIgnoreCase(args[1])) {
-            return this.executor.onCommand(sender, command, label, args);
+            boolean known = this.executor.onCommand(sender, command, label, args);
+            return known || help(sender, label, args);
         }
         if (sender.hasPermission(this.permission)) {
             this.check.accept(sender);
@@ -50,6 +51,21 @@ record VersionCommand(CommandExecutor executor, TabCompleter completer, String p
         List<String> all = new ArrayList<>(own == null ? List.of() : own);
         all.add(offered);
         return all;
+    }
+
+    /**
+     * Answers {@code help} for a plugin without a help of its own, and names the subcommand only to whoever may use it.
+     *
+     * @return Whether the input was {@code help}.
+     */
+    private boolean help(CommandSender sender, String label, String[] args) {
+        if (args.length != 1 || !args[0].equalsIgnoreCase("help")) {
+            return false;
+        }
+        if (sender.hasPermission(this.permission)) {
+            sender.sendMessage(ChatColor.GRAY + "  /" + label + " version check" + ChatColor.DARK_GRAY + " - look for a newer version");
+        }
+        return true;
     }
 
     /** {@return the word of {@code version check} that fits what is typed, null when none does} */
