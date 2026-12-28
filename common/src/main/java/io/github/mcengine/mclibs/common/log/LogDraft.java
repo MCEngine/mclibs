@@ -5,7 +5,9 @@ import io.github.mcengine.mclibs.api.log.LogCategory;
 import io.github.mcengine.mclibs.api.log.LogEntry;
 import io.github.mcengine.mclibs.api.log.LogSeverity;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -21,6 +23,7 @@ public final class LogDraft {
     private String source = "plugin";
     private LogSeverity severity = LogSeverity.INFO;
     private UUID playerId;
+    private final List<LogDraft> others = new ArrayList<>();
 
     private LogDraft(String type, LogCategory category) {
         if (!type.matches("[a-z][a-z0-9_.]{0,63}")) {
@@ -130,6 +133,24 @@ public final class LogDraft {
             this.attributes.put(name, cut(value.toString().replaceAll("\\p{Cntrl}", " ")));
         }
         return this;
+    }
+
+    /**
+     * Adds an entry of its own for something that happened in the same step, such as to a second player.
+     *
+     * @param other The other entry.
+     * @return This draft.
+     */
+    public LogDraft also(LogDraft other) {
+        this.others.add(other);
+        return this;
+    }
+
+    /** {@return this draft and those added to it} */
+    List<LogDraft> all() {
+        List<LogDraft> all = new ArrayList<>(List.of(this));
+        this.others.forEach(other -> all.addAll(other.all()));
+        return all;
     }
 
     private static String cut(String text) {
