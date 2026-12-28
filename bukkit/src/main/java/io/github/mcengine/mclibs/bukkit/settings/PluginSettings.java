@@ -1,5 +1,7 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
+import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
+import io.github.mcengine.mclibs.common.log.LogDraft;
 import io.github.mcengine.mclibs.common.settings.SettingsCipher;
 import io.github.mcengine.mclibs.common.settings.SettingsStore;
 import io.github.mcengine.mclibs.common.text.ErrorText;
@@ -127,7 +129,8 @@ public final class PluginSettings {
      * @throws IllegalArgumentException When there is no such setting or the value does not fit.
      */
     public void set(String path, Object value) {
-        store(path, fit(path, value));
+        Object fitted = fit(path, value);
+        recorded(path, fitted, () -> store(path, fitted));
     }
 
     /**
@@ -148,7 +151,7 @@ public final class PluginSettings {
         }
         Object fitted = fit(path, value);
         put(this.plugin.getConfig(), path, fitted);
-        return save(path, () -> store(path, fitted));
+        return save(path, () -> recorded(path, fitted, () -> store(path, fitted)));
     }
 
     private CompletableFuture<Void> save(String path, Runnable write) {
@@ -171,7 +174,7 @@ public final class PluginSettings {
         if (path.indexOf('.') < 0) {
             throw new IllegalArgumentException("Only an entry inside a block can be removed.");
         }
-        this.home.store().write(this.plugin.getName(), path, SettingValues.toJson(null));
+        recorded(path, null, () -> this.home.store().write(this.plugin.getName(), path, SettingValues.toJson(null)));
     }
 
     /** {@return the value as it would be saved} */
@@ -188,7 +191,20 @@ public final class PluginSettings {
      */
     public void reset(String path) {
         requireKnown(path);
-        this.home.store().delete(this.plugin.getName(), path);
+        recorded(path, this.defaults.get(path), () -> this.home.store().delete(this.plugin.getName(), path));
+    }
+
+    private void recorded(String path, Object after, Runnable write) {
+        String before = shown(path, saved().get(path));
+        write.run();
+        PluginLogs.of(this.plugin).record(LogDraft.audit("setting.changed").source("settings").with("setting", path)
+                .with("before", before).with("after", shown(path, after)));
+    }
+
+    /** {@return a value for the log, which never holds a credential} */
+    private static String shown(String path, Object value) {
+        Object plain = SettingValues.plain(value);
+        return plain == null ? "(none)" : hasSecret(path, plain) ? "(hidden)" : SettingValues.toJson(plain);
     }
 
     private void requireKnown(String path) {

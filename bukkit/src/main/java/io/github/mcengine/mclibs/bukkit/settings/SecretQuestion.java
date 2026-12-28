@@ -1,6 +1,7 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
 import io.github.mcengine.mclibs.api.agent.ToolCaller;
+import io.github.mcengine.mclibs.common.log.LogContext;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -57,8 +58,14 @@ public final class SecretQuestion implements Listener {
         }
         person.sendMessage(ChatColor.YELLOW + "Type " + ChatColor.WHITE + what + ChatColor.YELLOW + ". Your next message"
                 + " is taken as the answer. No other player and no AI sees it. Type 'cancel' to stop.");
-        return answer.completeOnTimeout(Optional.empty(), SECONDS, TimeUnit.SECONDS)
-                .whenComplete((text, error) -> this.waiting.remove(id, answer));
+        // The answer comes on the thread of the chat, and what it changes is still done by whoever was asked.
+        LogContext context = LogContext.current();
+        CompletableFuture<Optional<String>> told = new CompletableFuture<>();
+        answer.completeOnTimeout(Optional.empty(), SECONDS, TimeUnit.SECONDS).thenAccept(text -> {
+            this.waiting.remove(id, answer);
+            context.run(() -> told.complete(text));
+        });
+        return told;
     }
 
     private static CommandSender person(ToolCaller caller) {

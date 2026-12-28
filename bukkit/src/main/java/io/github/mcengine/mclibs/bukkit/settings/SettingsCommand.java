@@ -1,5 +1,6 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
+import io.github.mcengine.mclibs.common.log.LogContext;
 import io.github.mcengine.mclibs.common.text.ErrorText;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -87,18 +88,18 @@ public final class SettingsCommand implements TabExecutor {
         PluginSettings settings = PluginSettings.of(plugin).orElseThrow();
         String action = args[1].toLowerCase(Locale.ROOT);
         if (action.equals(GET) && args.length <= 4) {
-            return CompletableFuture.supplyAsync(() -> SettingsView.show(settings, args.length == 4 ? args[3] : ""));
+            return LogContext.async(() -> SettingsView.show(settings, args.length == 4 ? args[3] : ""));
         }
         if (action.equals(SET) && args.length > 4) {
             String value = String.join(" ", Arrays.copyOfRange(args, 4, args.length));
-            return CompletableFuture.supplyAsync(() -> SettingEdits.change(settings, args[3], value));
+            return LogContext.async(() -> SettingEdits.change(settings, args[3], value));
         }
         if (args.length != 4) {
             return null;
         }
         return switch (action) {
-            case RESET -> CompletableFuture.supplyAsync(() -> SettingEdits.change(settings, args[3], null));
-            case REMOVE -> CompletableFuture.supplyAsync(() -> SettingEdits.remove(settings, args[3]));
+            case RESET -> LogContext.async(() -> SettingEdits.change(settings, args[3], null));
+            case REMOVE -> LogContext.async(() -> SettingEdits.remove(settings, args[3]));
             case SECRET -> SettingEdits.ask(plugin, settings, args[3], CommandGroup.caller(sender));
             default -> null;
         };

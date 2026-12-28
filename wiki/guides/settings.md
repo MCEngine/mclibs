@@ -142,7 +142,7 @@ of that plugin. Read them with these commands, which need the node `mcengine.mcl
 
 ## Which files there are on the disk
 
-Only `plugins/MCLibs/` holds files: `config.yml`, `settings.key` and the databases of MCLibs. Another plugin has a folder
+Only `plugins/MCLibs/` holds files: `config.yml`, `settings.key` and the databases of MCLibs, one of them for [the logs](logs.md). Another plugin has a folder
 only when it keeps its data in a SQLite database of its own, which is then the one `.db` file in it. A plugin that has to
 hand real files to the server, such as MCPackage with its jars, keeps them in a folder below `plugins/MCLibs/`.
 

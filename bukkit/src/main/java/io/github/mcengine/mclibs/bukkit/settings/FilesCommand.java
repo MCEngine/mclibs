@@ -1,6 +1,9 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
 import io.github.mcengine.mclibs.api.disk.DiskFolder;
+import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
+import io.github.mcengine.mclibs.common.log.LogContext;
+import io.github.mcengine.mclibs.common.log.LogDraft;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
@@ -56,9 +59,9 @@ public final class FilesCommand {
             return null;
         }
         return switch (action) {
-            case LIST -> CompletableFuture.supplyAsync(() -> listed(LocalData.files(plugin)));
-            case READ -> CompletableFuture.supplyAsync(() -> read(LocalData.files(plugin), path));
-            case DELETE -> CompletableFuture.supplyAsync(() -> delete(LocalData.files(plugin), path));
+            case LIST -> LogContext.async(() -> listed(LocalData.files(plugin)));
+            case READ -> LogContext.async(() -> read(LocalData.files(plugin), path));
+            case DELETE -> LogContext.async(() -> delete(plugin, path));
             default -> null;
         };
     }
@@ -72,11 +75,13 @@ public final class FilesCommand {
         return files.read(path).orElse("There is no file '" + path + "'.");
     }
 
-    static String delete(DiskFolder files, String path) {
+    static String delete(Plugin plugin, String path) {
+        DiskFolder files = LocalData.files(plugin);
         if (files.read(path).isEmpty()) {
             return "There is no file '" + path + "'.";
         }
         files.delete(path);
+        PluginLogs.of(plugin).record(LogDraft.audit("file.deleted").source("settings").with("file", path));
         return "'" + path + "' was deleted.";
     }
 

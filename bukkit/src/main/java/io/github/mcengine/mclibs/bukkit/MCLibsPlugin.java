@@ -1,5 +1,6 @@
 package io.github.mcengine.mclibs.bukkit;
 
+import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
 import io.github.mcengine.mclibs.bukkit.settings.FilesCommand;
 import io.github.mcengine.mclibs.bukkit.settings.SettingsCommand;
 import io.github.mcengine.mclibs.bukkit.settings.SettingsStartup;
@@ -23,6 +24,7 @@ public final class MCLibsPlugin extends JavaPlugin {
         FilesCommand.enable(this, "mclibs");
         TokenCommand.enable(this, "mclibs");
         PluginVersions.enable(this, "mclibs", "mcengine.mclibs.command.version");
+        PluginLogs.enable(this, "mclibs", "mcengine.mclibs.command");
     }
 
     @Override

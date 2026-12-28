@@ -17,6 +17,7 @@ import java.util.logging.Logger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -49,7 +50,7 @@ class AgentServicesTest {
         when(this.plugin.getName()).thenReturn("Shop");
 
         assertTrue(AgentServices.register(this.plugin, List.of(this.tool)));
-        verify(service).registerTool(this.tool);
+        verify(service).registerTool(argThat(registered -> registered.getName().equals("example")));
         assertEquals(List.of("example"), AgentServices.toolNames("Shop"));
         assertEquals(List.of(), AgentServices.toolNames("Other"));
     }

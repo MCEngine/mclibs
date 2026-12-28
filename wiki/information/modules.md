@@ -39,6 +39,8 @@ downloads for MCLibs.
 | `AccountNameTable`, `CentralAccountNames` | Keeps the unique account names, in SQL or on the central server. |
 | `AccountLookup` | Turns a typed name into an account, with a message when there is none. |
 | `LocalStore` | The texts one plugin keeps on this server. |
+| `PluginLog`, `LogDraft`, `ChangeDescriber` | Records what happens in a plugin, and every change of its storage. |
+| `LogContext` | Remembers who acts, also on another thread. |
 | `SettingsStore`, `SettingsCipher` | Keeps the settings of every plugin, and encrypts the credentials among them. |
 | `JdbcUrls` | Builds the address of a MySQL or PostgreSQL server, encrypted when the server can. |
 | `CentralHttpClient`, `CentralServerException` | Calls the MCEngine central server over HTTPS, and signs each request when the key is an issued one. A refused call fails its future. |
@@ -83,6 +85,7 @@ downloads for MCLibs.
 | `AgentCommands`, `AgentChat` | Adds `ask` and `chat` to the command of a plugin, and the contract of the chat behind them. |
 | `PluginSettings` | Reads and changes the settings of a plugin in the database. |
 | `LocalData` | The database of one server, for what must work while the shared one is away, and the text files of a plugin. |
+| `PluginLogs` | Gives a plugin its event log and audit log, with the `log` command, and reads them. |
 | `PlatformTokens` | The tokens of GitHub, GitLab, Modrinth and other platforms, once for every plugin. |
 | `SecretQuestion` | Asks a person for a password or key that no AI and no other player sees. |
 | `ItemSlots` | Puts items into an array of slots, such as a stored page. |

@@ -2,6 +2,9 @@ package io.github.mcengine.mclibs.bukkit.agent;
 
 import io.github.mcengine.mclibs.api.agent.AgentService;
 import io.github.mcengine.mclibs.api.agent.AgentTool;
+import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
+import io.github.mcengine.mclibs.bukkit.log.RecordedTool;
+import io.github.mcengine.mclibs.common.log.PluginLog;
 import org.bukkit.plugin.Plugin;
 
 import java.util.List;
@@ -47,7 +50,8 @@ public final class AgentServices {
             plugin.getLogger().info("MCAgents is not running; no AI tools were registered.");
             return false;
         }
-        tools.forEach(service.get()::registerTool);
+        PluginLog log = PluginLogs.of(plugin);
+        tools.forEach(tool -> service.get().registerTool(new RecordedTool(tool, log)));
         Set<String> names = TOOL_NAMES.computeIfAbsent(plugin.getName(), name -> ConcurrentHashMap.newKeySet());
         tools.forEach(tool -> names.add(tool.getName()));
         plugin.getLogger().info("Registered " + tools.size() + " AI tools with MCAgents: "

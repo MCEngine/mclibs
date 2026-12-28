@@ -1,6 +1,10 @@
 package io.github.mcengine.mclibs.bukkit.settings;
 
 import io.github.mcengine.mclibs.common.central.CentralHttpClient;
+import io.github.mcengine.mclibs.common.log.CentralLogStore;
+import io.github.mcengine.mclibs.common.log.LogStore;
+import io.github.mcengine.mclibs.common.log.MongoLogStore;
+import io.github.mcengine.mclibs.common.log.SqlLogStore;
 import io.github.mcengine.mclibs.common.settings.CentralSettingsStore;
 import io.github.mcengine.mclibs.common.settings.MongoSettingsStore;
 import io.github.mcengine.mclibs.common.settings.SettingsCipher;
@@ -18,6 +22,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
 /**
  * What the settings of every plugin share.
@@ -86,7 +92,24 @@ record SettingsHome(SettingsStore store, SettingsCipher cipher, ConfigurationSec
         }
     }
 
+    // A lambda for MongoDB, because naming its class alone already loads the driver.
     private static SettingsStore store(ConfigurationSection config, Path folder) {
+        return open(config, folder.resolve(config.getString("database.sqlite.file", "settings.db")), SqlSettingsStore::new,
+                (uri, database) -> new MongoSettingsStore(uri, database), CentralSettingsStore::new);
+    }
+
+    /** The log has a file of its own with SQLite, so writing it never holds up the settings. */
+    static LogStore logStore(ConfigurationSection config, Path folder) {
+        return open(config, folder.resolve("log.db"), SqlLogStore::new, (uri, database) -> new MongoLogStore(uri, database), CentralLogStore::new);
+    }
+
+    @FunctionalInterface
+    private interface SqlStore<T> {
+        T open(String driver, String url, String username, String password);
+    }
+
+    private static <T> T open(ConfigurationSection config, Path file, SqlStore<? extends T> sql,
+                              BiFunction<String, String, ? extends T> mongo, Function<CentralHttpClient, ? extends T> central) {
         String type = type(config);
         String at = "database." + type + '.';
         String host = config.getString(at + "host", "localhost");
@@ -95,14 +118,13 @@ record SettingsHome(SettingsStore store, SettingsCipher cipher, ConfigurationSec
         String password = config.getString(at + "password", "");
         boolean ssl = config.getBoolean(at + "ssl");
         return switch (type) {
-            case SQLITE -> new SqlSettingsStore("org.sqlite.JDBC",
-                    "jdbc:sqlite:" + folder.resolve(config.getString(at + "file", "settings.db")), null, null);
-            case "mysql" -> new SqlSettingsStore("com.mysql.cj.jdbc.Driver",
+            case SQLITE -> sql.open("org.sqlite.JDBC", "jdbc:sqlite:" + file, null, null);
+            case "mysql" -> sql.open("com.mysql.cj.jdbc.Driver",
                     JdbcUrls.mysql(host, config.getInt(at + "port", 3306), database, ssl), username, password);
-            case "postgresql" -> new SqlSettingsStore("org.postgresql.Driver",
+            case "postgresql" -> sql.open("org.postgresql.Driver",
                     JdbcUrls.postgresql(host, config.getInt(at + "port", 5432), database, ssl), username, password);
-            case "mongodb" -> new MongoSettingsStore(config.getString(at + "uri", ""), database);
-            case CENTRAL -> new CentralSettingsStore(new CentralHttpClient(config.getString("central_server.url", ""),
+            case "mongodb" -> mongo.apply(config.getString(at + "uri", ""), database);
+            case CENTRAL -> central.apply(new CentralHttpClient(config.getString("central_server.url", ""),
                     config.getString("central_server.token", ""),
                     Duration.ofSeconds(Math.max(1, config.getInt("central_server.timeout_seconds", 30)))));
             default -> throw new IllegalArgumentException("There is no database.type '" + type
