@@ -7,8 +7,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -41,6 +45,20 @@ class VersionCommandTest {
 
         assertEquals(List.of(), this.ran);
         verify(this.player).sendMessage(contains("x.version"));
+    }
+
+    @Test
+    void theHelpNamesItOnlyToWhoMayUseItAndOnlyWithoutAnOwnHelp() {
+        VersionCommand bare = new VersionCommand((sender, cmd, label, args) -> false, null, "x.version", sender -> { });
+
+        assertTrue(bare.onCommand(this.admin, null, "x", new String[] {"help"}));
+        assertTrue(bare.onCommand(this.player, null, "x", new String[] {"help"}));
+        assertFalse(bare.onCommand(this.player, null, "x", new String[0]));
+        verify(this.admin).sendMessage(contains("/x version check"));
+        verify(this.player, never()).sendMessage(anyString());
+
+        this.command.onCommand(this.admin, null, "x", new String[] {"help"});
+        verify(this.admin).sendMessage(anyString());
     }
 
     @Test

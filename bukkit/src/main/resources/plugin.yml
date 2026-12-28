@@ -10,19 +10,10 @@ folia-supported: true
 commands:
   mclibs:
     description: Read and change the settings, tokens and text files of every plugin, and check for a newer version of MCLibs.
-    usage: |
-      /mclibs settings get <plugin> [setting]
-      /mclibs settings set <plugin> <setting> <value>
-      /mclibs settings secret <plugin> <setting>
-      /mclibs settings reset <plugin> <setting>
-      /mclibs settings remove <plugin> <entry>
-      /mclibs files list <plugin>
-      /mclibs files read <plugin> <file>
-      /mclibs files delete <plugin> <file>
-      /mclibs token list
-      /mclibs token set <platform> <global|project>
-      /mclibs token remove <platform> <global|project>
-      /mclibs version check
+    # The server sends this line to everyone, so it names no subcommand. The help lists what the reader may use.
+    usage: /mclibs help
+    # Any one of them is enough. The server hides the command from a player who has none.
+    permission: mcengine.mclibs.command.settings;mcengine.mclibs.command.files;mcengine.mclibs.command.token;mcengine.mclibs.command.version
 permissions:
   mcengine.mclibs.command.settings:
     description: Allows /mclibs settings, which changes the settings of every plugin.
