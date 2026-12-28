@@ -17,6 +17,7 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -79,26 +80,35 @@ public final class PluginLogs {
 
     /**
      * Gives a command {@code log events} and {@code log audit}, and starts to record on its own: the start and the stop of
-     * the plugin, who uses the command, and the warnings and errors it writes to the console. Call it last, after everything
+     * the plugin, who uses its commands, and the warnings and errors it writes to the console. Call it last, after everything
      * else that adds subcommands.
      *
      * @param plugin     The plugin.
-     * @param command    The command of {@code plugin.yml}.
+     * @param command    The command of {@code plugin.yml} that gets {@code log}.
      * @param permission What the node starts with; the node is this and {@code .log}.
      */
     public static void enable(JavaPlugin plugin, String command, String permission) {
         PluginLog log = of(plugin);
-        PluginCommand target = plugin.getCommand(command);
-        if (target != null) {
-            LogReader reader = new LogReader(plugin, permission + ".log");
-            LogCommand recorded = new LogCommand(target.getExecutor(), target.getTabCompleter(), log, reader);
-            target.setExecutor(recorded);
-            target.setTabCompleter(recorded);
-        }
+        record(plugin.getCommand(command), log, new LogReader(plugin, permission + ".log"));
+        plugin.getDescription().getCommands().keySet().stream().filter(name -> !name.equals(command))
+                .forEach(name -> record(plugin.getCommand(name), log, null));
         Handler handler = new LoggerEntries(log);
         plugin.getLogger().addHandler(handler);
         HANDLERS.put(plugin.getName(), handler);
         log.record(LogDraft.operation("plugin.started").source("server").with("database", plugin.getConfig().getString("database.type")));
+    }
+
+    private static void record(PluginCommand command, PluginLog log, LogReader reader) {
+        if (command != null) {
+            LogCommand recorded = new LogCommand(command.getExecutor(), command.getTabCompleter(), log, reader);
+            command.setExecutor(recorded);
+            command.setTabCompleter(recorded);
+        }
+    }
+
+    /** {@return the log of a plugin that has one already} */
+    static Optional<PluginLog> find(String plugin) {
+        return Optional.ofNullable(LOGS.get(plugin));
     }
 
     /** Ends the log of a plugin that stops. */

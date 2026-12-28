@@ -49,6 +49,9 @@ record LogCommand(CommandExecutor executor, TabCompleter completer, PluginLog lo
 
     private boolean run(CommandSender sender, Command command, String label, String[] args) {
         // Only the whole subcommand is taken, so a market or a world may still be named "log".
+        if (this.reader == null) {
+            return this.executor.onCommand(sender, command, label, args);
+        }
         if (args.length > 1 && GROUP.equalsIgnoreCase(args[0]) && this.reader.reads(args[1])) {
             this.reader.answer(sender, label, args);
             return true;
@@ -85,6 +88,9 @@ record LogCommand(CommandExecutor executor, TabCompleter completer, PluginLog lo
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> own = this.completer == null ? null : this.completer.onTabComplete(sender, command, alias, args);
+        if (this.reader == null) {
+            return own;
+        }
         List<String> ours = args.length == 1 ? List.of(GROUP) : GROUP.equalsIgnoreCase(args[0]) ? this.reader.words(args) : List.of();
         if (ours.isEmpty() || !this.reader.allows(sender)) {
             return own;
