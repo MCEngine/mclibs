@@ -39,7 +39,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-api:0.13.1'
+    compileOnly 'io.github.mcengine:mclibs-api:0.14.0'
 }
 ```
 
