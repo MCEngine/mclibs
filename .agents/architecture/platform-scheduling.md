@@ -5,7 +5,7 @@ tags:
   - agents/domain
 source-paths:
   - bukkit/src/main/java/io/github/mcengine/mclibs/bukkit/scheduler/
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Platform Scheduling
@@ -18,6 +18,8 @@ updated: 2026-12-24
 | `FoliaPlatformScheduler` | `bukkit`, package-private | Folia |
 
 `PlatformSchedulers` chooses the Folia one when `ServerType.current()` in `bukkit.server` is `FOLIA`. `ServerType` is the only place that tells Spigot, Paper and Folia apart, by a class only they have.
+
+`ContextScheduler` wraps the chosen one, so a task belongs to whoever queued it, see [[0013-event-and-audit-log]].
 
 ## Rules
 

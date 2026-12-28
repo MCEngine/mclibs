@@ -3,7 +3,7 @@ name: Decisions Index
 description: Numbered index of the significant technical decisions recorded for this repository, with their status.
 tags:
   - agents/decision
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Decisions Index
@@ -20,3 +20,4 @@ updated: 2026-12-26
 - 0010 accepted: [[0010-unique-account-names|Unique Account Names]]
 - 0011 accepted: [[0011-no-files-in-the-plugins|No Files in the Plugins]]
 - 0012 accepted: [[0012-platform-tokens|Platform Tokens]]
+- 0013 accepted: [[0013-event-and-audit-log|Event and Audit Log]]

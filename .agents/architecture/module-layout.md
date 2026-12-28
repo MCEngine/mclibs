@@ -48,6 +48,10 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 - `CommandGroup` puts one group of subcommands, such as `files` and `token`, before the rest of `/mclibs`.
 - `SettingValues.isSecret` decides what a credential is, by name. A new kind of credential name must be added there, or it is stored in plain text and shown to the AI.
 
+## Event and Audit Log
+
+`api.log` holds the records, `common.log` the engine (`PluginLog`, `StorageObserver`, `LogWriter` and three `LogStore`s), `bukkit.log` what meets the server. `PluginLogs` is the entry point and `LogStartup` opens and closes it. See [[0013-event-and-audit-log]]. The store tests run on another database when `MCLIBS_TEST_POSTGRES`, `_MYSQL`, `_MARIADB`, `_MONGO` or `_CENTRAL` (address, space, key) is set.
+
 ## Disk Access
 
 `api.disk` is the contract. `PluginFolder` in `common.disk` is the one place that decides whether a path stays inside a folder, also behind a link. MCAgents finds the plugin that asks, opens its `PluginFolder` and registers this with the services manager. `StoredFolder` in `common.disk` is the same contract over the texts of a `LocalStore`, and `LocalData.files` opens it for a plugin. `FileTools` in `bukkit.agent` are the AI tools on top of that. See [[0011-no-files-in-the-plugins]].
