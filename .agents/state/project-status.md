@@ -3,13 +3,13 @@ name: Project Status
 description: Current state of the mclibs repository, including capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-28
+updated: 2027-01-01
 ---
 
 # Project Status
 
 > [!abstract] Snapshot
-> The three modules are implemented and build. `project-version` is `0.14.0`.
+> The three modules are implemented and build. `project-version` is `0.15.0`. Plugins declare setting defaults in code and share one AI key and model per modality, see [[0014-defaults-in-code-and-shared-models]].
 
 ## Implemented Capabilities
 

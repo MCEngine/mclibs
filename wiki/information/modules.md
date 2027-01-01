@@ -89,7 +89,7 @@ downloads for MCLibs.
 | `PlatformTokens` | The tokens of GitHub, GitLab, Modrinth and other platforms, once for every plugin. |
 | `SecretQuestion` | Asks a person for a password or key that no AI and no other player sees. |
 | `ItemSlots` | Puts items into an array of slots, such as a stored page. |
-| `AgentsConfig` | Reads the `agents` block of the settings. |
+| `AgentsConfig` | Reads the AI key and models that every plugin shares. |
 | `SkullTextures` | Puts textures on player heads and reads them back. |
 | `StoredItems` | Turns items into compressed text for a database, and reads it back without creating foreign classes. |
 | `IdleWorlds` | Tells a plugin which loaded worlds had no player for a while, so it can unload them. |

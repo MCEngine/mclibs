@@ -3,7 +3,7 @@ name: mclibs-keep-settings
 description: Lets a plugin keep its settings in the database that MCEngine plugins share instead of a config.yml, with encrypted passwords and AI tools to change them. Use it when your plugin has settings, or when all servers of a network must have the same ones.
 metadata:
   tags: agents/skill plugin/mclibs
-  updated: "2026-12-26"
+  updated: "2027-01-01"
 ---
 
 # Keep Settings in the Database
@@ -18,7 +18,7 @@ Not for much data that changes all the time, such as the money of players. Use a
 
 ## Prerequisites
 
-- Java 25. MCLibs 0.10.0 or newer is a server plugin that must be installed beside yours.
+- Java 25. MCLibs 0.15.0 or newer is a server plugin that must be installed beside yours.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.15.0'
 }
 ```
 
@@ -48,15 +48,25 @@ dependencies {
 
 ## Steps
 
-1. Put the defaults in `src/main/resources/settings.yml`, with a comment above each. The AI reads these comments. Do not ship a `config.yml`:
+1. Declare the defaults in your code, as YAML text with a comment above each. The AI reads these comments. Ship no `settings.yml` and no `config.yml`:
 
-```yaml
-# Seconds a player waits between two duels.
-cooldown_seconds: 30
+```java
+package com.example.yourplugin;
 
-# The key of the web shop.
-shop:
-  token: ""
+final class Defaults {
+
+    static final String YAML = """
+        # Seconds a player waits between two duels.
+        cooldown_seconds: 30
+
+        # The key of the web shop.
+        shop:
+          token: ""
+        """;
+
+    private Defaults() {
+    }
+}
 ```
 
 2. Load them first in `onEnable`. Do not call `saveDefaultConfig`, `saveConfig` or `reloadConfig`:
@@ -71,7 +81,7 @@ public final class YourPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        PluginSettings.load(this);
+        PluginSettings.load(this, Defaults.YAML);
         int cooldown = getConfig().getInt("cooldown_seconds");
         getLogger().info("Players wait " + cooldown + " seconds.");
     }
@@ -80,7 +90,7 @@ public final class YourPlugin extends JavaPlugin {
 
 3. Follow these rules:
 
-- `PluginSettings.load(JavaPlugin)` blocks on the database and fills `getConfig()`. Call it again to reload.
+- `PluginSettings.load(JavaPlugin, String)` blocks on the database and fills `getConfig()`. Call it again to reload.
 - It throws when the database cannot be reached. Let it: Bukkit then disables your plugin, which is safer than running on defaults.
 - A setting whose last name is `token`, `password`, `secret`, `key`, `api_key`, `uri`, `connection_string`, `webhook` or `webhook_url` is a credential. It is stored encrypted and the AI never sees it. Name your credentials so.
 - An administrator changes settings with `/mclibs settings set YourPlugin <setting> <value>` and types a credential after `/mclibs settings secret YourPlugin <setting>`.

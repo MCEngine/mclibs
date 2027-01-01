@@ -39,7 +39,8 @@ Three modules under the package root `io.github.mcengine.mclibs`. Dependencies p
 
 ## Settings
 
-- `PluginSettings` merges, from weak to strong: `settings.yml` in the jar, the shared database of MCLibs, the stored values, `local:` in the `config.yml` of MCLibs. See [[0008-settings-in-the-database]].
+- `PluginSettings` merges, from weak to strong: the defaults the plugin declares in code, the shared database of MCLibs, the stored values, `local:` in the `config.yml` of MCLibs. See [[0008-settings-in-the-database]].
+- MCLibs loads its own settings, `SharedAgentDefaults`, without clearing its `config.yml`: the AI key and models of every plugin, read by `AgentsConfig`. See [[0014-defaults-in-code-and-shared-models]].
 - `SettingsHome` opens the store and the key once, in `SettingsStartup`. `SettingsStore` has three implementations in `common.settings`: SQL, MongoDB and central.
 - `PluginSettings.set` counts after a restart. `change` also updates `getConfig()` and saves off the game thread through the one queue `SettingWrites`, which MCLibs empties when it stops. `remove` stores JSON `null` over a default.
 - `SettingsCommand` and `SettingsTools` share `SettingsView` (show) and `SettingEdits` (change, ask for a secret).

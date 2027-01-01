@@ -27,6 +27,7 @@ public final class SettingsStartup {
             Path folder = mclibs.getDataFolder().toPath();
             LocalData.open(folder);
             SettingsHome.use(SettingsHome.open(mclibs.getConfig(), folder));
+            PluginSettings.loadOwn(mclibs, SharedAgentDefaults.YAML);
         } catch (IOException | RuntimeException e) {
             mclibs.getLogger().severe("The settings of the plugins cannot be read, so they will not start. "
                     + "Reason: " + e.getMessage());

@@ -7,7 +7,7 @@ import java.util.function.Supplier;
  * The model and the API key a plugin's agent work runs on. A setting that is
  * {@value AgentsSettings#GLOBAL} is read from the running agent service at every call.
  *
- * @param settings The plugin's own {@code agents} block.
+ * @param settings The shared {@code agents} settings.
  * @param service  Finds the running agent service.
  */
 public record AgentAccess(AgentsSettings settings, Supplier<Optional<AgentService>> service) {
