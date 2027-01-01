@@ -87,12 +87,15 @@ PluginVersions.enable(this, "example", "example.command.version");
 A private repository needs a token. The server owner sets it once for all plugins with
 `/mclibs token set github <global|owner/repository>`, or in the environment variable `GITHUB_TOKEN` or `GITLAB_TOKEN`.
 
-Keep your settings in the database of MCLibs. Put the defaults with their comments in `settings.yml` in your
-jar, and load them first in `onEnable`. After that `getConfig()` holds them:
+Keep your settings in the database of MCLibs. Declare the defaults with their comments in your code, as YAML
+text, and load them first in `onEnable`. After that `getConfig()` holds them:
 
 ```java
-PluginSettings.load(this);
+PluginSettings.load(this, Defaults.YAML);
 ```
+
+The AI key and the model for each kind of AI work are settings of MCLibs, set once for every plugin, such as
+`/mclibs settings set MCLibs agents.text openrouter/free`. Read them with `AgentsConfig`.
 
 Let people ask the AI about your plugin. One call after the one for the version check adds `/example ask` and
 `/example chat`, and tools that change your settings and the text files it keeps for your plugin in the database. `plugin.yml` needs the nodes

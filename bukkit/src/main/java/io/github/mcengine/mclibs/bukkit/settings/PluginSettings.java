@@ -12,10 +12,6 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.util.Comparator;
 import java.util.Map;
@@ -25,7 +21,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The settings of one plugin. The defaults are in {@code settings.yml} inside its jar, with a comment
+ * The settings of one plugin. The plugin declares the defaults in its code, as YAML text with a comment
  * for each, and what differs is in the database of MCLibs, so servers that share it share their
  * settings. A plugin has no {@code config.yml}.
  *
@@ -35,7 +31,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class PluginSettings {
 
     private static final Map<String, PluginSettings> LOADED = new ConcurrentHashMap<>();
-    private static final String DEFAULTS = "settings.yml";
     /** Marks a value that is encrypted. */
     private static final String ENCRYPTED = "$encrypted";
 
@@ -56,11 +51,12 @@ public final class PluginSettings {
      * <p>It blocks, and throws when the database cannot be reached: a plugin that ran on defaults
      * could harm the data of a network.</p>
      *
-     * @param plugin The plugin.
+     * @param plugin   The plugin.
+     * @param defaults Every setting with its default, as YAML with a comment above each. The AI reads the comments.
      * @return Its settings.
      */
-    public static PluginSettings load(JavaPlugin plugin) {
-        PluginSettings settings = new PluginSettings(plugin, SettingsHome.current(), readDefaults(plugin));
+    public static PluginSettings load(JavaPlugin plugin, String defaults) {
+        PluginSettings settings = new PluginSettings(plugin, SettingsHome.current(), parse(plugin, defaults));
         plugin.reloadConfig();
         FileConfiguration config = plugin.getConfig();
         ignoreFile(plugin, config);
@@ -73,6 +69,18 @@ public final class PluginSettings {
                     + config.getString("database.type") + '.');
         }
         return settings;
+    }
+
+    /**
+     * Loads the settings of MCLibs itself. Its {@code config.yml} stays, because it names the database.
+     *
+     * @param mclibs   MCLibs.
+     * @param defaults As for {@link #load}.
+     */
+    static void loadOwn(JavaPlugin mclibs, String defaults) {
+        PluginSettings settings = new PluginSettings(mclibs, SettingsHome.current(), parse(mclibs, defaults));
+        settings.fill(mclibs.getConfig());
+        LOADED.put(mclibs.getName(), settings);
     }
 
     /** The server reads a {@code config.yml} that an old version left. Nothing in it may count. */
@@ -273,14 +281,12 @@ public final class PluginSettings {
         }
     }
 
-    private static YamlConfiguration readDefaults(JavaPlugin plugin) {
+    private static YamlConfiguration parse(JavaPlugin plugin, String text) {
         YamlConfiguration defaults = new YamlConfiguration();
-        try (InputStream resource = plugin.getResource(DEFAULTS)) {
-            if (resource != null) {
-                defaults.load(new InputStreamReader(resource, StandardCharsets.UTF_8));
-            }
-        } catch (IOException | InvalidConfigurationException e) {
-            throw new IllegalStateException("The " + DEFAULTS + " of " + plugin.getName() + " cannot be read.", e);
+        try {
+            defaults.loadFromString(text);
+        } catch (InvalidConfigurationException e) {
+            throw new IllegalStateException("The default settings of " + plugin.getName() + " cannot be read.", e);
         }
         return defaults;
     }
