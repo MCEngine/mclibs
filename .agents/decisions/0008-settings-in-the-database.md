@@ -19,7 +19,7 @@ The owner wants AI agents to change settings for people, every server of a netwo
 
 ## Decision
 
-- `bukkit.settings.PluginSettings.load` replaces `saveDefaultConfig`. The defaults are `settings.yml` in the jar of the plugin, with a comment for each. The database holds only what differs. The result fills `getConfig()`, so a plugin reads its settings as before.
+- `bukkit.settings.PluginSettings.load` replaces `saveDefaultConfig`. The plugin declares the defaults in its code, with a comment for each, see [[0014-defaults-in-code-and-shared-models]]. The database holds only what differs. The result fills `getConfig()`, so a plugin reads its settings as before.
 - MCLibs has the only `config.yml`: where the database is, and under `local:` what counts on one server. SQLite is the default.
 - A plugin whose `database.type` nobody chose uses the shared database of MCLibs for its data too, when it can.
 - A credential is recognised by the last part of its path (`SettingValues.isSecret`) and stored with AES-256-GCM, bound to plugin and path. A 256-bit symmetric key is what post-quantum guidance asks for, so no other cipher is needed. The key is `settings.key` in the folder of MCLibs, made when missing.

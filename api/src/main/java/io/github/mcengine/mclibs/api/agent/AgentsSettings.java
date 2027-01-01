@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * A plugin's own {@code agents} block: its API key and its model per modality.
+ * The API key and the model per modality that every plugin shares.
  *
  * <p>{@value #GLOBAL}, the value of every unset key, means "whatever the running
  * {@link AgentService} is configured with". Any other value is used as written.</p>
@@ -20,7 +20,7 @@ public record AgentsSettings(String token, Map<Modality, String> models) {
     /** The value that defers a setting to the agent service. */
     public static final String GLOBAL = "global";
 
-    /** Gives every modality a value and lower-cases models, so one model has one name. */
+    /** Gives every modality a value and lower-cases models, so one model has one name. A {@code provider:model} name keeps its case. */
     public AgentsSettings {
         token = (token == null || token.isBlank()) ? GLOBAL : token.trim();
         Map<Modality, String> normalized = new EnumMap<>(Modality.class);
@@ -84,6 +84,7 @@ public record AgentsSettings(String token, Map<Modality, String> models) {
     }
 
     private static String normalize(String model) {
-        return model == null ? "" : model.trim().toLowerCase(Locale.ROOT);
+        String written = model == null ? "" : model.trim();
+        return written.matches("[^/:]+:.+") ? written : written.toLowerCase(Locale.ROOT);
     }
 }
