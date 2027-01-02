@@ -9,7 +9,7 @@ updated: 2027-01-02
 # Project Status
 
 > [!abstract] Snapshot
-> The three modules are implemented and build. `project-version` is `0.16.0`. Plugins declare setting defaults in code and share one AI key and model per modality, see [[0014-defaults-in-code-and-shared-models]].
+> The three modules are implemented and build. `project-version` is `0.17.0`. Plugins declare setting defaults in code and share one AI key and model per modality, see [[0014-defaults-in-code-and-shared-models]].
 
 ## Implemented Capabilities
 
@@ -42,4 +42,5 @@ updated: 2027-01-02
 
 ## Last Change
 
+- [[2027-01-02-short-command|Short Command]]
 - [[2026-12-28-event-and-audit-log|Event and Audit Log]]

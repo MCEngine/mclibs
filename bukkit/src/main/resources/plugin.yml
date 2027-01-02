@@ -10,6 +10,7 @@ folia-supported: true
 commands:
   mclibs:
     description: Read the log, and read and change the settings, tokens and text files of every plugin, and check for a newer version of MCLibs.
+    aliases: [libs]
     # The server sends this line to everyone, so it names no subcommand. The help lists what the reader may use.
     usage: /mclibs help
     # Any one of them is enough. The server hides the command from a player who has none.
