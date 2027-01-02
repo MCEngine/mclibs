@@ -16,7 +16,7 @@ Read the shared AI settings and resolve what they mean on this server.
 
 ## Prerequisites
 
-- Java 25. MCLibs 0.15.0 or newer is a server plugin that must be installed beside yours.
+- Java 25. MCLibs 0.16.0 or newer is a server plugin that must be installed beside yours.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.15.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.16.0'
 }
 ```
 
