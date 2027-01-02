@@ -61,6 +61,8 @@ class AccountToolsTest {
         assertEquals("No account has that name.", run(1, Map.of("type", "party", "name", "x")));
         run(1, Map.of("type", "party", "name", "the-boys", "inventory_pages", "3"));
         assertEquals(new AccountPages(3, 2), this.pages);
+        assertEquals("Done. Inventory pages: 3 before, 5 now. Ender chest pages: 2 before, 1 now.",
+                run(1, Map.of("type", "party", "name", "the-boys", "add_inventory_pages", 2, "add_ender_chest_pages", -7)));
         assertTrue(run(2, Map.of("type", "party", "name", "the-boys")).contains("in use"));
         this.inUse = false;
         assertEquals("Deleted.", run(2, Map.of("type", "party", "name", "the-boys")));

@@ -44,10 +44,13 @@ public final class AccountTools {
                         schema("\"type\"", TYPE, NAME.replace("The unique name of the account.", "A part of the name. Leave it out to list all.")),
                         arguments -> find(inventories, arguments)),
                 tool(plugin, permission, "set_account_pages", true,
-                        "Set how many inventory and ender chest pages an account may use. A lower limit deletes no page.",
+                        "Change how many inventory and ender chest pages an account may use. Use the add_ arguments when the person wants "
+                                + "more or fewer pages than now, and the others for an exact number. A lower limit deletes no page.",
                         schema("\"type\",\"name\"", TYPE, NAME,
-                                "\"inventory_pages\":{\"type\":\"integer\",\"description\":\"The inventory pages, at least 1. Leave it out to keep it.\"}",
-                                "\"ender_chest_pages\":{\"type\":\"integer\",\"description\":\"The ender chest pages, at least 1. Leave it out to keep it.\"}"),
+                                "\"inventory_pages\":{\"type\":\"integer\",\"description\":\"The exact number of inventory pages, at least 1. Leave it out to keep it.\"}",
+                                "\"ender_chest_pages\":{\"type\":\"integer\",\"description\":\"The exact number of ender chest pages, at least 1. Leave it out to keep it.\"}",
+                                "\"add_inventory_pages\":{\"type\":\"integer\",\"description\":\"Inventory pages to add to what it has now, negative to take away.\"}",
+                                "\"add_ender_chest_pages\":{\"type\":\"integer\",\"description\":\"Ender chest pages to add to what it has now, negative to take away.\"}"),
                         arguments -> withAccount(inventories, arguments, account -> setPages(inventories, account, arguments))),
                 tool(plugin, permission, "delete_account", true,
                         "Delete an account with every item in its inventory and ender chest. This cannot be undone. "
@@ -99,8 +102,16 @@ public final class AccountTools {
         return inventories.accountPages(account).thenCompose(now -> {
             AccountPages pages = now.orElse(new AccountPages(1, 1));
             return inventories.setAccountPages(account, new AccountPages(
-                    ToolArguments.integer(arguments, "inventory_pages", pages.inventory(), 1, MAX_PAGES),
-                    ToolArguments.integer(arguments, "ender_chest_pages", pages.enderChest(), 1, MAX_PAGES)));
-        }).thenApply(stored -> "Now " + stored.inventory() + " inventory pages and " + stored.enderChest() + " ender chest pages.");
+                    pages(arguments, "inventory_pages", pages.inventory()),
+                    pages(arguments, "ender_chest_pages", pages.enderChest()))).thenApply(stored ->
+                    "Done. Inventory pages: " + pages.inventory() + " before, " + stored.inventory() + " now. Ender chest pages: "
+                            + pages.enderChest() + " before, " + stored.enderChest() + " now.");
+        });
+    }
+
+    /** The exact number when it is given, and what has to be added to it. */
+    private static int pages(Map<String, Object> arguments, String name, int now) {
+        int exact = ToolArguments.integer(arguments, name, now, 1, MAX_PAGES);
+        return Math.clamp(exact + ToolArguments.integer(arguments, "add_" + name, 0, -MAX_PAGES, MAX_PAGES), 1, MAX_PAGES);
     }
 }
