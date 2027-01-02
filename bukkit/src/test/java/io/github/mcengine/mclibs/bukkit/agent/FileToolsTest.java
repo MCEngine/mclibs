@@ -3,11 +3,13 @@ package io.github.mcengine.mclibs.bukkit.agent;
 import io.github.mcengine.mclibs.api.agent.AgentTool;
 import io.github.mcengine.mclibs.api.agent.ToolCaller;
 import io.github.mcengine.mclibs.common.disk.PluginFolder;
+import io.github.mcengine.mclibs.common.log.PluginLog;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -21,6 +23,7 @@ class FileToolsTest {
     @TempDir
     Path plugins;
 
+    private final List<String> logged = new ArrayList<>();
     private PluginFolder folder;
     private AgentTool read;
     private AgentTool change;
@@ -28,7 +31,8 @@ class FileToolsTest {
     @BeforeEach
     void create() {
         this.folder = new PluginFolder(this.plugins.resolve("MCTest"));
-        List<AgentTool> tools = FileTools.of("MCTest", this.folder, "a.command.files");
+        List<AgentTool> tools = FileTools.of("MCTest", this.folder, "a.command.files",
+                PluginLog.to(entry -> this.logged.add(entry.type() + " " + entry.attributes())));
         this.read = tools.getFirst();
         this.change = tools.getLast();
     }
@@ -41,6 +45,7 @@ class FileToolsTest {
         assertTrue(run(this.read, Map.of("path", "notes")).contains("notes/rules.txt"));
         assertEquals("'notes/rules.txt' was deleted.", run(this.change, Map.of("path", "notes/rules.txt")));
         assertEquals(Optional.empty(), this.folder.read("notes/rules.txt"));
+        assertEquals(List.of("file.written {file=notes/rules.txt}", "file.deleted {file=notes/rules.txt}"), this.logged);
     }
 
     @Test

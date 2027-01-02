@@ -1,5 +1,6 @@
 package io.github.mcengine.mclibs.api.agent;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
@@ -45,6 +46,16 @@ public interface AgentService {
      * @return The tool, empty when nothing is registered under the name.
      */
     Optional<AgentTool> tool(String name);
+
+    /**
+     * Lists the tools of one category, such as {@link AgentTool#REWARD_CATEGORY}.
+     *
+     * @param category The category id.
+     * @return The tools; empty when the provider cannot list them.
+     */
+    default List<AgentTool> tools(String category) {
+        return List.of();
+    }
 
     /**
      * Resolves what a caller's requests run on.

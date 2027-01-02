@@ -132,6 +132,10 @@ final class SettingValues {
     }
 
     private static Object parse(String text, boolean orText) {
+        // Blank text would read as JSON null, which is no value at all.
+        if (text.isBlank() && orText) {
+            return text;
+        }
         try {
             return fromJson(text);
         } catch (RuntimeException e) {

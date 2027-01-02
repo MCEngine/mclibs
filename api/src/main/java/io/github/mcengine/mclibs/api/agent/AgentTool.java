@@ -11,6 +11,12 @@ import java.util.concurrent.CompletableFuture;
  */
 public interface AgentTool {
 
+    /**
+     * The category of a tool that gives a player something, such as a title or money. Another plugin may offer it as
+     * a reward and run it later as the server, with {@code {player}} in its arguments replaced by the player.
+     */
+    String REWARD_CATEGORY = "reward";
+
     /** {@return the unique snake_case name the AI calls the tool by} */
     String getName();
 
