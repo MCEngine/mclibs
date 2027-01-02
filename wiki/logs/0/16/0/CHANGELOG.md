@@ -6,6 +6,7 @@
 
 - For developers: `PlayerScopes`, which MCRealm implements, and `AgentService#tools` with the `reward` tool category.
 - For developers: `PluginIntroduction`, which tells the AI which plugin a conversation is about.
+- The audit log records the path of every file the AI writes or deletes.
 
 ## Fixed
 
