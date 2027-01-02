@@ -104,6 +104,12 @@ class PluginSettingsTest {
     }
 
     @Test
+    void blankTextForANewEntryStaysText() {
+        assertEquals("", SettingValues.fit("", null));
+        assertThrows(IllegalArgumentException.class, () -> SettingValues.fit("", 5));
+    }
+
+    @Test
     void aSecretIsNeverStoredInPlainText() {
         PluginSettings settings = PluginSettings.load(this.plugin, DEFAULTS);
         settings.set("central_server", Map.of("url", "https://a.example", "token", "hunter2"));
