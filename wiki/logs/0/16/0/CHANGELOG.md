@@ -5,6 +5,7 @@
 ## Added
 
 - For developers: `PlayerScopes`, which MCRealm implements, and `AgentService#tools` with the `reward` tool category.
+- For developers: `PluginIntroduction`, which tells the AI which plugin a conversation is about.
 
 ## Fixed
 
